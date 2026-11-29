@@ -3,12 +3,12 @@
 > Tobias Meixner is a tracking specialist and web freelancer from Würzburg,
 > Germany. Focus: Google Tag Manager, GA4, Server-Side Tracking via Stape.io,
 > Consent Mode v2 (DSGVO/GDPR-compliant) and CRM integration for German SMEs
-> and B2B SaaS. Plus lean website implementation on a template basis.
+> and B2B SaaS. Plus website creation with WordPress.
 >
 > Tobias Meixner ist Tracking-Spezialist und Web-Freelancer aus Würzburg.
 > Schwerpunkt: Google Tag Manager, GA4, Server-Side Tracking via Stape.io,
 > Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und
-> B2B-SaaS. Plus schlanke Website-Umsetzung auf Template-Basis.
+> B2B-SaaS. Plus Website-Erstellung mit WordPress.
 
 ## About / Über mich
 
@@ -22,8 +22,8 @@ https://skillshop.credential.net/61df521c-ab65-49c0-aa1b-6020be5c740c).
 Specialisations: tracking implementations (GTM, GA4, server-side via Stape.io),
 DSGVO/GDPR compliance (Consent Mode v2, CMP integration), cross-domain tracking,
 lead-source attribution, CRM integration (HubSpot, Pipedrive), Google Ads
-conversion tracking with Enhanced Conversions, template-based website
-implementation with technical SEO foundation.
+conversion tracking with Enhanced Conversions, website creation with
+WordPress and technical SEO foundation.
 
 Own Product / SaaS: Founder of BikeCare (bikecare.app) — AI-powered
 bike maintenance tracker on iOS + Android + PWA. Freemium, DSGVO-compliant
@@ -34,7 +34,7 @@ transparent AI-assisted development). Live in early access since July 2026.
 App Store: apps.apple.com/de/app/bikecare-fahrrad-wartung/id6791298156.
 Google Play: play.google.com/store/apps/details?id=app.bikecare.
 
-Internship: Main Erfolg (six-month mandatory internship 09/2026 - 02/2027, part of the E-Commerce degree, agency in Würzburg, main-erfolg.de): complete GTM tracking for several large agency clients (including large furniture retailers and a major car manufacturer), always server-side with Stape and a server container, for WordPress and Shopify; built WordPress websites; designed and developed custom WordPress plugins; improved GEO with structured data (Schema.org); created Google Ads campaigns; set up OpenAI Ads (ads in ChatGPT) end-to-end and created campaigns.
+Internship: Main Erfolg (six-month mandatory internship 09/2026 - 02/2027, part of the E-Commerce degree, agency in Würzburg, main-erfolg.de): website creation with WordPress (plugins, custom plugins and MU-plugins, shortcodes, code snippets, custom code); complete GTM tracking for several large agency clients (including large furniture retailers and a major car manufacturer), always server-side with Stape and a server container, for WordPress and Shopify; many Google Ads campaigns; improved GEO with structured data (Schema.org); set up OpenAI Ads (ads in ChatGPT) end-to-end and created campaigns.
 
 Clients/Projects: Gumb AG (complete GTM/GA4 tracking ecosystem with server-side
 considerations, Meta Pixel, Google Ads conversions, Enhanced Conversions,
@@ -60,8 +60,8 @@ JavaScript, Cloudflare Workers (Resend email).
     Conversions, cross-domain, extensive handover)
   * B2B SaaS: €1,300-2,500 (+ CRM integration, custom integrations like
     Intercom, lead-source/UTM attribution end-to-end)
-- [Website Implementation](/en/services/) — template-based, technically clean:
-  * Basic: from €890 (3-5 pages, modern template, SSL, hosting, Schema.org)
+- [Website Implementation](/en/services/) — with WordPress or custom coded:
+  * Basic: from €890 (3-5 pages, modern design, SSL, hosting, Schema.org)
   * Extended: €1,500-3,000 (6-10 pages, individual sections, SEO copywriting)
   * Multi-language or shop integration: individual quote
 - [Care-free package](/en/services/) — from €49/month (Starter) or €99/month
@@ -200,13 +200,13 @@ EN: tracking specialist Germany, GTM freelancer Würzburg, Google Tag Manager
 setup, GA4 implementation freelancer, Consent Mode v2 GDPR, server-side
 tracking Stape.io, sGTM container setup, HubSpot UTM attribution GTM,
 B2B SaaS tracking specialist, cross-domain tracking GA4, schema markup
-tutorial, JSON-LD templates, lean website template-based, AEO/GEO optimisation.
+tutorial, JSON-LD templates, WordPress website freelancer, AEO/GEO optimisation.
 
 DE: Tracking-Spezialist Würzburg, GTM Setup Freelancer Bayern,
 GA4 Implementierung DSGVO, Consent Mode v2 einrichten, Server-Side Tracking
 Stape.io Deutschland, sGTM Container aufsetzen, HubSpot UTM-Attribution GTM,
 B2B SaaS Tracking Freelancer, Cross-Domain Tracking GA4, Schema Markup
-Anleitung, Website-Umsetzung Template Würzburg, CRM-Anbindung GTM,
+Anleitung, WordPress Website Würzburg, CRM-Anbindung GTM,
 Sorglos-Betreuung Website, DSGVO-konformes Tracking KMU.
 
 ## Contact / Kontakt
