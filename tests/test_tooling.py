@@ -28,7 +28,7 @@ class MaintenanceTests(unittest.TestCase):
         for name in ["bump_assets.py", "update_sitemap.py", ".githooks/pre-commit"]:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(SOURCE / name, target)
+            shutil.copy(SOURCE / name, target)  # keeps the hook executable
         self.write("css/style.css", "body {}\n")
         self.write("js/main.js", "'use strict';\n")
         for name in ["index.html", "page/index.html"]:
