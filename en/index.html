@@ -42,7 +42,7 @@
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=4b56d00e">
+  <link rel="stylesheet" href="/css/style.css?v=70b6ed40">
   <noscript><style>html:not([data-ui-ready]) .lang-dropdown{display:block}html:not([data-ui-ready]) .lang-btn[hidden]{display:none!important}html:not([data-ui-ready]) .lang-switch{min-width:0}</style></noscript>
 
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
@@ -167,7 +167,7 @@
 
 
 
-<script src="/js/main.js?v=c0000909" defer></script>
+<script src="/js/main.js?v=2d3f935f" defer></script>
   <link rel="alternate" type="application/rss+xml" title="Tobias Meixner - Blog (EN)" href="https://meixner-tobias.com/en/blog/feed.xml">
 </head>
 
@@ -214,6 +214,8 @@
       </li>
 
       <!-- LANGUAGE SWITCHER - EN active -->
+      <li><a href="https://demo.meixner-tobias.com/" class="nav-demo" data-demo="nav" hreflang="de">View demo</a></li>
+
       <li class="lang-switch">
         <button class="lang-btn" id="langBtn" aria-label="Choose language" aria-expanded="false" aria-controls="langDropdown" aria-haspopup="true" hidden>
           <span class="flag-circle"><span class="flag-us"></span></span>
@@ -262,6 +264,7 @@
         </a>
       </div>
     </li>
+    <li><a href="https://demo.meixner-tobias.com/" class="drawer-demo" data-demo="nav" hreflang="de">View demo (in German)</a></li>
     <li><a href="/en/" class="active" aria-current="page">Home <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
     <li><a href="/en/about/">About <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
     <li><a href="/en/services/">Services <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
@@ -352,6 +355,40 @@
     </div>
   </div>
 </section>
+
+<!-- DEMO MASERWERK -->
+<section class="section demo-section paper reveal" aria-labelledby="demo-heading">
+  <div class="container demo-grid">
+    <div class="demo-copy">
+      <span class="sec-label">Live demo: Maserwerk</span>
+      <h2 class="sec-title" id="demo-heading">What your website could look like</h2>
+      <p class="sec-desc">Maserwerk is a made-up joinery: a complete demo website you can click through (in German). It is all a demo - nothing is ordered, booked, stored or sent.</p>
+      <ul class="demo-list">
+        <li>Configure a table in 3D with a live price, a share link and an enquiry with preview image</li>
+        <li>Pick a shop product with engraving and go through the demo checkout to the confirmation</li>
+        <li>Choose a course in the calendar, reserve a seat and preview the course voucher</li>
+        <li>Book an appointment with my own booking plugin</li>
+        <li>Switch on „Was ist selbst gebaut?“ to highlight every part I developed myself</li>
+      </ul>
+      <div class="demo-btns">
+        <a href="https://demo.meixner-tobias.com/" class="btn btn-primary" data-demo="home" hreflang="de">View the live demo</a>
+        <a href="https://demo.meixner-tobias.com/was-steckt-dahinter/" class="btn btn-outline" data-demo="home" hreflang="de">What's behind it?</a>
+      </div>
+    </div>
+    <figure class="demo-shots">
+      <div class="demo-frame">
+        <div class="demo-frame-bar" aria-hidden="true">demo.meixner-tobias.com</div>
+        <img src="/assets/img/demo/maserwerk-tisch.webp" alt="Demo website Maserwerk: 3D table configurator with a river table and wood options" width="1200" height="667" loading="lazy" decoding="async">
+      </div>
+      <div class="demo-thumbs">
+        <img src="/assets/img/demo/maserwerk-start.webp" alt="Demo website Maserwerk: home page of the joinery" width="720" height="400" loading="lazy" decoding="async">
+        <img src="/assets/img/demo/maserwerk-shop.webp" alt="Demo website Maserwerk: shop with wooden goods and a demo notice" width="720" height="400" loading="lazy" decoding="async">
+      </div>
+      <figcaption>Screenshots from the demo: 3D table configurator, home page and shop.</figcaption>
+    </figure>
+  </div>
+</section>
+
 
 <!-- PAIN SECTION -->
 <section class="pain-section reveal" aria-labelledby="pain-heading">
@@ -605,6 +642,7 @@
       <a href="/en/blog/google-ads-enhanced-conversions/">Google Ads Enhanced Conv.</a>
       <a href="/en/blog/bypassing-safari-itp/">Bypassing Safari ITP</a>
     </div>
+    <p class="footer-demo">Demo: <a href="https://demo.meixner-tobias.com/" data-demo="footer" hreflang="de">Maserwerk, a complete sample website (in German)</a></p>
     <div class="footer-row">
       <span class="footer-copy">© 2026 Tobias Meixner</span>
       <ul class="footer-links">

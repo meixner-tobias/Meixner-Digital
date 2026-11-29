@@ -3089,6 +3089,116 @@ html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-dela
 .motion-toggle:hover { color: var(--on-ink); border-color: var(--signal); }
 
 /* ============================================================================
+   DEMO MASERWERK
+   Menueknopf, Abschnitt Startseite, Block Leistungen, Fusszeile, Hinweis.
+   Liest nur die vorhandenen Tokens; keine neuen Farben oder Schriften.
+   ========================================================================== */
+.nav-links > li > a.nav-demo {
+  border: 1.5px solid var(--signal);
+  border-radius: var(--r-control);
+  color: var(--signal-text);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.nav-links > li > a.nav-demo::after { display: none; }
+.nav-links > li > a.nav-demo:hover,
+.nav-links > li > a.nav-demo:focus-visible { background: var(--signal); color: #16110a; }
+.drawer a.drawer-demo {
+  justify-content: center;
+  margin-block: 4px 8px;
+  background: var(--signal);
+  border-radius: var(--r-control);
+  color: #16110a;
+  font-weight: 640;
+}
+
+.demo-grid { display: grid; gap: var(--gap-col); align-items: center; }
+.demo-list { margin: var(--stack) 0 0; padding-left: 1.1em; color: var(--text-soft); max-width: 52ch; }
+.demo-list li + li { margin-top: 8px; }
+.demo-list li::marker { color: var(--signal-text); }
+.demo-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--btn-lead); }
+.demo-btns .btn { margin-top: 0; }
+.demo-shots { margin: 0; min-width: 0; }
+.demo-shots img { display: block; width: 100%; height: auto; }
+.demo-frame { border: var(--hair) solid var(--line-strong); background: var(--ink); }
+.demo-frame-bar {
+  padding: 8px 12px 8px 62px;
+  font-family: var(--sans); font-size: var(--t-meta); color: var(--on-ink-soft);
+  /* drei Fensterknoepfe ohne zusaetzliches Markup */
+  background:
+    radial-gradient(circle at 16px 50%, var(--ink-line-strong) 4px, transparent 5px),
+    radial-gradient(circle at 30px 50%, var(--ink-line-strong) 4px, transparent 5px),
+    radial-gradient(circle at 44px 50%, var(--ink-line-strong) 4px, transparent 5px),
+    var(--ink-raised);
+}
+.demo-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.demo-thumbs img { border: var(--hair) solid var(--line-strong); }
+.demo-shots figcaption { margin-top: 10px; font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint); }
+@media (min-width: 1000px) {
+  .demo-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+
+.demo-try { border-top: var(--hair) solid var(--line); }
+.demo-try-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.demo-try-list a {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: var(--card-pad);
+  border: var(--hair) solid var(--line-strong);
+  border-radius: var(--r-control);
+  color: var(--text); text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.demo-try-list a:hover, .demo-try-list a:focus-visible { border-color: var(--signal); }
+.demo-try-list strong { color: var(--signal-text); font-family: var(--sans); }
+.demo-try-list span { color: var(--text-soft); font-size: var(--t-ui); }
+
+.footer-demo {
+  text-align: center; margin: 0 0 18px;
+  font-size: var(--t-meta); color: var(--on-ink-soft);
+}
+.footer-demo a { color: var(--signal); }
+@media (max-width: 768px) { .footer-demo { text-align: left; } }
+
+/* Einmaliger Hinweis (js/main.js, initDemoPopup). Liegt unter Navigation und
+   Cookie-Banner und verschiebt nichts am Seiteninhalt. */
+.demo-pop {
+  position: fixed; z-index: 90;
+  right: 20px; bottom: 72px;
+  width: min(360px, calc(100vw - 40px));
+  padding: 18px 20px 20px;
+  background: var(--ink-raised);
+  border: var(--hair) solid var(--ink-line-strong);
+  border-top: 2px solid var(--signal);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.45);
+  font-family: var(--sans); color: var(--on-ink);
+}
+.demo-pop h2 { font-family: var(--sans); font-size: var(--t-h4); margin: 0 40px 8px 0; color: var(--on-ink); }
+.demo-pop p { font-size: var(--t-ui); color: var(--on-ink-soft); margin: 0 0 14px; }
+.demo-pop .btn { margin: 0; }
+.demo-pop-close {
+  position: absolute; top: 6px; right: 6px;
+  width: 44px; height: 44px;
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--on-ink-soft); font-size: 1.5rem; line-height: 1;
+}
+.demo-pop-close:hover { color: var(--on-ink); }
+@media (max-width: 560px) {
+  .demo-pop { left: 12px; right: 12px; bottom: 56px; width: auto; padding: 12px 16px 14px; }
+  .demo-pop p { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-pop { animation: demo-pop-in var(--dur) var(--ease); }
+  .motion-paused .demo-pop { animation: none; }
+}
+@keyframes demo-pop-in { from { opacity: 0; translate: 0 24px; } }
+@media print { .demo-pop { display: none; } }
+
+/* ============================================================================
    18. RESPONSIVE
    ========================================================================== */
 @media (max-width: 1000px) {

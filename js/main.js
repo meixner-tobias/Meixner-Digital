@@ -482,9 +482,146 @@
     initCaseAccordion();
     initAddonBox();
     initContactForm();
+    initDemoTracking();
+    initDemoPopup();
     document.documentElement.setAttribute("data-ui-ready", "");
     initMotion();
   });
+
+  /* ---- Demo Maserwerk: Klick-Ereignis und einmaliger Hinweis ---------------- */
+
+  var DEMO_SEEN_KEY = "demoHinweis";
+  var DEMO_SEEN_MS = 30 * 24 * 60 * 60 * 1000;
+
+  // CookieScript legt die Auswahl im Cookie ab; "categories" ist je nach
+  // Fassung eine Liste oder ein JSON-Text, deshalb wird als Text gesucht.
+  function analyticsAllowed() {
+    var match = document.cookie.match(/(?:^|;\s*)CookieScriptConsent=([^;]*)/);
+    if (!match) return false;
+    try {
+      var consent = JSON.parse(decodeURIComponent(match[1]));
+      return consent.action !== "reject" &&
+        String(JSON.stringify(consent.categories || "")).indexOf("performance") !== -1;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function demoSeenRecently() {
+    // Ohne Speicher laesst sich "nur einmal" nicht halten: dann gar nicht zeigen.
+    try {
+      var seen = Number(window.localStorage.getItem(DEMO_SEEN_KEY));
+      return Date.now() - seen < DEMO_SEEN_MS;
+    } catch (error) {
+      return true;
+    }
+  }
+
+  function rememberDemoSeen() {
+    try {
+      window.localStorage.setItem(DEMO_SEEN_KEY, String(Date.now()));
+    } catch (error) { /* Speicher gesperrt */ }
+  }
+
+  function initDemoTracking() {
+    function track(event) {
+      if (event.type === "auxclick" && event.button !== 1) return;
+      var link = event.target.closest && event.target.closest("a[data-demo]");
+      if (!link) return;
+      // Wer schon auf dem Weg zur Demo ist, braucht den Hinweis nicht mehr.
+      rememberDemoSeen();
+      if (!analyticsAllowed()) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "demo_click",
+        demo_position: link.getAttribute("data-demo"),
+        demo_url: link.href
+      });
+    }
+    document.addEventListener("click", track);
+    document.addEventListener("auxclick", track);
+  }
+
+  function initDemoPopup() {
+    var excluded = /\/(kontakt|contact|impressum|legal|datenschutz|policy-privacy)\/(index\.html)?$/;
+    if (excluded.test(location.pathname) || document.getElementById("contactForm")) return;
+    if (demoSeenRecently()) return;
+
+    var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    var due = false;
+
+    // Nie ueber Cookie-Banner, offenes Menue oder ein gerade benutztes Feld.
+    function blocked() {
+      var banner = document.getElementById("cookiescript_injected");
+      var drawer = document.getElementById("drawer");
+      var active = document.activeElement;
+      return document.hidden ||
+        (banner && banner.getClientRects().length > 0 &&
+          window.getComputedStyle(banner).visibility !== "hidden") ||
+        (drawer && !drawer.hidden) ||
+        (active && active.matches("input, textarea, select"));
+    }
+
+    function show() {
+      if (demoSeenRecently()) return;
+      if (blocked()) {
+        window.setTimeout(show, 2000);
+        return;
+      }
+      rememberDemoSeen();
+
+      var box = document.createElement("aside");
+      box.className = "demo-pop";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-labelledby", "demo-pop-title");
+      box.innerHTML =
+        '<button type="button" class="demo-pop-close" aria-label="' +
+        (en ? "Close notice" : "Hinweis schließen") + '">&times;</button>' +
+        '<h2 id="demo-pop-title">' +
+        (en ? "Curious what your website could look like?" : "Neugierig, wie deine Website aussehen könnte?") +
+        "</h2><p>" +
+        (en ? "Click through my demo joinery (in German): shop, 3D configurator, booking."
+            : "Klick dich durch meine Demo-Schreinerei: Shop, 3D-Konfigurator, Buchung.") +
+        '</p><a class="btn btn-primary btn-sm" href="https://demo.meixner-tobias.com/" data-demo="popup">' +
+        (en ? "View demo" : "Demo ansehen") + "</a>";
+
+      var returnTo = null;
+      box.addEventListener("focusin", function (event) {
+        if (event.relatedTarget && !box.contains(event.relatedTarget)) returnTo = event.relatedTarget;
+      });
+
+      function close() {
+        var hadFocus = box.contains(document.activeElement);
+        document.removeEventListener("keydown", onKey);
+        box.remove();
+        if (!hadFocus) return;
+        var target = returnTo && returnTo.isConnected ? returnTo : document.getElementById("main-content");
+        if (target) target.focus({ preventScroll: true });
+      }
+      function onKey(event) {
+        if (event.key === "Escape") close();
+      }
+      box.querySelector(".demo-pop-close").addEventListener("click", close);
+      document.addEventListener("keydown", onKey);
+      // Der Fokus bleibt beim Leser: der Hinweis erscheint von selbst.
+      document.body.appendChild(box);
+    }
+
+    function arm() {
+      if (due) return;
+      due = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      show();
+    }
+    function onScroll() {
+      var range = document.documentElement.scrollHeight - window.innerHeight;
+      if (range > 0 && window.scrollY / range >= 0.5) arm();
+    }
+
+    var timer = window.setTimeout(arm, 20000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   function initAddonBox() {
     var topicBoxes = document.querySelectorAll('input[name="topic"]');
