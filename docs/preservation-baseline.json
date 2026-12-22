@@ -824,7 +824,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -834,7 +834,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -1429,7 +1430,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -1439,7 +1440,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -2480,7 +2482,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -2490,7 +2492,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -2951,7 +2954,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -2961,7 +2964,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -3476,7 +3480,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -3486,7 +3490,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -4078,7 +4083,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -4088,7 +4093,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -4564,7 +4570,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -4574,7 +4580,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -5206,7 +5213,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -5216,7 +5223,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -6591,7 +6599,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -6601,7 +6609,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -7191,7 +7200,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -7201,7 +7210,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -7787,7 +7797,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -7797,7 +7807,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -8838,7 +8849,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -8848,7 +8859,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -9301,7 +9313,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -9311,7 +9323,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -9825,7 +9838,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -9835,7 +9848,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -10326,7 +10340,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -10336,7 +10350,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -10968,7 +10983,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -10978,7 +10993,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -12056,10 +12072,10 @@
           "height": "24"
         },
         {
-          "src": "/assets/img/about/tobias-meixner-portrait.jpg",
-          "alt": "Tobias Meixner - Freelancer from Würzburg",
-          "width": "390",
-          "height": "488",
+          "src": "/assets/img/about/tobias-meixner-portrait-kueste.jpg",
+          "alt": "Tobias Meixner, freelancer from Würzburg, smiling in a blue blazer with the sea and evening sky behind him",
+          "width": "720",
+          "height": "900",
           "loading": "eager",
           "fetchpriority": "high",
           "decoding": "async"
@@ -12089,10 +12105,10 @@
           "decoding": "async"
         },
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
-          "alt": "Tobias Meixner on the road by the coast",
-          "width": "340",
-          "height": "425",
+          "src": "/assets/img/about/tobias-meixner-kueste.jpg",
+          "alt": "Tobias Meixner in a blue blazer on the coast, with the sea at sunset behind him",
+          "width": "800",
+          "height": "1000",
           "loading": "lazy",
           "decoding": "async"
         },
@@ -12139,13 +12155,23 @@
       ],
       "sources": [
         {
-          "srcset": "/assets/img/about/tobias-meixner-portrait-560.webp 560w, /assets/img/about/tobias-meixner-portrait-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 560px",
-          "type": "image/webp"
+          "media": "(max-width: 899px)",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-quer-480.webp 480w, /assets/img/about/tobias-meixner-portrait-kueste-quer-720.webp 720w, /assets/img/about/tobias-meixner-portrait-kueste-quer-960.webp 960w",
+          "sizes": "92vw",
+          "type": "image/webp",
+          "width": "960",
+          "height": "720"
         },
         {
-          "srcset": "/assets/img/about/ueber-mich-roadtrip-560.webp 560w, /assets/img/about/ueber-mich-roadtrip-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 400px",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-416.webp 416w, /assets/img/about/tobias-meixner-portrait-kueste-720.webp 720w",
+          "sizes": "(min-width: 1280px) 411px, 32vw",
+          "type": "image/webp",
+          "width": "720",
+          "height": "900"
+        },
+        {
+          "srcset": "/assets/img/about/tobias-meixner-kueste-400.webp 400w, /assets/img/about/tobias-meixner-kueste-800.webp 800w",
+          "sizes": "(max-width: 899px) 92vw, (max-width: 1279px) 31vw, 392px",
           "type": "image/webp"
         },
         {
@@ -15431,10 +15457,10 @@
           "height": "24"
         },
         {
-          "src": "/assets/img/about/tobias-meixner-portrait.jpg",
-          "alt": "Tobias Meixner - Freelancer aus Würzburg",
-          "width": "390",
-          "height": "488",
+          "src": "/assets/img/about/tobias-meixner-portrait-kueste.jpg",
+          "alt": "Tobias Meixner, Freelancer aus Würzburg, lächelt im blauen Sakko vor Meer und Abendhimmel",
+          "width": "720",
+          "height": "900",
           "loading": "eager",
           "fetchpriority": "high",
           "decoding": "async"
@@ -15464,10 +15490,10 @@
           "decoding": "async"
         },
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
-          "alt": "Tobias Meixner unterwegs an der Küste",
-          "width": "340",
-          "height": "425",
+          "src": "/assets/img/about/tobias-meixner-kueste.jpg",
+          "alt": "Tobias Meixner im blauen Sakko an der Küste, hinter ihm das Meer bei Sonnenuntergang",
+          "width": "800",
+          "height": "1000",
           "loading": "lazy",
           "decoding": "async"
         },
@@ -15514,13 +15540,23 @@
       ],
       "sources": [
         {
-          "srcset": "/assets/img/about/tobias-meixner-portrait-560.webp 560w, /assets/img/about/tobias-meixner-portrait-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 560px",
-          "type": "image/webp"
+          "media": "(max-width: 899px)",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-quer-480.webp 480w, /assets/img/about/tobias-meixner-portrait-kueste-quer-720.webp 720w, /assets/img/about/tobias-meixner-portrait-kueste-quer-960.webp 960w",
+          "sizes": "92vw",
+          "type": "image/webp",
+          "width": "960",
+          "height": "720"
         },
         {
-          "srcset": "/assets/img/about/ueber-mich-roadtrip-560.webp 560w, /assets/img/about/ueber-mich-roadtrip-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 400px",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-416.webp 416w, /assets/img/about/tobias-meixner-portrait-kueste-720.webp 720w",
+          "sizes": "(min-width: 1280px) 411px, 32vw",
+          "type": "image/webp",
+          "width": "720",
+          "height": "900"
+        },
+        {
+          "srcset": "/assets/img/about/tobias-meixner-kueste-400.webp 400w, /assets/img/about/tobias-meixner-kueste-800.webp 800w",
+          "sizes": "(max-width: 899px) 92vw, (max-width: 1279px) 31vw, 392px",
           "type": "image/webp"
         },
         {
@@ -18897,6 +18933,36 @@
         "Kontakt DE/EN: Zusatzfeld heisst '+ Tracking direkt mit dazu' ohne Prozentzahl."
       ],
       "unveraendert": "Alle Preise ('ab'-Preise), alle uebrigen Texte, Links und Bilder der vier Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Auftrag Tobias (Projekt-Thread, 22.12.2026, 23:20): neues Porträt im Sakko an der Küste in den Hero, das alte Foto mit Kappe und Pullover überall ersetzen.",
+      "pages": [
+        "index.html",
+        "en/index.html",
+        "blog/answer-engine-optimization/index.html",
+        "blog/google-ads-enhanced-conversions/index.html",
+        "blog/meta-capi-server-side-gtm/index.html",
+        "blog/performance-max-vs-advantage-plus/index.html",
+        "blog/prompt-engineering-ecommerce/index.html",
+        "blog/safari-itp-umgehen/index.html",
+        "blog/server-side-tracking/index.html",
+        "blog/stape-io-einrichten/index.html",
+        "en/blog/answer-engine-optimization/index.html",
+        "en/blog/bypassing-safari-itp/index.html",
+        "en/blog/google-ads-enhanced-conversions/index.html",
+        "en/blog/meta-capi-server-side-gtm/index.html",
+        "en/blog/performance-max-vs-advantage-plus/index.html",
+        "en/blog/prompt-engineering-ecommerce/index.html",
+        "en/blog/server-side-tracking/index.html",
+        "en/blog/stape-io-setup/index.html"
+      ],
+      "changes": [
+        "Startseite DE/EN, Hero: Bild tobias-meixner-portrait-kueste (Hochformat 4:5 ab 900 px, Querformat 4:3 darunter, je eigene WebP-Größen), neuer Alt-Text, width/height 720 x 900.",
+        "Startseite DE/EN, Abschnitt Über mich: Foto mit Kappe (ueber-mich-roadtrip) ersetzt durch tobias-meixner-kueste (weiter Ausschnitt desselben Fotos), neuer Alt-Text, width/height 800 x 1000.",
+        "16 Blogartikel DE/EN: Autorenbild ueber-mich-roadtrip ersetzt durch tobias-meixner-avatar (96 und 192 px statt 1231 px)."
+      ],
+      "unveraendert": "Alle Texte, Links, Metadaten und strukturierten Daten; das Personenbild in den strukturierten Daten (Profilbild2.jpg) bleibt."
     }
   ]
 }

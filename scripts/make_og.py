@@ -28,7 +28,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "img" / "og"
 SIZE = (1200, 630)
-PORTRAIT = ROOT / "assets" / "img" / "about" / "tobias-meixner-portrait.jpg"
+PORTRAIT = ROOT / "assets" / "img" / "about" / "tobias-meixner-portrait-kueste.jpg"
 
 # name -> (Zeile oben, Ueberschrift, Unterzeile, Fusszeile links, Portraet?)
 PAGES = {
@@ -109,14 +109,16 @@ h1 { margin-top: 18px; font-size: %(h1)spx; line-height: 1.04; font-weight: 600;
 .sub { margin-top: 22px; font-family: "Newsreader", serif; font-size: 29px; line-height: 1.34; color: #b4b6b2; max-width: 30em; text-wrap: pretty; }
 .foot { margin-top: auto; padding-top: 22px; border-top: 2px solid #334347; display: flex; justify-content: space-between; gap: 24px; font-size: 21px; color: #b4b6b2; }
 .foot b { color: #e2a33c; font-weight: 600; white-space: nowrap; }
-.photo { width: 420px; height: 630px; object-fit: cover; object-position: 50%% 18%%; display: block; }
+.photo { width: 420px; height: 630px; overflow: hidden; }
+.photo img { width: 100%%; height: 100%%; object-fit: cover; object-position: 50%% 18%%; display: block;
+  transform: scale(1.22); transform-origin: 50%% 34%%; }
 """
 
 
 def page_html(kicker, title, sub, foot, portrait):
     fonts = (ROOT / "assets" / "fonts").as_uri()
     size = 62 if portrait else (78 if len(title) <= 34 else 68)
-    photo = f'<img class="photo" src="{PORTRAIT.as_uri()}" alt="">' if portrait else ""
+    photo = f'<div class="photo"><img src="{PORTRAIT.as_uri()}" alt=""></div>' if portrait else ""
     e = html.escape
     return (
         f'<!doctype html><html lang="de"><meta charset="utf-8"><style>{CSS % {"fonts": fonts, "h1": size}}</style>'
