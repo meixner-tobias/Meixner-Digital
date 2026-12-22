@@ -1709,6 +1709,8 @@ blockquote {
   gap: clamp(16px, 1.8vw, 26px);
   align-items: stretch;
 }
+/* Vier Leistungen: zwei Reihen mit je zwei Karten, die beiden Schwerpunkte oben. */
+.svc-main-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .svc-main-card {
   display: flex;

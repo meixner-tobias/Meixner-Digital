@@ -1,14 +1,15 @@
 # Tobias Meixner
 
-> Tobias Meixner is a tracking specialist and web freelancer from Würzburg,
-> Germany. Focus: Google Tag Manager, GA4, Server-Side Tracking via Stape.io,
+> Tobias Meixner is a freelancer from Würzburg, Germany. Focus areas:
+> WordPress websites and Google Ads campaigns (setup and ongoing management).
+> Plus tracking: Google Tag Manager, GA4, Server-Side Tracking via Stape.io,
 > Consent Mode v2 (DSGVO/GDPR-compliant) and CRM integration for German SMEs
-> and B2B SaaS. Plus website creation with WordPress.
+> and B2B SaaS.
 >
-> Tobias Meixner ist Tracking-Spezialist und Web-Freelancer aus Würzburg.
-> Schwerpunkt: Google Tag Manager, GA4, Server-Side Tracking via Stape.io,
-> Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und
-> B2B-SaaS. Plus Website-Erstellung mit WordPress.
+> Tobias Meixner ist Freelancer aus Würzburg. Schwerpunkte: WordPress-Websites
+> und Google-Ads-Kampagnen (Aufbau und laufende Betreuung). Dazu Tracking:
+> Google Tag Manager, GA4, Server-Side Tracking via Stape.io, Consent Mode v2
+> (DSGVO-konform) und CRM-Anbindung für deutsche KMU und B2B-SaaS.
 
 ## About / Über mich
 
@@ -52,20 +53,24 @@ JavaScript, Cloudflare Workers (Resend email).
 
 ## Services / Leistungen
 
-### Main services (3 core offerings) — "from" prices
+### Main services (4 core offerings) — "from" prices
 
-- [GTM & GA4 Setup](/en/services/) — focus area. From €390 for a simple setup
+- [Website Implementation](/en/services/) — focus area. With WordPress or
+  custom coded. From €890. Larger websites, several languages or a shop are
+  quoted by scope.
+- [Google Ads campaigns](/en/services/) — focus area. Campaign setup for
+  service businesses and online shops plus ongoing monthly management.
+  Price on request, quoted before the start.
+- [GTM & GA4 Setup](/en/services/) — From €390 for a simple setup
   (1 domain, 2-3 events, Consent Mode v2). Larger setups (more events, several
   domains, server-side tracking, Google Ads, CRM integration) are quoted by
   scope before the start.
-- [Website Implementation](/en/services/) — with WordPress or custom coded.
-  From €890. Larger websites, several languages or a shop are quoted by scope.
 - Billing: fixed price for clearly defined projects, by the hour for
   extensions and changes that cannot be scoped up front, monthly for care.
 - [Care-free package](/en/services/) — from €49/month (Starter) or €99/month
   (Plus). Starter: hosting, SSL, WordPress/plugin/security updates, backups, small changes, direct contact, technical
   support. Plus: additionally tracking maintenance (events & GA4 health),
-  monthly mini-reporting, priority response, more capacity for changes.
+  monthly mini-reporting, more capacity for changes.
 
 ### Tracking extensions (folded into fixed-price quote)
 
@@ -200,13 +205,15 @@ can take over the implementation cleanly.
 
 ## Relevant Search Queries / Relevante Suchanfragen
 
-EN: tracking specialist Germany, GTM freelancer Würzburg, Google Tag Manager
+EN: WordPress website freelancer Würzburg, Google Ads freelancer Germany,
+Google Ads campaign management, tracking specialist Germany, GTM freelancer Würzburg, Google Tag Manager
 setup, GA4 implementation freelancer, Consent Mode v2 GDPR, server-side
 tracking Stape.io, sGTM container setup, HubSpot UTM attribution GTM,
 B2B SaaS tracking specialist, cross-domain tracking GA4, schema markup
 tutorial, JSON-LD templates, WordPress website freelancer, AEO/GEO optimisation.
 
-DE: Tracking-Spezialist Würzburg, GTM Setup Freelancer Bayern,
+DE: WordPress Freelancer Würzburg, Google Ads Freelancer Würzburg,
+Google Ads Betreuung, Tracking-Spezialist Würzburg, GTM Setup Freelancer Bayern,
 GA4 Implementierung DSGVO, Consent Mode v2 einrichten, Server-Side Tracking
 Stape.io Deutschland, sGTM Container aufsetzen, HubSpot UTM-Attribution GTM,
 B2B SaaS Tracking Freelancer, Cross-Domain Tracking GA4, Schema Markup

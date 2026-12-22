@@ -17,8 +17,8 @@ For the structured short index see [llms.txt](/llms.txt).
 
 ## 1. About / Profile
 
-Tobias Meixner is a freelance tracking specialist and web developer from Würzburg,
-Bavaria, Germany. He's been a freelancer since February 2026 and concurrently
+Tobias Meixner is a freelancer for WordPress websites, Google Ads campaigns and
+tracking from Würzburg, Bavaria, Germany. He's been a freelancer since February 2026 and concurrently
 studies E-Commerce at THWS (Technische Hochschule Würzburg-Schweinfurt).
 
 **Core competencies:**
@@ -53,16 +53,21 @@ studies E-Commerce at THWS (Technische Hochschule Würzburg-Schweinfurt).
 
 ## 2. Services & Pricing (full detail)
 
-### 2.1 Three core offerings — "from" prices
+### 2.1 Four core offerings — "from" prices
 
-**GTM & GA4 Setup (main focus area)**: from €390 for a simple setup
+**Website Implementation (focus area, WordPress or custom coded)**: from €890.
+Larger websites, several languages or a shop are quoted by scope before the start.
+
+**Google Ads campaigns (focus area)**: campaign setup for service businesses
+and online shops (keyword research, ad copy, conversion tracking) plus ongoing
+monthly management. Price on request, quoted before the start. The ad budget
+is paid directly to Google.
+
+**GTM & GA4 Setup**: from €390 for a simple setup
 (1 domain, 2-3 conversion events, Consent Mode v2 + standard CMP, basic
 documentation). Larger setups (more events, DataLayer planning, cross-domain,
 server-side tracking, Google Ads, CRM integration) are quoted by scope before
 the start.
-
-**Website Implementation (WordPress or custom coded)**: from €890. Larger
-websites, several languages or a shop are quoted by scope before the start.
 
 **Billing**: fixed price for clearly defined projects, by the hour for
 extensions and changes that cannot be scoped up front, monthly for care.
@@ -72,7 +77,7 @@ Shop integration and multi-language setups are quoted individually.
 
 **Care-free package**
 - Starter: from €49/month - hosting, SSL, WordPress/plugin/security updates, backups, small changes, direct contact
-- Plus: from €99/month - additionally tracking maintenance, monthly mini-reporting, priority response
+- Plus: from €99/month - additionally tracking maintenance, monthly mini-reporting
 - Cancel monthly
 
 ### 2.2 Tracking extensions (folded into fixed-price quote)
