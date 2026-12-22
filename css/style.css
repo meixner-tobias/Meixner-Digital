@@ -1939,7 +1939,6 @@ blockquote {
   color: var(--text-soft); line-height: 1.6;
 }
 .addon-box strong { display: block; color: var(--signal-text); margin-bottom: 6px; }
-.addon-price { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--text); }
 
 /* Drei Spalten: Leistung, Agenturpreis, mein Preis. Kopf und Zeilen teilen
    dasselbe Raster, sonst stehen die Werte nicht untereinander. */

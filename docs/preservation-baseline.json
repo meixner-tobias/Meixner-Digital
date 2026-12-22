@@ -11518,8 +11518,8 @@
       ],
       "language": "en",
       "title": "Contact - Get a free quote | Tobias Meixner Würzburg",
-      "main_text_sha256": "32b357c7368943bb6403ae5eb8ce85e5492341d3a337fb9ec9233c87316f0bec",
-      "main_text_characters": 3074,
+      "main_text_sha256": "b7f1b0b8f0f5c3c8124c0613c41380be5be78cb333ac927934b44b54e00d6344",
+      "main_text_characters": 3050,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -13949,7 +13949,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basic",
-                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
+                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Booked together with website implementation it costs less than separately.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -14081,7 +14081,7 @@
                   "name": "Can I combine several services or book everything together?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Every service is available on its own, but you can also book everything together: website, Google Ads campaigns, tracking and ongoing care. The advantage: everything fits together from the start, the campaigns lead to a website built for them, and you see clearly what they deliver. You have one point of contact and get one quote for the whole thing. If you book website and tracking together, you get 20% off the tracking base setup and all selected tracking modules (server-side, Google Ads, CRM)."
+                    "text": "Yes. Every service is available on its own, but you can also book everything together: website, Google Ads campaigns, tracking and ongoing care. The advantage: everything fits together from the start, the campaigns lead to a website built for them, and you see clearly what they deliver. You have one point of contact and get one quote for the whole thing. If you book several services together, you pay less than for each service separately."
                   }
                 },
                 {
@@ -14275,8 +14275,8 @@
       ],
       "language": "en",
       "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
-      "main_text_sha256": "7bbc92bcfaa819797d03e1699569363985d865ced53055aa6d66ab1c3eec72d3",
-      "main_text_characters": 13818,
+      "main_text_sha256": "c92aad2a51f0985983389d50863672aaf35d4d9bb8900798c506227741cfba89",
+      "main_text_characters": 13677,
       "ids": [
         "betreuung",
         "burger",
@@ -14306,7 +14306,6 @@
       "classes": [
         "active",
         "addon-box",
-        "addon-price",
         "btn",
         "btn-full",
         "btn-ghost",
@@ -16185,8 +16184,8 @@
       ],
       "language": "de",
       "title": "Kontakt - Unverbindlich anfragen | Tobias Meixner Würzburg",
-      "main_text_sha256": "099054b16eb9510b605d1ddf68e9ce631212a8737f3c8ea95a5039c498027bd1",
-      "main_text_characters": 3297,
+      "main_text_sha256": "cd02f5176786c64d742deca4281e64ca9917a4706f95f183216af3193015cdc2",
+      "main_text_characters": 3266,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -16579,7 +16578,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basis",
-                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
+                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Zusammen mit einer Website-Umsetzung günstiger als einzeln.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -16711,7 +16710,7 @@
                   "name": "Kann ich mehrere Leistungen kombinieren oder alles zusammen buchen?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ja. Jede Leistung gibt es einzeln, du kannst aber auch alles zusammen buchen: Website, Google-Ads-Kampagnen, Tracking und laufende Betreuung. Der Vorteil: Alles passt von Anfang an zusammen, die Kampagnen führen auf eine Website, die dafür gebaut ist, und du siehst sauber, was sie bringen. Du hast einen Ansprechpartner und bekommst ein Angebot für das Ganze. Wer Website und Tracking zusammen bucht, bekommt 20 % Rabatt auf das Tracking-Basis-Setup und auf alle gewählten Tracking-Module (Server-Side, Google Ads, CRM)."
+                    "text": "Ja. Jede Leistung gibt es einzeln, du kannst aber auch alles zusammen buchen: Website, Google-Ads-Kampagnen, Tracking und laufende Betreuung. Der Vorteil: Alles passt von Anfang an zusammen, die Kampagnen führen auf eine Website, die dafür gebaut ist, und du siehst sauber, was sie bringen. Du hast einen Ansprechpartner und bekommst ein Angebot für das Ganze. Wer mehrere Leistungen zusammen bucht, zahlt weniger als für die Leistungen einzeln."
                   }
                 },
                 {
@@ -16905,8 +16904,8 @@
       ],
       "language": "de",
       "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
-      "main_text_sha256": "332bc878772e983058ac888075fb6277a438685b995fc854ca0da28b5ca20447",
-      "main_text_characters": 14528,
+      "main_text_sha256": "45611a57343d8ba7ff7e028092b0f788fe83337237a4dd3780ada6512778830a",
+      "main_text_characters": 14345,
       "ids": [
         "betreuung",
         "burger",
@@ -16936,7 +16935,6 @@
       "classes": [
         "active",
         "addon-box",
-        "addon-price",
         "btn",
         "btn-full",
         "btn-ghost",
@@ -18883,6 +18881,22 @@
         "Zeile 'Praxisbeispiel: Website mit Terminbuchung für Christine Vinzent' (EN: 'Real example: ...') samt Link aus dem Hinweistext der Website-Karte entfernt."
       ],
       "unveraendert": "Alle übrigen Texte, Preise, Links und Bilder der beiden Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Entscheidung Tobias (Karte im Projekt-Thread, 22.12.2026): Bundle-Rabatt nur noch als Hinweis ohne Prozentzahl.",
+      "pages": [
+        "leistungen/index.html",
+        "en/services/index.html",
+        "kontakt/index.html",
+        "en/contact/index.html"
+      ],
+      "changes": [
+        "Leistungen DE/EN: Kasten in der Karte Website-Umsetzung heisst '+ Tracking gleich mit dazu' mit dem Hinweis 'zusammen weniger als einzeln, Preis steht im Angebot'; Preisschild '- 20 % Bundle' entfernt.",
+        "Leistungen DE/EN: FAQ 'mehrere Leistungen kombinieren' (sichtbar und JSON-LD) nennt statt 20 % Rabatt den allgemeinen Hinweis; Offer 'GTM & GA4 Setup' im JSON-LD ohne Prozentzahl.",
+        "Kontakt DE/EN: Zusatzfeld heisst '+ Tracking direkt mit dazu' ohne Prozentzahl."
+      ],
+      "unveraendert": "Alle Preise ('ab'-Preise), alle uebrigen Texte, Links und Bilder der vier Seiten."
     }
   ]
 }

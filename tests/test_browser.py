@@ -325,6 +325,12 @@ class BrowserTests(unittest.TestCase):
                 for topic, panel in [("tracking", "addonBoxTracking"), ("betreuung", "addonBoxBetreuung")]:
                     self.page.locator(f"input[name=topic][value={topic}]").check()
                     self.assertTrue(self.page.locator("#" + panel).is_visible())
+                # Tracking ist jetzt eigene Leistung: das Zusatzfeld zur Website waere doppelt.
+                self.assertFalse(self.page.locator("#addonBox").is_visible())
+                self.assertIn(self.page.locator("#addon_tracking_val").input_value(), ["Nein", "No"])
+                self.page.locator("input[name=topic][value=tracking]").uncheck()
+                self.assertTrue(self.page.locator("#addonBox").is_visible())
+                self.assertFalse(self.page.locator("#addon_tracking").is_checked())
                 self.page.locator("input[name=topic][value=other]").check()
                 self.assertEqual(1, self.page.locator("input[name=topic]:checked").count())
                 for panel in ["addonBox", "addonBoxTracking", "addonBoxBetreuung"]:

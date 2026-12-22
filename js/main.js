@@ -655,8 +655,11 @@
 
     function updateAddonBox() {
       var topics = getCheckedTopics();
-      if (addonBox)
-        addonBox.hidden = topics.indexOf("website") === -1;
+      // Das Zusatzfeld bietet Tracking zur Website an. Ist Tracking schon als
+      // eigene Leistung gewaehlt, waere das Feld doppelt und bleibt zu.
+      var offerTrackingAddon =
+        topics.indexOf("website") !== -1 && topics.indexOf("tracking") === -1;
+      if (addonBox) addonBox.hidden = !offerTrackingAddon;
       if (addonBoxTracking)
         addonBoxTracking.hidden = topics.indexOf("tracking") === -1;
       if (addonBoxBetreuung)
@@ -678,8 +681,8 @@
         }
       }
 
-      // Tracking-Add-on (Website-Karte) zurücksetzen, wenn Website nicht (mehr) gewählt
-      if (topics.indexOf("website") === -1) {
+      // Tracking-Add-on (Website-Karte) zurücksetzen, sobald das Zusatzfeld zu ist
+      if (!offerTrackingAddon) {
         var addonTrackingCb = document.getElementById("addon_tracking");
         if (addonTrackingCb) addonTrackingCb.checked = false;
         if (addonTrackingValEl) addonTrackingValEl.value = addonTrackingDefault;

@@ -78,8 +78,8 @@ JavaScript, Cloudflare Workers (Resend email).
 ### Tracking extensions (folded into fixed-price quote)
 
 These are common additions to the base setup. No fixed list price - they get
-factored into the fixed-price quote based on actual scope. With a combined
-website order, all tracking extensions come with a 20% bundle discount.
+factored into the fixed-price quote based on actual scope. Booked together
+with a website order they cost less than separately.
 
 - Cross-Domain Tracking - multiple domains/subdomains as one session (e.g.
   marketing site + app subdomain)
@@ -94,9 +94,9 @@ website order, all tracking extensions come with a 20% bundle discount.
 
 ### Combined offerings
 
-- Website + Tracking bundle: 20% discount on tracking base setup and all
-  selected tracking modules (server-side, Google Ads, CRM) when booked
-  together with a website order.
+- Several services together: booking several services together costs less
+  than booking each one separately. No fixed percentage - the price for the
+  combination is part of the quote.
 - For complex setups (B2B SaaS, multi-domain, multiple modules combined,
   custom integrations like Intercom): individual fixed-price quote after
   a short call, typically in the low four-figure range (real example:
