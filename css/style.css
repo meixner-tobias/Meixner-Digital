@@ -2729,9 +2729,12 @@ a.cluster-card-pillar:hover { border-color: var(--signal); }
 }
 .req { color: var(--signal-text); }
 
+/* Seitlicher Innenabstand: Text und Platzhalter stehen nicht mehr direkt an
+   der Kante der Fokusflaeche. 14 px entspricht dem Einzug der Auswahlzeilen
+   (.topic-check, .addon-option), Felder und Auswahl fluchten also. */
 .form-input, .form-textarea, .addon-textarea, select {
   width: 100%;
-  padding: 14px 0;
+  padding: 14px;
   background: transparent;
   border: 0;
   border-bottom: var(--hair) solid var(--line-strong);

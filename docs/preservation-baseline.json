@@ -14171,7 +14171,6 @@
         "/en/blog/prompt-engineering-ecommerce/",
         "/en/contact/",
         "/en/contact/",
-        "/en/projects/#christine-vinzent",
         "/en/contact/",
         "/en/contact/",
         "/en/contact/",
@@ -14276,8 +14275,8 @@
       ],
       "language": "en",
       "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
-      "main_text_sha256": "7c11add9fc9a2f1ff36356d1edc96193979c3d3805cf6427c4fca4cb6da86b7f",
-      "main_text_characters": 13888,
+      "main_text_sha256": "7bbc92bcfaa819797d03e1699569363985d865ced53055aa6d66ab1c3eec72d3",
+      "main_text_characters": 13818,
       "ids": [
         "betreuung",
         "burger",
@@ -16802,7 +16801,6 @@
         "/blog/prompt-engineering-ecommerce/",
         "/kontakt/",
         "/kontakt/",
-        "/projekte/#christine-vinzent",
         "/kontakt/",
         "/kontakt/",
         "/kontakt/",
@@ -16907,8 +16905,8 @@
       ],
       "language": "de",
       "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
-      "main_text_sha256": "1c653d058524bafc5518c40276170d8942222bfeae1f18ff6c9b2d469f4add87",
-      "main_text_characters": 14593,
+      "main_text_sha256": "332bc878772e983058ac888075fb6277a438685b995fc854ca0da28b5ca20447",
+      "main_text_characters": 14528,
       "ids": [
         "betreuung",
         "burger",
@@ -18873,6 +18871,18 @@
         "Angaben zum Projekt stammen aus der oeffentlichen Website christine-vinzent.de (14 Seiten, sechs Angebote, Buchungs-Plugin, acht Terminarten); keine Ergebniszahlen, keine Kundenzitate."
       ],
       "unveraendert": "Preise, Kontaktformular, alle uebrigen Texte und Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Auftrag Tobias: Satz zum Praxisbeispiel in der Karte Website-Umsetzung entfernen.",
+      "pages": [
+        "leistungen/index.html",
+        "en/services/index.html"
+      ],
+      "changes": [
+        "Zeile 'Praxisbeispiel: Website mit Terminbuchung für Christine Vinzent' (EN: 'Real example: ...') samt Link aus dem Hinweistext der Website-Karte entfernt."
+      ],
+      "unveraendert": "Alle übrigen Texte, Preise, Links und Bilder der beiden Seiten."
     }
   ]
 }
