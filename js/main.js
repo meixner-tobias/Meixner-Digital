@@ -146,6 +146,16 @@
     // Projekte sind zugeklappt und werden auf Wunsch geoeffnet - auf jeder
     // Bildschirmbreite gleich. Vorher riss der lange Inhalt die Seite auf.
     cards.forEach(function (card) { card.open = false; });
+    // Ein Link wie /projekte/#christine-vinzent zeigt genau dieses Projekt:
+    // die angesprungene Karte klappt auf, alle anderen bleiben zu.
+    function openFromHash() {
+      var id = window.location.hash.slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target && target.matches("details.case-card-collapsible")) target.open = true;
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
   }
 
   function initFaqAccordion() {

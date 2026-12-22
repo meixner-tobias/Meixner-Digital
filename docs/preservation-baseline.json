@@ -6048,6 +6048,7 @@
         "/en/blog/bypassing-safari-itp/",
         "/en/blog/prompt-engineering-ecommerce/",
         "/en/contact/",
+        "/en/projects/#christine-vinzent",
         "/en/contact/",
         "/en/services/",
         "/en/contact/",
@@ -6154,8 +6155,8 @@
       ],
       "language": "en",
       "title": "About - WordPress & Google Ads Freelancer | Tobias Meixner",
-      "main_text_sha256": "023c032033f656dcb8951112b24054313813370feb18215506858a622ebed7f8",
-      "main_text_characters": 4391,
+      "main_text_sha256": "db0d4188cea09f1b29d6c30523a887af8b271bdd651d7d4fba946fc2dc826a09",
+      "main_text_characters": 4540,
       "ids": [
         "about-hero-heading",
         "burger",
@@ -12006,6 +12007,7 @@
         "https://skillshop.credential.net/7c7f49fe-c3ff-481c-b22b-fb7470d94dd5",
         "https://skillshop.credential.net/61df521c-ab65-49c0-aa1b-6020be5c740c",
         "/en/projects/#own-product",
+        "https://christine-vinzent.de/",
         "https://main-erfolg.de/",
         "https://annette-hamburg.de",
         "https://gumb.app",
@@ -12018,6 +12020,7 @@
         "/en/services/",
         "/en/about/",
         "/en/services/",
+        "/en/projects/#christine-vinzent",
         "/en/projects/#main-erfolg",
         "https://annette-hamburg.de",
         "/en/projects/",
@@ -12092,6 +12095,14 @@
           "height": "425",
           "loading": "lazy",
           "decoding": "async"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent",
+          "class": "proj-logo proj-logo--plate",
+          "width": "128",
+          "height": "40",
+          "loading": "lazy"
         },
         {
           "src": "/assets/img/clients/main-erfolg.webp",
@@ -12200,13 +12211,16 @@
           "data-d": "4"
         },
         {
+          "data-d": "5"
+        },
+        {
           "data-demo": "footer"
         }
       ],
       "language": "en",
       "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
-      "main_text_sha256": "31b771fa0726b9ee049076641991841d67418baea189e5b2a10d4fa04005e375",
-      "main_text_characters": 7208,
+      "main_text_sha256": "22f3cb8403b911ceaa0899f1ee2ca962c232db55713bb21c01e669d8939ee27b",
+      "main_text_characters": 7661,
       "ids": [
         "about-heading",
         "burger",
@@ -12234,6 +12248,7 @@
         "bdot",
         "brand-annette",
         "brand-bikecare",
+        "brand-christine",
         "brand-gumb",
         "brand-mainerfolg",
         "btn",
@@ -12273,6 +12288,7 @@
         "drawer-submenu-nested",
         "fc",
         "fc-1",
+        "fc-2",
         "fc-3",
         "fc-4",
         "fc-lbl",
@@ -12344,10 +12360,12 @@
         "proj-card-founder",
         "proj-foot",
         "proj-grid",
+        "proj-grid--quad",
         "proj-h",
         "proj-link",
         "proj-list",
         "proj-logo",
+        "proj-logo--plate",
         "proj-p",
         "reveal",
         "sec-desc",
@@ -13034,7 +13052,7 @@
         },
         {
           "property": "og:description",
-          "content": "Real projects: WordPress, tracking and campaigns during my internship at Main Erfolg, tracking ecosystem for Gumb AG, full website rebuild with shop for Stefanie Mischka. Freelancer from Würzburg with hands-on experience."
+          "content": "Real projects: WordPress website with its own appointment booking for Christine Vinzent, internship at Main Erfolg, tracking for Gumb AG, website rebuild with shop for Stefanie Mischka."
         },
         {
           "property": "og:image",
@@ -13050,7 +13068,7 @@
         },
         {
           "property": "og:image:alt",
-          "content": "Projects - Main Erfolg, Gumb AG, ANNETTE § HAMBURG, BikeCare"
+          "content": "Projects - Christine Vinzent, Main Erfolg, Gumb AG, ANNETTE § HAMBURG, BikeCare"
         },
         {
           "property": "og:locale",
@@ -13070,7 +13088,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "Real projects: WordPress, tracking and campaigns at Main Erfolg, tracking ecosystem for Gumb AG, website rebuild with shop for Stefanie Mischka. Freelancer from Würzburg."
+          "content": "Real projects: WordPress website with booking for Christine Vinzent, internship at Main Erfolg, tracking for Gumb AG, website rebuild for Stefanie Mischka."
         },
         {
           "name": "twitter:image",
@@ -13264,6 +13282,11 @@
         "/en/blog/bypassing-safari-itp/",
         "/en/blog/prompt-engineering-ecommerce/",
         "/en/contact/",
+        "https://christine-vinzent.de/",
+        "https://christine-vinzent.de/",
+        "#christine-vinzent",
+        "https://christine-vinzent.de/",
+        "/en/contact/",
         "https://main-erfolg.de/",
         "/en/contact/",
         "https://gumb.app",
@@ -13295,6 +13318,40 @@
         "https://www.linkedin.com/in/meixner-tobias"
       ],
       "images": [
+        {
+          "src": "/assets/img/clients/christine-vinzent-website-800.webp",
+          "srcset": "/assets/img/clients/christine-vinzent-website-800.webp 800w, /assets/img/clients/christine-vinzent-website-1600.webp 1600w",
+          "sizes": "(max-width: 899px) 86vw, 520px",
+          "alt": "Home page of the Christine Vinzent website",
+          "width": "800",
+          "height": "500",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent - alternative practitioner",
+          "class": "mw-teaser-logo",
+          "width": "141",
+          "height": "44",
+          "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent-zeichen.webp",
+          "alt": "Christine Vinzent - alternative practitioner",
+          "class": "case-summary-logo case-summary-logo--plate",
+          "width": "84",
+          "height": "26",
+          "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent - alternative practitioner",
+          "class": "case-logo",
+          "width": "83",
+          "height": "26",
+          "loading": "lazy"
+        },
         {
           "src": "/assets/img/clients/main-erfolg.webp",
           "alt": "Main Erfolg - consulting & implementation in Mainfranken",
@@ -13460,11 +13517,12 @@
       ],
       "language": "en",
       "title": "Projects - WordPress, Google Ads & Tracking Experience | Tobias Meixner",
-      "main_text_sha256": "968912557f9546ce5dfbef1824bda10798f2a513aa7ec133f5925441850a6c33",
-      "main_text_characters": 13169,
+      "main_text_sha256": "8d01e9cd29866fd7bea672f306aa78cb7942ca914f25d477738eb0848b3df496",
+      "main_text_characters": 15114,
       "ids": [
         "burger",
         "cases-heading",
+        "christine-vinzent",
         "drawer",
         "gpB-en",
         "gpG-en",
@@ -13487,6 +13545,7 @@
         "badge-intern",
         "brand-annette",
         "brand-bikecare",
+        "brand-christine",
         "brand-gumb",
         "brand-mainerfolg",
         "btn",
@@ -13511,6 +13570,7 @@
         "case-summary-body",
         "case-summary-chevron",
         "case-summary-logo",
+        "case-summary-logo--plate",
         "case-summary-title",
         "case-summary-type",
         "case-summary-year",
@@ -13565,8 +13625,11 @@
         "metric-l",
         "metric-n",
         "metrics",
+        "mw-links",
         "mw-more",
         "mw-teaser",
+        "mw-teaser--client",
+        "mw-teaser-logo",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -14108,6 +14171,7 @@
         "/en/blog/prompt-engineering-ecommerce/",
         "/en/contact/",
         "/en/contact/",
+        "/en/projects/#christine-vinzent",
         "/en/contact/",
         "/en/contact/",
         "/en/contact/",
@@ -14212,8 +14276,8 @@
       ],
       "language": "en",
       "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
-      "main_text_sha256": "7bbc92bcfaa819797d03e1699569363985d865ced53055aa6d66ab1c3eec72d3",
-      "main_text_characters": 13818,
+      "main_text_sha256": "7c11add9fc9a2f1ff36356d1edc96193979c3d3805cf6427c4fca4cb6da86b7f",
+      "main_text_characters": 13888,
       "ids": [
         "betreuung",
         "burger",
@@ -15320,6 +15384,7 @@
         "https://skillshop.credential.net/7c7f49fe-c3ff-481c-b22b-fb7470d94dd5",
         "https://skillshop.credential.net/61df521c-ab65-49c0-aa1b-6020be5c740c",
         "/projekte/#own-product",
+        "https://christine-vinzent.de/",
         "https://main-erfolg.de/",
         "https://annette-hamburg.de",
         "https://gumb.app",
@@ -15332,6 +15397,7 @@
         "/leistungen/",
         "/ueber-mich/",
         "/leistungen/",
+        "/projekte/#christine-vinzent",
         "/projekte/#main-erfolg",
         "https://annette-hamburg.de",
         "/projekte/",
@@ -15406,6 +15472,14 @@
           "height": "425",
           "loading": "lazy",
           "decoding": "async"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent",
+          "class": "proj-logo proj-logo--plate",
+          "width": "128",
+          "height": "40",
+          "loading": "lazy"
         },
         {
           "src": "/assets/img/clients/main-erfolg.webp",
@@ -15514,13 +15588,16 @@
           "data-d": "4"
         },
         {
+          "data-d": "5"
+        },
+        {
           "data-demo": "footer"
         }
       ],
       "language": "de",
       "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
-      "main_text_sha256": "ee3dbf5169ae02d0ee199932e62c808c76135a7e96746ef34cac08287e2bf830",
-      "main_text_characters": 7434,
+      "main_text_sha256": "1440e52c5839d2e5bea57e4d54d1a2bfe9bbc4bcdf8fa37a9c312a296c7decdf",
+      "main_text_characters": 7895,
       "ids": [
         "about-heading",
         "burger",
@@ -15548,6 +15625,7 @@
         "bdot",
         "brand-annette",
         "brand-bikecare",
+        "brand-christine",
         "brand-gumb",
         "brand-mainerfolg",
         "btn",
@@ -15587,6 +15665,7 @@
         "drawer-submenu-nested",
         "fc",
         "fc-1",
+        "fc-2",
         "fc-3",
         "fc-4",
         "fc-lbl",
@@ -15658,10 +15737,12 @@
         "proj-card-founder",
         "proj-foot",
         "proj-grid",
+        "proj-grid--quad",
         "proj-h",
         "proj-link",
         "proj-list",
         "proj-logo",
+        "proj-logo--plate",
         "proj-p",
         "reveal",
         "sec-desc",
@@ -16721,6 +16802,7 @@
         "/blog/prompt-engineering-ecommerce/",
         "/kontakt/",
         "/kontakt/",
+        "/projekte/#christine-vinzent",
         "/kontakt/",
         "/kontakt/",
         "/kontakt/",
@@ -16825,8 +16907,8 @@
       ],
       "language": "de",
       "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
-      "main_text_sha256": "332bc878772e983058ac888075fb6277a438685b995fc854ca0da28b5ca20447",
-      "main_text_characters": 14528,
+      "main_text_sha256": "1c653d058524bafc5518c40276170d8942222bfeae1f18ff6c9b2d469f4add87",
+      "main_text_characters": 14593,
       "ids": [
         "betreuung",
         "burger",
@@ -17027,7 +17109,7 @@
         },
         {
           "property": "og:description",
-          "content": "Echte Projekte: WordPress, Tracking und Kampagnen im Praktikum bei Main Erfolg, Tracking-Ecosystem für die Gumb AG, Website-Neubau mit Shop für Stefanie Mischka. Freelancer aus Würzburg mit echter Praxiserfahrung."
+          "content": "Echte Projekte: WordPress-Website mit eigener Terminbuchung für Christine Vinzent, Praktikum bei Main Erfolg, Tracking für die Gumb AG, Website-Neubau mit Shop für Stefanie Mischka."
         },
         {
           "property": "og:image",
@@ -17043,7 +17125,7 @@
         },
         {
           "property": "og:image:alt",
-          "content": "Projekte - Main Erfolg, Gumb AG, ANNETTE § HAMBURG, BikeCare"
+          "content": "Projekte - Christine Vinzent, Main Erfolg, Gumb AG, ANNETTE § HAMBURG, BikeCare"
         },
         {
           "property": "og:locale",
@@ -17067,7 +17149,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "Echte Projekte: WordPress, Tracking und Kampagnen bei Main Erfolg, Tracking-Ecosystem für Gumb AG, Website-Neubau mit Shop für Stefanie Mischka. Freelancer aus Würzburg."
+          "content": "Echte Projekte: WordPress-Website mit Terminbuchung für Christine Vinzent, Praktikum bei Main Erfolg, Tracking für Gumb AG, Website-Neubau für Stefanie Mischka."
         },
         {
           "name": "twitter:image",
@@ -17224,6 +17306,19 @@
                   "position": 1,
                   "item": {
                     "@type": "CreativeWork",
+                    "name": "Website mit eigener Terminbuchung - Christine Vinzent",
+                    "description": "WordPress-Website für die Heilpraktikerin Christine Vinzent aus Viernheim: 14 Seiten, eine eigene Seite je Angebot und ein selbst entwickeltes Buchungs-Plugin mit acht Terminarten, per Videocall oder vor Ort. Dazu SEO-Grundlagen mit strukturierten Daten und ein Cookie-Banner.",
+                    "url": "https://christine-vinzent.de/",
+                    "author": {
+                      "@id": "https://meixner-tobias.com/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "item": {
+                    "@type": "CreativeWork",
                     "name": "Pflichtpraktikum Main Erfolg - Website-Erstellung mit WordPress, Tracking & Kampagnen",
                     "description": "Website-Erstellung mit WordPress (Plugins, MU-Plugins, Shortcodes, eigener Code), Tracking und viele Google-Ads-Kampagnen. Sechsmonatiges Pflichtpraktikum (09/2026 - 02/2027) im E-Commerce-Studium bei der Agentur Main Erfolg in Würzburg: komplettes Tracking für mehrere große Kunden (darunter große Möbelhäuser und ein großer Automobilhersteller) mit Google Tag Manager, Stape und Server-Container für WordPress und Shopify, Erstellung von WordPress-Websites, Konzeption und Entwicklung eigener WordPress-Plugins, GEO mit strukturierten Daten (Schema.org), Google-Ads-Kampagnen sowie Einrichtung von OpenAI Ads inklusive Kampagnen.",
                     "url": "https://main-erfolg.de/",
@@ -17234,7 +17329,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 2,
+                  "position": 3,
                   "item": {
                     "@type": "CreativeWork",
                     "name": "Tracking-Setup Gumb AG",
@@ -17247,7 +17342,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 3,
+                  "position": 4,
                   "item": {
                     "@type": "CreativeWork",
                     "name": "Website ANNETTE § HAMBURG",
@@ -17260,7 +17355,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 4,
+                  "position": 5,
                   "item": {
                     "@type": "CreativeWork",
                     "name": "HERZVOLLGOLD - Landing Page & Meta Ads",
@@ -17273,7 +17368,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 5,
+                  "position": 6,
                   "item": {
                     "@type": "CreativeWork",
                     "name": "Website-Neubau mit Shop & E-Mail-System - Stefanie Mischka",
@@ -17286,7 +17381,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 6,
+                  "position": 7,
                   "item": {
                     "@type": "CreativeWork",
                     "name": "Persönliche Website meixner-tobias.com",
@@ -17351,6 +17446,11 @@
         "/blog/safari-itp-umgehen/",
         "/blog/prompt-engineering-ecommerce/",
         "/kontakt/",
+        "https://christine-vinzent.de/",
+        "https://christine-vinzent.de/",
+        "#christine-vinzent",
+        "https://christine-vinzent.de/",
+        "/kontakt/",
         "https://main-erfolg.de/",
         "/kontakt/",
         "https://gumb.app",
@@ -17382,6 +17482,40 @@
         "https://www.linkedin.com/in/meixner-tobias"
       ],
       "images": [
+        {
+          "src": "/assets/img/clients/christine-vinzent-website-800.webp",
+          "srcset": "/assets/img/clients/christine-vinzent-website-800.webp 800w, /assets/img/clients/christine-vinzent-website-1600.webp 1600w",
+          "sizes": "(max-width: 899px) 86vw, 520px",
+          "alt": "Startseite der Website von Christine Vinzent",
+          "width": "800",
+          "height": "500",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent - Heilpraktikerin",
+          "class": "mw-teaser-logo",
+          "width": "141",
+          "height": "44",
+          "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent-zeichen.webp",
+          "alt": "Christine Vinzent - Heilpraktikerin",
+          "class": "case-summary-logo case-summary-logo--plate",
+          "width": "84",
+          "height": "26",
+          "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/clients/christine-vinzent.webp",
+          "alt": "Christine Vinzent - Heilpraktikerin",
+          "class": "case-logo",
+          "width": "83",
+          "height": "26",
+          "loading": "lazy"
+        },
         {
           "src": "/assets/img/clients/main-erfolg.webp",
           "alt": "Main Erfolg - Beratung & Umsetzung in Mainfranken",
@@ -17547,11 +17681,12 @@
       ],
       "language": "de",
       "title": "Projekte - WordPress, Google Ads & Tracking Praxis | Tobias Meixner",
-      "main_text_sha256": "7ee89d4e983030bda2bdde20f82b3d1676b6bf54eeb18a69acbbd9196dc78079",
-      "main_text_characters": 13662,
+      "main_text_sha256": "17483aa56796f216e905f9809f72eb728e2143702de98eb254eee964427e26fb",
+      "main_text_characters": 15578,
       "ids": [
         "burger",
         "cases-heading",
+        "christine-vinzent",
         "drawer",
         "gpB-de",
         "gpG-de",
@@ -17574,6 +17709,7 @@
         "badge-intern",
         "brand-annette",
         "brand-bikecare",
+        "brand-christine",
         "brand-gumb",
         "brand-mainerfolg",
         "btn",
@@ -17598,6 +17734,7 @@
         "case-summary-body",
         "case-summary-chevron",
         "case-summary-logo",
+        "case-summary-logo--plate",
         "case-summary-title",
         "case-summary-type",
         "case-summary-year",
@@ -17679,8 +17816,11 @@
         "metric-l",
         "metric-n",
         "metrics",
+        "mw-links",
         "mw-more",
         "mw-teaser",
+        "mw-teaser--client",
+        "mw-teaser-logo",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -18148,6 +18288,7 @@
         "/blog/safari-itp-umgehen/",
         "/blog/prompt-engineering-ecommerce/",
         "/kontakt/",
+        "/projekte/#christine-vinzent",
         "/kontakt/",
         "/leistungen/",
         "/kontakt/",
@@ -18254,8 +18395,8 @@
       ],
       "language": "de",
       "title": "Über mich - WordPress & Google Ads Freelancer | Tobias Meixner",
-      "main_text_sha256": "8f8aecaab3b0101c4f04020929cdd89b25bd7bd1765f04959d62182a0727a927",
-      "main_text_characters": 4839,
+      "main_text_sha256": "bca710cefa09ada3def6db52fc4deaec87e1b378ee72d016b8e0f97f73510dbf",
+      "main_text_characters": 4985,
       "ids": [
         "about-hero-heading",
         "burger",
@@ -18710,6 +18851,28 @@
         "Leistungen DE/EN: Meta-Beschreibung '€/Monat', Bildbeschreibung des Vorschaubilds"
       ],
       "unveraendert": "Alle Preise, alle Formularfelder mit ihren name- und value-Angaben, Tracking-Einbindung, Kontaktwege, Links zu Kunden und Zertifikaten. Seitentitel und Meta-Beschreibungen ausser den genannten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Christine Vinzent als Kundenprojekt eingetragen (Wunsch von Tobias). Eigener Commit, damit sich dieser Teil getrennt zuruecknehmen laesst.",
+      "pages": [
+        "index.html",
+        "en/index.html",
+        "projekte/index.html",
+        "en/projects/index.html",
+        "ueber-mich/index.html",
+        "en/about/index.html",
+        "leistungen/index.html",
+        "en/services/index.html"
+      ],
+      "changes": [
+        "Startseite DE/EN: Christine Vinzent als erster Eintrag der Referenzliste im Hero und als erste Projektkarte; vier Kundenkarten stehen als 2 x 2.",
+        "Projekte DE/EN: Aufmacher mit Bild der Website und Logo, neuer zugeklappter Eintrag #christine-vinzent als erster Punkt der Kundenprojekte, Zahl 5 -> 6, Einleitung \"Sechs Stationen\", neuer Eintrag im Werdegang, og:description/og:image:alt, ItemList im JSON-LD (nur DE).",
+        "Ueber mich DE/EN: ein Satz mit Link auf das Projekt im zweiten Absatz des Heros.",
+        "Leistungen DE/EN: Praxisbeispiel mit Link in der Karte Website-Umsetzung.",
+        "Angaben zum Projekt stammen aus der oeffentlichen Website christine-vinzent.de (14 Seiten, sechs Angebote, Buchungs-Plugin, acht Terminarten); keine Ergebniszahlen, keine Kundenzitate."
+      ],
+      "unveraendert": "Preise, Kontaktformular, alle uebrigen Texte und Seiten."
     }
   ]
 }

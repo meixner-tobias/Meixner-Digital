@@ -858,7 +858,8 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
    zuvor erfasste sie auch Knoepfe (gemessene 1,92:1 auf der gelben Flaeche),
    das Inhaltsverzeichnis und die Randspalte. */
 :is(.article-content > p, .article-content > ul, .article-content > ol,
-    .legal-p, .sec-desc, .pain-p, .about-p) a:not(.btn),
+    .legal-p, .sec-desc, .pain-p, .about-p, .about-hero-intro,
+    .svc-website-note, .tl-desc) a:not(.btn),
 .intro-box a, .cta-card p a, .sources-box a {
   color: var(--text);
   text-decoration: underline;
@@ -1022,6 +1023,9 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
 .brand-bikecare   { --brand: #f97316; }
 .brand-annette    { --brand: #4aa3ad; }
 .brand-gumb       { --brand: #1debe5; }
+/* Christine Vinzent: ihr Gold #A8874B, aufgehellt und entsaettigt, damit es
+   neben dem Signal-Gelb als eigene Farbe lesbar bleibt (9,7:1 auf Ink). */
+.brand-christine  { --brand: #cdb88f; }
 
 /* Der Farbpunkt braucht 16 px - die Namensspalte waechst entsprechend mit,
    sonst bricht "ANNETTE § HAMBURG" um. */
@@ -1189,7 +1193,12 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   .proj-card-founder > .proj-p { grid-column: 2; grid-row: 3; }
   .proj-card-founder > .proj-list { grid-column: 2; grid-row: 4; }
   .proj-card-founder > .proj-link { grid-column: 2; grid-row: 5; }
+  /* Vier Kundenstationen stehen als 2 x 2, sonst bliebe eine Karte allein. */
+  .proj-grid--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Bei vier Kundenstationen steht das eigene Produkt auf jeder Breite in
+   voller Zeile, sonst haengt es auf dem Tablet allein in der linken Spalte. */
+.proj-grid--quad .proj-card-founder { grid-column: 1 / -1; }
 
 .proj-card {
   display: flex; flex-direction: column;
@@ -1216,6 +1225,14 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   margin-bottom: 18px;
   opacity: 0.9;
 }
+
+/* Logos, die nur auf hellem Grund funktionieren, bringen ihre helle Platte
+   im Bild mit. Sie werden nicht abgedunkelt und stehen etwas groesser. */
+.proj-logo--plate { height: 40px; opacity: 1; border-radius: var(--r-control); }
+/* Gleiche Logohoehe in der Reihe: die schmaleren Logos stehen mittig in der
+   Hoehe der Platte, damit die Titel daneben auf einer Linie beginnen. */
+.proj-grid--quad .proj-card:not(.proj-card-founder) > .proj-logo:not(.proj-logo--plate) { margin-block: 7px 25px; }
+.case-summary-logo--plate { border-radius: var(--r-control); }
 
 .proj-h {
   font-size: var(--t-h3); font-weight: 560;
@@ -3375,6 +3392,18 @@ html:not(.motion-paused) .flow-signal { animation: flow-travel 9s linear infinit
 .mw-teaser p { color: var(--text-soft); max-width: 52ch; }
 .mw-teaser .mw-more { display: inline-block; margin-top: 14px; padding-block: 6px; }
 .demo-more { margin-top: 18px; font-size: var(--t-ui); color: var(--text-soft); }
+/* Kundenprojekt als Aufmacher ueber der Projektliste: Bild der Website,
+   Logo auf heller Platte, zwei Links. */
+.mw-teaser--client { border-top: 2px solid var(--brand, var(--line-strong)); }
+.mw-teaser--client > a { display: block; }
+.mw-teaser img.mw-teaser-logo {
+  width: auto; height: 44px; border: 0;
+  margin: 12px 0 16px; border-radius: var(--r-control);
+}
+.mw-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
+@media (min-width: 900px) {
+  .mw-teaser.mw-teaser--client { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
 @media (min-width: 900px) {
   .mw-teaser { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 }
