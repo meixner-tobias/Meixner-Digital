@@ -824,7 +824,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -834,7 +834,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -1429,7 +1430,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -1439,7 +1440,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -2480,7 +2482,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -2490,7 +2492,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -2951,7 +2954,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -2961,7 +2964,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -3476,7 +3480,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -3486,7 +3490,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -4078,7 +4083,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -4088,7 +4093,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -4564,7 +4570,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -4574,7 +4580,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -5206,7 +5213,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -5216,7 +5223,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -6591,7 +6599,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -6601,7 +6609,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -7191,7 +7200,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -7201,7 +7210,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -7787,7 +7797,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -7797,7 +7807,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -8838,7 +8849,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -8848,7 +8859,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -9301,7 +9313,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -9311,7 +9323,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -9825,7 +9838,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -9835,7 +9848,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -10326,7 +10340,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -10336,7 +10350,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -10968,7 +10983,7 @@
       ],
       "images": [
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
+          "src": "/assets/img/about/tobias-meixner-avatar.jpg",
           "alt": "Tobias Meixner",
           "width": "48",
           "height": "48",
@@ -10978,7 +10993,8 @@
       "sources": [
         {
           "type": "image/webp",
-          "srcset": "/assets/img/about/ueber-mich-roadtrip.webp"
+          "srcset": "/assets/img/about/tobias-meixner-avatar-96.webp 96w, /assets/img/about/tobias-meixner-avatar-192.webp 192w",
+          "sizes": "48px"
         }
       ],
       "forms": [],
@@ -11518,8 +11534,8 @@
       ],
       "language": "en",
       "title": "Contact - Get a free quote | Tobias Meixner Würzburg",
-      "main_text_sha256": "32b357c7368943bb6403ae5eb8ce85e5492341d3a337fb9ec9233c87316f0bec",
-      "main_text_characters": 3074,
+      "main_text_sha256": "b7f1b0b8f0f5c3c8124c0613c41380be5be78cb333ac927934b44b54e00d6344",
+      "main_text_characters": 3050,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -12056,10 +12072,10 @@
           "height": "24"
         },
         {
-          "src": "/assets/img/about/tobias-meixner-portrait.jpg",
-          "alt": "Tobias Meixner - Freelancer from Würzburg",
-          "width": "390",
-          "height": "488",
+          "src": "/assets/img/about/tobias-meixner-portrait-kueste.jpg",
+          "alt": "Tobias Meixner, freelancer from Würzburg, smiling in a blue blazer with the sea and evening sky behind him",
+          "width": "720",
+          "height": "900",
           "loading": "eager",
           "fetchpriority": "high",
           "decoding": "async"
@@ -12089,10 +12105,10 @@
           "decoding": "async"
         },
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
-          "alt": "Tobias Meixner on the road by the coast",
-          "width": "340",
-          "height": "425",
+          "src": "/assets/img/about/tobias-meixner-kueste.jpg",
+          "alt": "Tobias Meixner in a blue blazer on the coast, with the sea at sunset behind him",
+          "width": "800",
+          "height": "1000",
           "loading": "lazy",
           "decoding": "async"
         },
@@ -12139,13 +12155,23 @@
       ],
       "sources": [
         {
-          "srcset": "/assets/img/about/tobias-meixner-portrait-560.webp 560w, /assets/img/about/tobias-meixner-portrait-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 560px",
-          "type": "image/webp"
+          "media": "(max-width: 899px)",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-quer-480.webp 480w, /assets/img/about/tobias-meixner-portrait-kueste-quer-720.webp 720w, /assets/img/about/tobias-meixner-portrait-kueste-quer-960.webp 960w",
+          "sizes": "92vw",
+          "type": "image/webp",
+          "width": "960",
+          "height": "720"
         },
         {
-          "srcset": "/assets/img/about/ueber-mich-roadtrip-560.webp 560w, /assets/img/about/ueber-mich-roadtrip-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 400px",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-416.webp 416w, /assets/img/about/tobias-meixner-portrait-kueste-720.webp 720w",
+          "sizes": "(min-width: 1280px) 411px, 32vw",
+          "type": "image/webp",
+          "width": "720",
+          "height": "900"
+        },
+        {
+          "srcset": "/assets/img/about/tobias-meixner-kueste-400.webp 400w, /assets/img/about/tobias-meixner-kueste-800.webp 800w",
+          "sizes": "(max-width: 899px) 92vw, (max-width: 1279px) 31vw, 392px",
           "type": "image/webp"
         },
         {
@@ -13949,7 +13975,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basic",
-                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
+                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Booked together with website implementation it costs less than separately.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -14081,7 +14107,7 @@
                   "name": "Can I combine several services or book everything together?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Every service is available on its own, but you can also book everything together: website, Google Ads campaigns, tracking and ongoing care. The advantage: everything fits together from the start, the campaigns lead to a website built for them, and you see clearly what they deliver. You have one point of contact and get one quote for the whole thing. If you book website and tracking together, you get 20% off the tracking base setup and all selected tracking modules (server-side, Google Ads, CRM)."
+                    "text": "Yes. Every service is available on its own, but you can also book everything together: website, Google Ads campaigns, tracking and ongoing care. The advantage: everything fits together from the start, the campaigns lead to a website built for them, and you see clearly what they deliver. You have one point of contact and get one quote for the whole thing. If you book several services together, you pay less than for each service separately."
                   }
                 },
                 {
@@ -14171,7 +14197,6 @@
         "/en/blog/prompt-engineering-ecommerce/",
         "/en/contact/",
         "/en/contact/",
-        "/en/projects/#christine-vinzent",
         "/en/contact/",
         "/en/contact/",
         "/en/contact/",
@@ -14276,8 +14301,8 @@
       ],
       "language": "en",
       "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
-      "main_text_sha256": "7c11add9fc9a2f1ff36356d1edc96193979c3d3805cf6427c4fca4cb6da86b7f",
-      "main_text_characters": 13888,
+      "main_text_sha256": "c92aad2a51f0985983389d50863672aaf35d4d9bb8900798c506227741cfba89",
+      "main_text_characters": 13677,
       "ids": [
         "betreuung",
         "burger",
@@ -14307,7 +14332,6 @@
       "classes": [
         "active",
         "addon-box",
-        "addon-price",
         "btn",
         "btn-full",
         "btn-ghost",
@@ -15433,10 +15457,10 @@
           "height": "24"
         },
         {
-          "src": "/assets/img/about/tobias-meixner-portrait.jpg",
-          "alt": "Tobias Meixner - Freelancer aus Würzburg",
-          "width": "390",
-          "height": "488",
+          "src": "/assets/img/about/tobias-meixner-portrait-kueste.jpg",
+          "alt": "Tobias Meixner, Freelancer aus Würzburg, lächelt im blauen Sakko vor Meer und Abendhimmel",
+          "width": "720",
+          "height": "900",
           "loading": "eager",
           "fetchpriority": "high",
           "decoding": "async"
@@ -15466,10 +15490,10 @@
           "decoding": "async"
         },
         {
-          "src": "/assets/img/about/ueber-mich-roadtrip.jpg",
-          "alt": "Tobias Meixner unterwegs an der Küste",
-          "width": "340",
-          "height": "425",
+          "src": "/assets/img/about/tobias-meixner-kueste.jpg",
+          "alt": "Tobias Meixner im blauen Sakko an der Küste, hinter ihm das Meer bei Sonnenuntergang",
+          "width": "800",
+          "height": "1000",
           "loading": "lazy",
           "decoding": "async"
         },
@@ -15516,13 +15540,23 @@
       ],
       "sources": [
         {
-          "srcset": "/assets/img/about/tobias-meixner-portrait-560.webp 560w, /assets/img/about/tobias-meixner-portrait-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 560px",
-          "type": "image/webp"
+          "media": "(max-width: 899px)",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-quer-480.webp 480w, /assets/img/about/tobias-meixner-portrait-kueste-quer-720.webp 720w, /assets/img/about/tobias-meixner-portrait-kueste-quer-960.webp 960w",
+          "sizes": "92vw",
+          "type": "image/webp",
+          "width": "960",
+          "height": "720"
         },
         {
-          "srcset": "/assets/img/about/ueber-mich-roadtrip-560.webp 560w, /assets/img/about/ueber-mich-roadtrip-1120.webp 1120w",
-          "sizes": "(max-width: 899px) 92vw, 400px",
+          "srcset": "/assets/img/about/tobias-meixner-portrait-kueste-416.webp 416w, /assets/img/about/tobias-meixner-portrait-kueste-720.webp 720w",
+          "sizes": "(min-width: 1280px) 411px, 32vw",
+          "type": "image/webp",
+          "width": "720",
+          "height": "900"
+        },
+        {
+          "srcset": "/assets/img/about/tobias-meixner-kueste-400.webp 400w, /assets/img/about/tobias-meixner-kueste-800.webp 800w",
+          "sizes": "(max-width: 899px) 92vw, (max-width: 1279px) 31vw, 392px",
           "type": "image/webp"
         },
         {
@@ -16186,8 +16220,8 @@
       ],
       "language": "de",
       "title": "Kontakt - Unverbindlich anfragen | Tobias Meixner Würzburg",
-      "main_text_sha256": "099054b16eb9510b605d1ddf68e9ce631212a8737f3c8ea95a5039c498027bd1",
-      "main_text_characters": 3297,
+      "main_text_sha256": "cd02f5176786c64d742deca4281e64ca9917a4706f95f183216af3193015cdc2",
+      "main_text_characters": 3266,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -16580,7 +16614,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basis",
-                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
+                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Zusammen mit einer Website-Umsetzung günstiger als einzeln.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -16712,7 +16746,7 @@
                   "name": "Kann ich mehrere Leistungen kombinieren oder alles zusammen buchen?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ja. Jede Leistung gibt es einzeln, du kannst aber auch alles zusammen buchen: Website, Google-Ads-Kampagnen, Tracking und laufende Betreuung. Der Vorteil: Alles passt von Anfang an zusammen, die Kampagnen führen auf eine Website, die dafür gebaut ist, und du siehst sauber, was sie bringen. Du hast einen Ansprechpartner und bekommst ein Angebot für das Ganze. Wer Website und Tracking zusammen bucht, bekommt 20 % Rabatt auf das Tracking-Basis-Setup und auf alle gewählten Tracking-Module (Server-Side, Google Ads, CRM)."
+                    "text": "Ja. Jede Leistung gibt es einzeln, du kannst aber auch alles zusammen buchen: Website, Google-Ads-Kampagnen, Tracking und laufende Betreuung. Der Vorteil: Alles passt von Anfang an zusammen, die Kampagnen führen auf eine Website, die dafür gebaut ist, und du siehst sauber, was sie bringen. Du hast einen Ansprechpartner und bekommst ein Angebot für das Ganze. Wer mehrere Leistungen zusammen bucht, zahlt weniger als für die Leistungen einzeln."
                   }
                 },
                 {
@@ -16802,7 +16836,6 @@
         "/blog/prompt-engineering-ecommerce/",
         "/kontakt/",
         "/kontakt/",
-        "/projekte/#christine-vinzent",
         "/kontakt/",
         "/kontakt/",
         "/kontakt/",
@@ -16907,8 +16940,8 @@
       ],
       "language": "de",
       "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
-      "main_text_sha256": "1c653d058524bafc5518c40276170d8942222bfeae1f18ff6c9b2d469f4add87",
-      "main_text_characters": 14593,
+      "main_text_sha256": "45611a57343d8ba7ff7e028092b0f788fe83337237a4dd3780ada6512778830a",
+      "main_text_characters": 14345,
       "ids": [
         "betreuung",
         "burger",
@@ -16938,7 +16971,6 @@
       "classes": [
         "active",
         "addon-box",
-        "addon-price",
         "btn",
         "btn-full",
         "btn-ghost",
@@ -18873,6 +18905,64 @@
         "Angaben zum Projekt stammen aus der oeffentlichen Website christine-vinzent.de (14 Seiten, sechs Angebote, Buchungs-Plugin, acht Terminarten); keine Ergebniszahlen, keine Kundenzitate."
       ],
       "unveraendert": "Preise, Kontaktformular, alle uebrigen Texte und Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Auftrag Tobias: Satz zum Praxisbeispiel in der Karte Website-Umsetzung entfernen.",
+      "pages": [
+        "leistungen/index.html",
+        "en/services/index.html"
+      ],
+      "changes": [
+        "Zeile 'Praxisbeispiel: Website mit Terminbuchung für Christine Vinzent' (EN: 'Real example: ...') samt Link aus dem Hinweistext der Website-Karte entfernt."
+      ],
+      "unveraendert": "Alle übrigen Texte, Preise, Links und Bilder der beiden Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Entscheidung Tobias (Karte im Projekt-Thread, 22.12.2026): Bundle-Rabatt nur noch als Hinweis ohne Prozentzahl.",
+      "pages": [
+        "leistungen/index.html",
+        "en/services/index.html",
+        "kontakt/index.html",
+        "en/contact/index.html"
+      ],
+      "changes": [
+        "Leistungen DE/EN: Kasten in der Karte Website-Umsetzung heisst '+ Tracking gleich mit dazu' mit dem Hinweis 'zusammen weniger als einzeln, Preis steht im Angebot'; Preisschild '- 20 % Bundle' entfernt.",
+        "Leistungen DE/EN: FAQ 'mehrere Leistungen kombinieren' (sichtbar und JSON-LD) nennt statt 20 % Rabatt den allgemeinen Hinweis; Offer 'GTM & GA4 Setup' im JSON-LD ohne Prozentzahl.",
+        "Kontakt DE/EN: Zusatzfeld heisst '+ Tracking direkt mit dazu' ohne Prozentzahl."
+      ],
+      "unveraendert": "Alle Preise ('ab'-Preise), alle uebrigen Texte, Links und Bilder der vier Seiten."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Auftrag Tobias (Projekt-Thread, 22.12.2026, 23:20): neues Porträt im Sakko an der Küste in den Hero, das alte Foto mit Kappe und Pullover überall ersetzen.",
+      "pages": [
+        "index.html",
+        "en/index.html",
+        "blog/answer-engine-optimization/index.html",
+        "blog/google-ads-enhanced-conversions/index.html",
+        "blog/meta-capi-server-side-gtm/index.html",
+        "blog/performance-max-vs-advantage-plus/index.html",
+        "blog/prompt-engineering-ecommerce/index.html",
+        "blog/safari-itp-umgehen/index.html",
+        "blog/server-side-tracking/index.html",
+        "blog/stape-io-einrichten/index.html",
+        "en/blog/answer-engine-optimization/index.html",
+        "en/blog/bypassing-safari-itp/index.html",
+        "en/blog/google-ads-enhanced-conversions/index.html",
+        "en/blog/meta-capi-server-side-gtm/index.html",
+        "en/blog/performance-max-vs-advantage-plus/index.html",
+        "en/blog/prompt-engineering-ecommerce/index.html",
+        "en/blog/server-side-tracking/index.html",
+        "en/blog/stape-io-setup/index.html"
+      ],
+      "changes": [
+        "Startseite DE/EN, Hero: Bild tobias-meixner-portrait-kueste (Hochformat 4:5 ab 900 px, Querformat 4:3 darunter, je eigene WebP-Größen), neuer Alt-Text, width/height 720 x 900.",
+        "Startseite DE/EN, Abschnitt Über mich: Foto mit Kappe (ueber-mich-roadtrip) ersetzt durch tobias-meixner-kueste (weiter Ausschnitt desselben Fotos), neuer Alt-Text, width/height 800 x 1000.",
+        "16 Blogartikel DE/EN: Autorenbild ueber-mich-roadtrip ersetzt durch tobias-meixner-avatar (96 und 192 px statt 1231 px)."
+      ],
+      "unveraendert": "Alle Texte, Links, Metadaten und strukturierten Daten; das Personenbild in den strukturierten Daten (Profilbild2.jpg) bleibt."
     }
   ]
 }

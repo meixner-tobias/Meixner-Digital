@@ -84,8 +84,7 @@ Shop integration and multi-language setups are quoted individually.
 
 These are common additions to the base setup. No fixed standalone list
 price - they get factored into the fixed-price quote based on actual scope.
-With a combined website order, all tracking extensions come with a 20%
-bundle discount.
+Booked together with a website order they cost less than separately.
 
 - **Cross-Domain Tracking** - merge multiple domains/subdomains into one
   session (e.g. marketing site + app subdomain)
@@ -100,7 +99,7 @@ bundle discount.
 
 ### 2.3 Combined offerings
 
-- **Website + Tracking bundle** - 20% discount on the tracking base setup AND all selected tracking extensions when booked together with a website order. Applies wherever work happens in parallel to the website build.
+- **Several services together** - booking several services together costs less than booking each one separately. There is no fixed percentage; the price for the combination is part of the quote.
 - **Complex B2B SaaS / multi-extension setups** - typically low four-figure range, individually scoped after a short call. Example: €1,100 for GTM/GA4 + CRM + Intercom + cross-domain (excluding server-side and Google Ads).
 - **Meta Pixel & CAPI** - NOT in standard offer by design (handed off to the paid-ads owner for cleanest result); foundation prepared (consent, sGTM, CAPI-ready subdomain) so handover is smooth; full setup on explicit request
 
