@@ -108,7 +108,7 @@ mit und ohne JavaScript.
 | Nav-Unterstreichung | Hover | Linie fährt von links ein | 280 ms | — | bleibt |
 | Button-Füllung | Hover, Fokus | Füllung fährt nach unten weg | 280 ms | — | bleibt |
 | FAQ öffnen | Klick, Enter | Höhe 0 → natürliche Höhe | 350 ms | je Öffnung | ohne Animation |
-| Tracking-Signale | dauerhaft | Punkt entlang der Messkette | 7 s Zyklus | **endlos** | aus |
+| Signal der Ablaufgrafik | dauerhaft | Punkt läuft die Kette „Vom Klick zur Anfrage“ entlang, am Telefon senkrecht, ab 860 px waagerecht | 9 s Zyklus | **endlos** | aus |
 
 **Genau ein orchestrierter Moment**: der Hero-Auftritt. Kein Einblenden pro
 Abschnitt.
@@ -162,7 +162,7 @@ einen noch laufenden Hero-Auftritt.
 
 WCAG 2.2 „Pause, Stop, Hide" greift bei Bewegung, die selbsttätig startet,
 länger als fünf Sekunden läuft und neben anderem Inhalt steht. Das ist genau
-die Menge der `infinite`-Animationen — hier einzig die Tracking-Signale.
+die Menge der `infinite`-Animationen — hier einzig das Signal der Ablaufgrafik.
 Einmal-Auftritte enden von selbst, scroll-gebundene Animationen laufen nur,
 solange gescrollt wird. `tests/test_static.py` prüft entsprechend eng.
 
