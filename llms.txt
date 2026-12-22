@@ -52,20 +52,18 @@ JavaScript, Cloudflare Workers (Resend email).
 
 ## Services / Leistungen
 
-### Main services (3 core offerings) — tier-based pricing
+### Main services (3 core offerings) — "from" prices
 
-- [GTM & GA4 Setup](/en/services/) — focus area. Three complexity tiers:
-  * Basic: from €390 (1 domain, 2-3 events, Consent Mode v2, no CRM)
-  * Standard: €800-1,200 (5+ events, DataLayer planning, Custom Dimensions/
-    Conversions, cross-domain, extensive handover)
-  * B2B SaaS: €1,300-2,500 (+ CRM integration, custom integrations like
-    Intercom, lead-source/UTM attribution end-to-end)
-- [Website Implementation](/en/services/) — with WordPress or custom coded:
-  * Basic: from €890 (3-5 pages, modern design, SSL, hosting, Schema.org)
-  * Extended: €1,500-3,000 (6-10 pages, individual sections, SEO copywriting)
-  * Multi-language or shop integration: individual quote
+- [GTM & GA4 Setup](/en/services/) — focus area. From €390 for a simple setup
+  (1 domain, 2-3 events, Consent Mode v2). Larger setups (more events, several
+  domains, server-side tracking, Google Ads, CRM integration) are quoted by
+  scope before the start.
+- [Website Implementation](/en/services/) — with WordPress or custom coded.
+  From €890. Larger websites, several languages or a shop are quoted by scope.
+- Billing: fixed price for clearly defined projects, by the hour for
+  extensions and changes that cannot be scoped up front, monthly for care.
 - [Care-free package](/en/services/) — from €49/month (Starter) or €99/month
-  (Plus). Starter: hosting, SSL, small changes, direct contact, technical
+  (Plus). Starter: hosting, SSL, WordPress/plugin/security updates, backups, small changes, direct contact, technical
   support. Plus: additionally tracking maintenance (events & GA4 health),
   monthly mini-reporting, priority response, more capacity for changes.
 

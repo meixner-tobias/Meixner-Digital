@@ -11424,12 +11424,12 @@
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "Standard (€800-1,200)"
+          "value": "Standard (more events and domains)"
         },
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "B2B SaaS (€1,300-2,500)"
+          "value": "B2B SaaS (with CRM integration)"
         },
         {
           "type": "radio",
@@ -11506,8 +11506,8 @@
       ],
       "language": "en",
       "title": "Contact - Get a free quote | Tobias Meixner Würzburg",
-      "main_text_sha256": "f1c8e0702911e7fa61a7ce93be947c2cd528c24525b3bda5b0ecc9226ad6e649",
-      "main_text_characters": 2794,
+      "main_text_sha256": "d43123c2926e26930ebba1b50626e9ca234521aa0e5c3233eafea27f9498a1fe",
+      "main_text_characters": 2781,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -13649,7 +13649,7 @@
         },
         {
           "name": "description",
-          "content": "Tracking specialist & web freelancer from Würzburg, Germany. GTM & GA4 from €390 one-time (Basic tier), extensions like server-side, Google Ads & CRM integration folded into fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care package from €49/mo."
+          "content": "Tracking specialist & web freelancer from Würzburg, Germany. GTM & GA4 from €390 one-time, extensions like server-side, Google Ads & CRM integration folded into fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care package from €49/mo."
         },
         {
           "property": "og:type",
@@ -13665,7 +13665,7 @@
         },
         {
           "property": "og:description",
-          "content": "GTM & GA4 from €390 (Basic tier), extensions like server-side, Google Ads & CRM in fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care from €49/mo."
+          "content": "GTM & GA4 from €390, extensions like server-side, Google Ads & CRM in fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care from €49/mo."
         },
         {
           "property": "og:image",
@@ -13701,7 +13701,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "GTM & GA4 from €390 (Basic tier), extensions in fixed-price quote. GDPR-compliant, no agency markup."
+          "content": "GTM & GA4 from €390, extensions in fixed-price quote. GDPR-compliant, no agency markup."
         },
         {
           "name": "twitter:image",
@@ -13871,7 +13871,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basic",
-                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Basic tier for simple setups from €390. Standard setups with 5+ events, dataLayer planning and Custom Dimensions: €800-1,200. B2B SaaS setups with CRM integration, cross-domain and custom integrations like Intercom: €1,300-2,500. Extensions like server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) are folded into the fixed-price quote based on actual scope. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
+                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -13881,7 +13881,7 @@
                   {
                     "@type": "Offer",
                     "name": "Website Implementation",
-                    "description": "Lean website with WordPress (plugins, MU-plugins, shortcodes) or custom coded, with SSL, imprint, privacy policy, contact form, SEO foundation, Schema.org, sitemap and hosting setup. Performance optimized, tracking-ready. Basic tier (3-5 pages) from €890. Extended setups (6-10 pages, individual sections) €1,500-3,000. Multi-language or shop integration: individual quote.",
+                    "description": "Lean website with WordPress (plugins, MU-plugins, shortcodes) or custom coded, with SSL, imprint, privacy policy, contact form, SEO foundation, Schema.org, sitemap and hosting setup. Performance optimized, tracking-ready. From €890. Larger websites, several languages or a shop by scope, with a quote before we start.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "890",
@@ -14182,13 +14182,12 @@
       ],
       "language": "en",
       "title": "Tracking & WordPress Freelancer Germany: from €390 | Tobias Meixner",
-      "main_text_sha256": "09e80a327afcb92b65acd652cd94692c39fc01637f5cb43b99bbd4ed56c89d34",
-      "main_text_characters": 13660,
+      "main_text_sha256": "237a1acd7144a33ad85a66bfbed4d572c355ea87f34cee1345208fc822a56364",
+      "main_text_characters": 11194,
       "ids": [
         "burger",
         "demo-try-heading",
         "drawer",
-        "extensions-heading-en",
         "faq-heading",
         "faq-q-1",
         "faq-q-10",
@@ -14207,7 +14206,7 @@
         "main-services-heading",
         "nav",
         "process-heading",
-        "scope-heading-en",
+        "scope-heading",
         "services-heading"
       ],
       "classes": [
@@ -14222,9 +14221,6 @@
         "btn-primary",
         "btn-white",
         "burger",
-        "cmp-label",
-        "cmp-new",
-        "cmp-old",
         "container",
         "cta-box",
         "cta-btns",
@@ -14268,9 +14264,6 @@
         "footer-demo",
         "footer-links",
         "footer-row",
-        "hl",
-        "inc-item",
-        "includes-grid",
         "lang-arrow",
         "lang-btn",
         "lang-check",
@@ -14281,6 +14274,7 @@
         "lang-option-text",
         "lang-switch",
         "mw-more",
+        "mw-spec",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -14306,20 +14300,7 @@
         "process-step",
         "process-step-num",
         "reveal",
-        "scope-block",
-        "scope-block-head",
-        "scope-block-sub",
-        "scope-block-title",
         "scope-note",
-        "scope-tier",
-        "scope-tier--saas",
-        "scope-tier--standard",
-        "scope-tier-grid",
-        "scope-tier-grid--two",
-        "scope-tier-label",
-        "scope-tier-list",
-        "scope-tier-multi",
-        "scope-tier-price",
         "sec-desc",
         "sec-head",
         "sec-label",
@@ -14335,28 +14316,13 @@
         "svc-block-icon",
         "svc-block-title",
         "svc-chk",
-        "svc-compare",
-        "svc-compare-grid",
-        "svc-compare-head",
-        "svc-compare-note",
-        "svc-compare-row",
-        "svc-compare-sub",
-        "svc-compare-title",
         "svc-detail-card",
         "svc-detail-grid",
         "svc-detail-text",
         "svc-detail-title",
         "svc-divider",
-        "svc-extensions",
-        "svc-extensions-head",
-        "svc-extensions-list",
-        "svc-extensions-note",
-        "svc-extensions-sub",
-        "svc-extensions-title",
         "svc-feat-list",
         "svc-feat-list--tier",
-        "svc-includes",
-        "svc-includes-title",
         "svc-main",
         "svc-main-card",
         "svc-main-card--tiered",
@@ -16004,12 +15970,12 @@
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "Standard (800-1.200 €)"
+          "value": "Standard (mehr Events und Domains)"
         },
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "B2B SaaS (1.300-2.500 €)"
+          "value": "B2B SaaS (mit CRM-Anbindung)"
         },
         {
           "type": "radio",
@@ -16086,8 +16052,8 @@
       ],
       "language": "de",
       "title": "Kontakt - Unverbindlich anfragen | Tobias Meixner Würzburg",
-      "main_text_sha256": "0c6ec54ba477ff263ced1e521f5bb2d308dc01800270753c4b7bbbd1ea77ade4",
-      "main_text_characters": 3020,
+      "main_text_sha256": "0a545f604f21d27ee79c067e27d2d1ea84c55491b42c9617c4f7493d7d5ee8f3",
+      "main_text_characters": 3017,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -16248,7 +16214,7 @@
         },
         {
           "name": "description",
-          "content": "Tracking-Spezialist & Web-Freelancer aus Würzburg. GTM & GA4 ab 390 € einmalig (Basis-Tier), Erweiterungen wie Server-Side, Google Ads & CRM-Anbindung im Festpreis-Angebot. DSGVO-konform, ohne Agentur-Aufschlag. Website-Umsetzung ab 890 €, Sorglos-Betreuung ab 49 €/Mt."
+          "content": "Tracking-Spezialist & Web-Freelancer aus Würzburg. GTM & GA4 ab 390 €, Erweiterungen wie Server-Side, Google Ads & CRM-Anbindung im Festpreis-Angebot. DSGVO-konform, ohne Agentur-Aufschlag. Website-Umsetzung ab 890 €, Sorglos-Betreuung ab 49 €/Mt."
         },
         {
           "property": "og:type",
@@ -16264,7 +16230,7 @@
         },
         {
           "property": "og:description",
-          "content": "GTM & GA4 ab 390 € (Basis-Tier), Erweiterungen wie Server-Side, Google Ads & CRM im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag. Plus Website-Umsetzung ab 890 € und Sorglos-Betreuung ab 49 €/Mt."
+          "content": "GTM & GA4 ab 390 €, Erweiterungen wie Server-Side, Google Ads & CRM im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag. Plus Website-Umsetzung ab 890 € und Sorglos-Betreuung ab 49 €/Mt."
         },
         {
           "property": "og:image",
@@ -16304,7 +16270,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "GTM & GA4 ab 390 € (Basis-Tier), Erweiterungen im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag."
+          "content": "GTM & GA4 ab 390 €, Erweiterungen im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag."
         },
         {
           "name": "twitter:image",
@@ -16479,7 +16445,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basis",
-                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Basis-Tier für einfache Setups ab 390 €. Standard-Setups mit 5+ Events, DataLayer-Planung und Custom Dimensions liegen bei 800-1.200 €. B2B-SaaS-Setups mit CRM-Anbindung, Cross-Domain und Custom-Integrationen wie Intercom: 1.300-2.500 €. Erweiterungen wie Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) werden je nach Setup ins Festpreis-Angebot eingerechnet. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
+                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -16489,7 +16455,7 @@
                   {
                     "@type": "Offer",
                     "name": "Website-Umsetzung",
-                    "description": "Schlanke Website mit WordPress (Plugins, MU-Plugins, Shortcodes) oder individuell programmiert, mit SSL, Impressum, Datenschutz, Kontaktformular, SEO-Grundstruktur, Schema.org, Sitemap und Hosting-Setup. Performance optimiert, Tracking-ready. Basis-Tier (3-5 Seiten) ab 890 €. Erweiterte Setups (6-10 Seiten, individuelle Sektionen) 1.500-3.000 €. Multi-Language oder Shop-Anbindung: individuelle Kalkulation.",
+                    "description": "Schlanke Website mit WordPress (Plugins, MU-Plugins, Shortcodes) oder individuell programmiert, mit SSL, Impressum, Datenschutz, Kontaktformular, SEO-Grundstruktur, Schema.org, Sitemap und Hosting-Setup. Performance optimiert, Tracking-ready. Ab 890 €. Größere Websites, Mehrsprachigkeit oder Shop nach Umfang, mit Angebot vor dem Start.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "890",
@@ -16499,7 +16465,7 @@
                   {
                     "@type": "Offer",
                     "name": "Sorglos-Betreuung Starter",
-                    "description": "Monatliche technische Betreuung: Hosting, SSL, kleine Anpassungen, direkter Ansprechpartner. Ab 49€ monatlich, monatlich kündbar.",
+                    "description": "Monatliche technische Betreuung: Hosting, SSL, WordPress-, Plugin- und Sicherheitsupdates, Backups, kleine Anpassungen, direkter Ansprechpartner. Ab 49€ monatlich, monatlich kündbar.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "49",
@@ -16790,13 +16756,12 @@
       ],
       "language": "de",
       "title": "Tracking & WordPress Freelancer Würzburg: ab 390 € | Tobias Meixner",
-      "main_text_sha256": "f886fa872a54980861eeb443326282dff767916bf93d32d55e3bd382a6da3285",
-      "main_text_characters": 14388,
+      "main_text_sha256": "e7c3d8a56fd46ae13bd97a6394fef13d53630c5deea2698e3a9e3195f6f6877e",
+      "main_text_characters": 11834,
       "ids": [
         "burger",
         "demo-try-heading",
         "drawer",
-        "extensions-heading",
         "faq-heading",
         "faq-q-1",
         "faq-q-10",
@@ -16830,9 +16795,6 @@
         "btn-primary",
         "btn-white",
         "burger",
-        "cmp-label",
-        "cmp-new",
-        "cmp-old",
         "container",
         "cta-box",
         "cta-btns",
@@ -16876,9 +16838,6 @@
         "footer-demo",
         "footer-links",
         "footer-row",
-        "hl",
-        "inc-item",
-        "includes-grid",
         "lang-arrow",
         "lang-btn",
         "lang-check",
@@ -16889,6 +16848,7 @@
         "lang-option-text",
         "lang-switch",
         "mw-more",
+        "mw-spec",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -16914,20 +16874,7 @@
         "process-step",
         "process-step-num",
         "reveal",
-        "scope-block",
-        "scope-block-head",
-        "scope-block-sub",
-        "scope-block-title",
         "scope-note",
-        "scope-tier",
-        "scope-tier--saas",
-        "scope-tier--standard",
-        "scope-tier-grid",
-        "scope-tier-grid--two",
-        "scope-tier-label",
-        "scope-tier-list",
-        "scope-tier-multi",
-        "scope-tier-price",
         "sec-desc",
         "sec-head",
         "sec-label",
@@ -16943,28 +16890,13 @@
         "svc-block-icon",
         "svc-block-title",
         "svc-chk",
-        "svc-compare",
-        "svc-compare-grid",
-        "svc-compare-head",
-        "svc-compare-note",
-        "svc-compare-row",
-        "svc-compare-sub",
-        "svc-compare-title",
         "svc-detail-card",
         "svc-detail-grid",
         "svc-detail-text",
         "svc-detail-title",
         "svc-divider",
-        "svc-extensions",
-        "svc-extensions-head",
-        "svc-extensions-list",
-        "svc-extensions-note",
-        "svc-extensions-sub",
-        "svc-extensions-title",
         "svc-feat-list",
         "svc-feat-list--tier",
-        "svc-includes",
-        "svc-includes-title",
         "svc-main",
         "svc-main-card",
         "svc-main-card--tiered",
@@ -18633,6 +18565,23 @@
         "Kein Preis geaendert"
       ],
       "unveraendert": "Alle bisherigen Links, Bilder, ids und classes bleiben vorhanden."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Vom Auftraggeber beauftragt: Leistungsseite kuerzen, nur noch ab-Preise, Abrechnung nach Stunden erwaehnen",
+      "pages": [
+        "en/contact/index.html",
+        "en/services/index.html",
+        "kontakt/index.html",
+        "leistungen/index.html"
+      ],
+      "changes": [
+        "Leistungen (DE und EN): Abschnitte Preisstufen mit Obergrenzen, In jeder Leistung dabei, Erweiterungen und Agentur-Vergleich entfernt; neuer Block 'So rechne ich ab' (Festpreis, nach Aufwand, monatlich)",
+        "Leistungen (DE und EN): Sorglos-Betreuung Starter um WordPress-, Plugin- und Sicherheitsupdates sowie Backups ergaenzt; Meta-Beschreibungen und Angebotsdaten (JSON-LD) ohne Preisspannen",
+        "Kontakt (DE und EN): Auswahl Tracking-Umfang ohne Preisspannen; Kurzwerte Basis, Standard, B2B SaaS bleiben gleich",
+        "Kein ab-Preis geaendert"
+      ],
+      "unveraendert": "Die mit den entfernten Abschnitten weggefallenen classes und ids sind oben ausgegeben; alle uebrigen Links, Bilder, ids und classes bleiben vorhanden."
     }
   ]
 }
