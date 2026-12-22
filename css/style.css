@@ -1063,6 +1063,8 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   gap: clamp(16px, 1.8vw, 26px);
   align-items: stretch;
 }
+/* Vier Eintraege: zwei Reihen mit je zwei Karten statt drei plus eins. */
+.pain-grid--four, .svc-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .pain-card, .svc-card {
   display: flex;

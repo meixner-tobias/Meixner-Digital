@@ -815,8 +815,8 @@
       var extensionsTextFilled = extensionsValue.length > 0;
 
       var topicMap = isEN
-        ? { tracking: "GTM & GA4 Setup", website: "Website build", "google-ads": "Google Ads campaigns", betreuung: "Care package", other: "Not sure yet" }
-        : { tracking: "GTM & GA4 Setup", website: "Website erstellen", "google-ads": "Google-Ads-Kampagnen", betreuung: "Sorglos-Betreuung", other: "Noch unklar" };
+        ? { tracking: "GTM & GA4 Setup", website: "Website build", "Google Ads": "Google Ads campaigns", betreuung: "Care package", other: "Not sure yet" }
+        : { tracking: "GTM & GA4 Setup", website: "Website erstellen", "Google Ads": "Google-Ads-Kampagnen", betreuung: "Sorglos-Betreuung", other: "Noch unklar" };
       var topicLabel = checkedTopics.map(function (t) { return topicMap[t] || t; }).join(", ");
 
       submitting = true;
