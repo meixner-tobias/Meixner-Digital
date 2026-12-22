@@ -220,7 +220,7 @@ strong { font-weight: 600; color: var(--text); }
 em { font-style: italic; }
 
 /* Zahlen sind hier Inhalt, keine Dekoration. */
-.svc-price, .scope-tier-price, .svc-price-tag, .metric-n, .stat-card-val,
+.svc-price, .scope-tier-price, .svc-price-tag, .metric-n, .stat-card-val, .hstat-n,
 .case-year, .case-summary-year, .tl-date, .error-code, .svc-tier-price {
   font-family: var(--sans);
   font-variant-numeric: tabular-nums lining-nums;
@@ -902,11 +902,14 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   letter-spacing: -0.035em;
   font-weight: 580;
   margin: 0 0 clamp(26px, 3.4vw, 44px);
-  max-width: 15ch;
+  max-width: 19ch;
   text-wrap: pretty;
 }
 /* Kein Akzentwort - die Groesse traegt die Aussage. */
 .hero-h1 .ac { color: inherit; }
+/* Zusammengehoerige Wortgruppen bleiben in einer Zeile: "WordPress-Websites"
+   brach sonst am Bindestrich, "aus einer Hand." verlor sein erstes Wort. */
+.hero-h1 .nb { white-space: nowrap; }
 
 .hero-sub {
   font-family: var(--serif);
@@ -1075,7 +1078,12 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   background: var(--surface-raised);
   min-width: 0;
 }
-.pain-card.featured { border-color: var(--signal); }
+/* Die beiden Schwerpunkte (Website, Google Ads) tragen den Signalrahmen und
+   sagen das auch: ohne Beschriftung wirkte der Rahmen wie ein Versehen. */
+.pain-card.featured, .svc-card.featured { border-color: var(--signal); }
+.pain-situation { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pain-focus { color: var(--signal-text); font-weight: 600; white-space: nowrap; }
+.svc-card > .svc-badge { margin-bottom: 0; }
 
 @media (max-width: 1000px) {
   .pain-grid, .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1275,13 +1283,6 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   filter: saturate(0.92) contrast(1.04);
 }
 
-.about-img-badge {
-  position: absolute; left: 0; bottom: 0;
-  padding: 10px 16px;
-  background: var(--signal); color: #16110a;
-  font-family: var(--sans); font-size: var(--t-meta); font-weight: 600;
-}
-
 .about-hero-img-caption, .flow-cap, .case-summary-year, .case-year {
   font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint);
 }
@@ -1419,7 +1420,7 @@ footer {
    ========================================================================== */
 .stat-card, .fact-box, .warn-box, .toc-card, .toc-box, .legal-toc,
 .info-card, .faq-info-card, .avail-card, .form-card, .personal-quote,
-.skill-card, .travel-card, .why-freelance-card, .step-card, .approach-card,
+.skill-card, .own-card, .travel-card, .why-freelance-card, .step-card, .approach-card,
 .case-icon-card, .blog-card,
 .svc-includes, .svc-scope-head, .svc-extensions-head,
 .faq-card, .legal-block {
@@ -1506,12 +1507,46 @@ blockquote {
 .page-hero-inner, .about-hero-inner, .legal-inner {
   max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter);
 }
+/* Der Seitenkopf liegt bereits in `.container`: mit dem zweiten Innenabstand
+   stand er 66 px (Telefon: 20 px) weiter rechts als Logo, Abschnitte und
+   Fusszeile. Die Rechtstexte bleiben eingerueckt - dort teilen sich Kopf und
+   Text dieselbe Spalte. */
+.container > .page-hero-inner, .container > .about-hero-inner { padding-inline: 0; }
 .page-hero-title, .about-hero-title, .legal-title { font-size: var(--t-h2); max-width: 17ch; }
 .legal-meta { font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint); }
 
 .hero-stats, .about-facts, .metrics {
   display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 26px;
 }
+
+/* Kennzahlen im Seitenkopf: Zahl gross, Angabe klein. Ohne eigene Regel
+   liefen beide im Fliesstext und lasen sich wie ein Satzrest. */
+.hstat { min-width: 0; }
+.hstat-n {
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem);
+  font-weight: 620; line-height: 1.05; color: var(--text);
+  margin-bottom: 4px;
+}
+.hstat-n em { font-style: normal; }
+.hstat-l { font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint); }
+.hstat-sep { display: none; }
+/* Am Telefon stehen die drei Kennzahlen nebeneinander statt untereinander. */
+@media (max-width: 640px) {
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; }
+}
+
+/* Die Angaben unter dem Einleitungstext stehen als Belegzeile in der Schrift
+   der uebrigen Marken. Im Fliesstext brach die vierte allein in eine zweite
+   Zeile und klebte dort an den Knoepfen. */
+.about-facts { gap: 6px 22px; }
+.about-fact {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-size: var(--t-meta); font-weight: 480;
+  color: var(--text-faint);
+}
+.about-fact > svg { flex: none; }
+.about-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--btn-lead); }
+.about-hero-intro + .about-hero-intro { margin-top: 0.9em; }
 
 /* Kennzahlen stehen in gleich breiten Spalten - sonst enden ihre
    Trennlinien auf sechs verschiedenen Breiten. */
@@ -1746,7 +1781,7 @@ blockquote {
 }
 .svc-badge > svg { display: none; }
 .svc-badge-placeholder { height: 1.4em; margin-bottom: 10px; }
-.svc-main-icon, .svc-block-icon, .skill-icon, .why-freelance-icon, .info-icon,
+.svc-main-icon, .svc-block-icon, .skill-icon, .own-icon, .why-freelance-icon, .info-icon,
 .ico, .fii, .pain-icon { display: none; }
 
 .svc-price, .scope-tier-price {
@@ -1768,7 +1803,7 @@ blockquote {
 
 .svc-main-name, .svc-block-title, .svc-detail-title, .svc-compare-title,
 .svc-scope-title, .svc-extensions-title, .svc-includes-title, .faq-card-title,
-.info-title, .skill-title, .why-freelance-title,
+.info-title, .skill-title, .own-title, .why-freelance-title,
 .blog-card-title, .tl-title, .approach-title, .toc-card-title,
 .fact-box-title, .warn-box-title, .case-title-visual, .case-summary-title,
 .own-product-headline, .form-title, .success-title, .toc-title {
@@ -1782,7 +1817,7 @@ blockquote {
    gemessen bis 183 Zeichen je Zeile. In schmalen Kaesten greift die Grenze
    ohnehin nicht. */
 .svc-main-tagline, .svc-block-desc, .svc-detail-text, .svc-compare-sub,
-.svc-scope-sub, .svc-extensions-sub, .skill-desc, .travel-card-text,
+.svc-scope-sub, .svc-extensions-sub, .skill-desc, .own-desc, .travel-card-text,
 .why-freelance-text, .blog-card-excerpt, .step-desc, .tl-desc,
 .approach-subtitle, .info-desc, .scope-note, .svc-website-note,
 .svc-compare-note, .svc-extensions-note, .svc-vat-note, .case-desc,
@@ -2002,6 +2037,23 @@ blockquote {
   }
 }
 .case-card[class*="brand-"] .task-dot { background: var(--brand); }
+
+/* Auf dem Telefon standen Logo, Titel, Zeitraum und Pfeil in einer Zeile: fuer
+   den Titel blieben rund 110 px, er brach in sechs Zeilen und mitten im Wort
+   ("HERZVOLLGOL-D"), der Zeitraum in drei. Logo und Zeitraum bilden jetzt die
+   Kopfzeile, der Titel bekommt die volle Breite darunter. */
+@media (max-width: 640px) {
+  .case-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    align-items: center;
+  }
+  .case-summary-logo { grid-column: 1; grid-row: 1; }
+  .case-summary-year { grid-column: 2; grid-row: 1; white-space: nowrap; }
+  .case-summary-body { grid-column: 1; grid-row: 2; margin-right: 0; }
+  .case-summary-chevron { grid-column: 2; grid-row: 2; justify-self: end; }
+}
 .tl-date { font-family: var(--sans); font-size: var(--t-meta); color: var(--signal-text); font-weight: 600; margin-bottom: 4px; }
 .tl-body { min-width: 0; }
 
@@ -2761,45 +2813,52 @@ a.cluster-card-pillar:hover { border-color: var(--signal); }
 .form-success { text-align: center; padding-block: 24px; }
 
 /* ============================================================================
-   16. TRACKING-ERKLAERUNG
-   Waagerechter Ablauf als Messkette mit Teilstrichen.
+   16. ABLAUFGRAFIK
+   Waagerechter Ablauf als Messkette mit Teilstrichen: der Weg eines Besuchers
+   von der Anzeige bis zur Auswertung. Ein Signal laeuft die Kette entlang -
+   auf dem Telefon senkrecht, ab 860 px waagerecht.
    ========================================================================== */
 .flow-figure {
   margin: var(--stack) 0 0;
   padding: clamp(24px, 3vw, 40px) 0 0;
   border-top: 2px solid var(--line-strong);
 }
+.flow-title {
+  font-family: var(--sans); font-size: var(--t-ui); font-weight: 600;
+  color: var(--text);
+  margin: 0 0 clamp(16px, 2vw, 24px);
+}
 .flow {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
 .flow-step {
-  display: grid; gap: 4px;
-  padding: 18px 0 18px 20px;
+  display: grid; gap: 4px; align-content: start;
+  padding: 16px 0 16px 20px;
   border-left: 2px solid var(--line);
-  position: relative;
 }
-.flow-step--gate { border-left-color: var(--signal-text); }
-.flow-step--out { border-left-color: var(--text); }
+/* Das Ziel der Kette traegt die Signalfarbe: die Anfrage. */
+.flow-step--goal { border-left-color: var(--signal); }
 .flow-idx { font-family: var(--sans); font-size: var(--t-meta); font-weight: 600; color: var(--text-faint); }
-.flow-step--gate .flow-idx { color: var(--signal-text); }
+.flow-step--goal .flow-idx { color: var(--signal-text); }
 .flow-name { font-family: var(--sans); font-weight: 600; font-size: var(--t-ui); }
-.flow-sub { font-size: var(--t-meta); color: var(--text-soft); font-family: var(--sans); line-height: 1.5; }
-.flow-link { position: relative; height: 22px; margin-left: 0; }
+.flow-sub { font-size: var(--t-meta); color: var(--text-soft); font-family: var(--sans); line-height: 1.5; max-width: 30ch; }
+/* Das Signal sitzt mittig auf der 2-px-Linie und ist ohne Bewegung unsichtbar. */
 .flow-signal {
-  position: absolute; left: -4px; top: 0;
+  position: absolute; left: -2px; top: 0;
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--signal); opacity: 0;
+  pointer-events: none;
 }
-.flow-cap { margin-top: 18px; line-height: 1.5; }
+.flow-cap { margin-top: 18px; line-height: 1.5; max-width: var(--measure); }
 
 @media (min-width: 860px) {
   .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-col); }
   .flow-step { border-left: 0; border-top: 2px solid var(--line); padding: 16px 0 0; }
-  .flow-step--gate { border-top-color: var(--signal); }
-  .flow-step--out { border-top-color: var(--text); }
-  .flow-link { display: none; }
+  .flow-step--goal { border-top-color: var(--signal); }
+  .flow-signal { left: 0; top: -2px; }
 }
 
 /* ============================================================================
@@ -3063,18 +3122,27 @@ main { overflow-x: clip; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; translate: 0 8px; } }
 
-/* Tracking-Signale */
+/* Signal der Ablaufgrafik */
 /* Der einzige Dauerlauf der Seite - und damit der einzige, der den
-   Pausenschalter zwingend braucht. */
-html:not(.motion-paused) .flow-signal { animation: flow-travel 7s linear infinite; }
-html:not(.motion-paused) .flow-link:nth-of-type(4) .flow-signal { animation-delay: 1.4s; }
-html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-delay: 2.8s; }
+   Pausenschalter zwingend braucht. Das Signal laeuft die ganze Kette entlang
+   und pausiert dann kurz; vorher lief es nur auf dem Telefon, weil seine
+   Verbindungsstuecke ab 860 px ausgeblendet waren. */
+html:not(.motion-paused) .flow-signal { animation: flow-travel 9s linear infinite; }
+@media (min-width: 860px) {
+  html:not(.motion-paused) .flow-signal { animation: flow-travel-x 9s linear infinite; }
+}
 
 @keyframes flow-travel {
   0%   { top: 0; opacity: 0; }
-  8%   { opacity: 1; }
-  17%  { top: 100%; opacity: 1; }
-  22%, 100% { top: 100%; opacity: 0; }
+  4%   { opacity: 1; }
+  72%  { top: calc(100% - 6px); opacity: 1; }
+  78%, 100% { top: calc(100% - 6px); opacity: 0; }
+}
+@keyframes flow-travel-x {
+  0%   { left: 0; opacity: 0; }
+  4%   { opacity: 1; }
+  72%  { left: calc(100% - 6px); opacity: 1; }
+  78%, 100% { left: calc(100% - 6px); opacity: 0; }
 }
 
 /* Pausensteuerung fuer dekorative Bewegung (WCAG 2.2 Pause, Stop, Hide). */
@@ -3241,13 +3309,16 @@ html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-dela
 .mw-row-list { margin: 18px 0 0; padding-left: 1.1em; color: var(--text-soft); max-width: 50ch; }
 .mw-row-list li + li { margin-top: 6px; }
 .mw-row-list li::marker { color: var(--signal-text); }
-.mw-row-link, .mw-tech-more a, .mw-more {
+.mw-row-link, .mw-tech-more a, .mw-more, .own-links a {
   font-family: var(--sans); font-weight: 600; color: var(--signal-text);
   text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 4px;
 }
 .mw-row-link { display: inline-block; margin-top: 22px; padding-block: 6px; }
 .mw-row-link:hover, .mw-row-link:focus-visible,
-.mw-tech-more a:hover, .mw-more:hover { text-decoration-thickness: 2px; }
+.mw-tech-more a:hover, .mw-more:hover, .own-links a:hover { text-decoration-thickness: 2px; }
+/* Nachweis-Links in einer Eigenprojekt-Karte (Zertifikate). */
+.own-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; font-size: var(--t-ui); }
+.own-links a { display: inline-block; padding-block: 6px; }
 .mw-row-shot { margin: 0; min-width: 0; border: var(--hair) solid var(--line-strong); }
 
 .mw-spec { margin: 0; border-bottom: var(--hair) solid var(--line); }
