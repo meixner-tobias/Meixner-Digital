@@ -3283,6 +3283,9 @@ html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-dela
 .svc-tier-per { font-size: var(--t-meta); font-weight: 500; color: var(--text-faint); }
 .svc-tier + .svc-tier { margin-top: 18px; padding-top: 18px; border-top: var(--hair) solid var(--line); }
 .svc-vat-note--top { margin-top: 18px; color: var(--text-soft); }
+.scope-tier-price small { font-size: var(--t-ui); font-weight: 500; color: var(--text-soft); letter-spacing: 0; }
+.svc-scope .mw-spec + .scope-block { margin-top: var(--band); }
+.svc-scope .scope-block + .scope-note { margin-top: var(--stack); }
 
 /* Hinweis auf die Projektseite in der Projektliste. */
 .mw-teaser {
