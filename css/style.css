@@ -1063,6 +1063,8 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   gap: clamp(16px, 1.8vw, 26px);
   align-items: stretch;
 }
+/* Vier Eintraege: zwei Reihen mit je zwei Karten statt drei plus eins. */
+.pain-grid--four, .svc-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .pain-card, .svc-card {
   display: flex;
@@ -1709,6 +1711,8 @@ blockquote {
   gap: clamp(16px, 1.8vw, 26px);
   align-items: stretch;
 }
+/* Vier Leistungen: zwei Reihen mit je zwei Karten, die beiden Schwerpunkte oben. */
+.svc-main-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .svc-main-card {
   display: flex;
@@ -3283,6 +3287,9 @@ html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-dela
 .svc-tier-per { font-size: var(--t-meta); font-weight: 500; color: var(--text-faint); }
 .svc-tier + .svc-tier { margin-top: 18px; padding-top: 18px; border-top: var(--hair) solid var(--line); }
 .svc-vat-note--top { margin-top: 18px; color: var(--text-soft); }
+.scope-tier-price small { font-size: var(--t-ui); font-weight: 500; color: var(--text-soft); letter-spacing: 0; }
+.svc-scope .mw-spec + .scope-block { margin-top: var(--band); }
+.svc-scope .scope-block + .scope-note { margin-top: var(--stack); }
 
 /* Hinweis auf die Projektseite in der Projektliste. */
 .mw-teaser {

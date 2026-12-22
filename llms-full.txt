@@ -17,8 +17,8 @@ For the structured short index see [llms.txt](/llms.txt).
 
 ## 1. About / Profile
 
-Tobias Meixner is a freelance tracking specialist and web developer from Würzburg,
-Bavaria, Germany. He's been a freelancer since February 2026 and concurrently
+Tobias Meixner is a freelancer for WordPress websites, Google Ads campaigns and
+tracking from Würzburg, Bavaria, Germany. He's been a freelancer since February 2026 and concurrently
 studies E-Commerce at THWS (Technische Hochschule Würzburg-Schweinfurt).
 
 **Core competencies:**
@@ -53,35 +53,31 @@ studies E-Commerce at THWS (Technische Hochschule Würzburg-Schweinfurt).
 
 ## 2. Services & Pricing (full detail)
 
-### 2.1 Three core offerings — tier-based pricing
+### 2.1 Four core offerings — "from" prices
 
-**GTM & GA4 Setup (main focus area)** — three complexity tiers:
+**Website Implementation (focus area, WordPress or custom coded)**: from €890.
+Larger websites, several languages or a shop are quoted by scope before the start.
 
-| Tier | Price | Scope |
-|---|---|---|
-| Basic | from €390 | 1 domain, 2-3 conversion events, Consent Mode v2 + standard CMP, basic documentation, no CRM, no cross-domain |
-| Standard | €800-1,200 | 5+ conversion events, DataLayer planning, Custom Dimensions & Custom Conversions, cross-domain or multiple subdomains, tagging tests, extensive handover |
-| B2B SaaS | €1,300-2,500 | + CRM integration (HubSpot, Pipedrive), + custom integrations (e.g. Intercom), + Lead-Source/UTM attribution end-to-end, handover to internal teams/working students |
+**Google Ads campaigns (focus area)**: campaign setup for service businesses
+and online shops (keyword research, ad copy, conversion tracking) plus ongoing
+monthly management. Setup from €390, management from €249/month, quoted before the start. The ad budget
+is paid directly to Google.
 
-Real reference: a B2B SaaS quote at €1,100 covered GTM container + GA4
-with cross-domain + custom dimensions/conversions + 5+ conversion events
-with DataLayer + CookieScript + Consent Mode v2 + Intercom UTM/Lead-Source
-integration + working-student handover.
+**GTM & GA4 Setup**: from €390 for a simple setup
+(1 domain, 2-3 conversion events, Consent Mode v2 + standard CMP, basic
+documentation). Larger setups (more events, DataLayer planning, cross-domain,
+server-side tracking, Google Ads, CRM integration) are quoted by scope before
+the start.
 
-**Website Implementation (WordPress or custom coded)**:
-
-| Tier | Price | Scope |
-|---|---|---|
-| Basic | from €890 | 3-5 pages (Home, About, Services, Contact, Legal), modern design, SSL, hosting, sitemap, Schema.org, Core Web Vitals |
-| Extended | €1,500-3,000 | 6-10 pages, individual sections, more content prep, SEO copywriting, optional blog/case-studies |
-| Multi-language / shop integration | Individual quote | Custom calculation |
+**Billing**: fixed price for clearly defined projects, by the hour for
+extensions and changes that cannot be scoped up front, monthly for care.
 
 Suitable for: solopreneurs, small businesses, clubs.
 Shop integration and multi-language setups are quoted individually.
 
 **Care-free package**
-- Starter: from €49/month - hosting, SSL, small changes, direct contact
-- Plus: from €99/month - additionally tracking maintenance, monthly mini-reporting, priority response
+- Starter: from €49/month - hosting, SSL, WordPress/plugin/security updates, backups, small changes, direct contact
+- Plus: from €99/month - additionally tracking maintenance, monthly mini-reporting
 - Cancel monthly
 
 ### 2.2 Tracking extensions (folded into fixed-price quote)
@@ -107,14 +103,6 @@ bundle discount.
 - **Website + Tracking bundle** - 20% discount on the tracking base setup AND all selected tracking extensions when booked together with a website order. Applies wherever work happens in parallel to the website build.
 - **Complex B2B SaaS / multi-extension setups** - typically low four-figure range, individually scoped after a short call. Example: €1,100 for GTM/GA4 + CRM + Intercom + cross-domain (excluding server-side and Google Ads).
 - **Meta Pixel & CAPI** - NOT in standard offer by design (handed off to the paid-ads owner for cleanest result); foundation prepared (consent, sGTM, CAPI-ready subdomain) so handover is smooth; full setup on explicit request
-
-### 2.4 Agency vs. freelancer pricing comparison
-
-| Service | Agency (typical) | At Tobias |
-|---|---|---|
-| GTM & GA4 Setup | from €990 | from €390 |
-| Website Implementation | from €3,000 | from €890 |
-| Ongoing care | from €100/mo | from €49/mo |
 
 ---
 
@@ -353,7 +341,7 @@ Policy, DPA, data minimization) still apply.
 - Initial 30-min conversation (free, no obligation)
 - Realistic timeline upfront (parallel to study commitment)
 - Direct communication (no ticket system)
-- Fixed scopes preferred over hourly for predictability
+- Fixed price for defined projects; hourly billing for open-ended work, with an estimate first
 - Documentation handover at project end
 - Optional ongoing care via monthly retainer
 

@@ -5694,7 +5694,7 @@
         },
         {
           "name": "description",
-          "content": "22, from Würzburg. Rode solo through Iceland by motorbike and spent two months in South America. Now I build clean tracking setups and lean websites."
+          "content": "22, from Würzburg. Rode solo through Iceland by motorbike and spent two months in South America. Now I build WordPress websites, Google Ads campaigns and clean tracking."
         },
         {
           "property": "og:type",
@@ -5706,11 +5706,11 @@
         },
         {
           "property": "og:title",
-          "content": "About - WordPress & Tracking Freelancer | Tobias Meixner"
+          "content": "About - WordPress & Google Ads Freelancer | Tobias Meixner"
         },
         {
           "property": "og:description",
-          "content": "22, from Würzburg. Rode a motorcycle solo through Iceland, two months through South America - and now builds clean tracking setups and lean websites for small businesses as a freelancer."
+          "content": "22, from Würzburg. Rode a motorcycle solo through Iceland, two months through South America - and now builds WordPress websites, Google Ads campaigns and clean tracking for small businesses as a freelancer."
         },
         {
           "property": "og:image",
@@ -5742,11 +5742,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "About - WordPress & Tracking Freelancer | Tobias Meixner"
+          "content": "About - WordPress & Google Ads Freelancer | Tobias Meixner"
         },
         {
           "name": "twitter:description",
-          "content": "22, from Würzburg. Rode a motorcycle solo through Iceland, two months through South America - and now builds tracking setups and lean websites as a freelancer."
+          "content": "22, from Würzburg. Rode a motorcycle solo through Iceland, two months through South America - and now builds WordPress websites, Google Ads campaigns and tracking as a freelancer."
         },
         {
           "name": "twitter:image",
@@ -5827,8 +5827,8 @@
               "name": "Tobias Meixner",
               "givenName": "Tobias",
               "familyName": "Meixner",
-              "jobTitle": "Tracking Specialist & Web Freelancer",
-              "description": "Tobias Meixner is a tracking specialist and web freelancer from Würzburg, Germany. Focus: Google Tag Manager, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (GDPR-compliant) and CRM integration for German SMEs and B2B SaaS. Plus website creation with WordPress.",
+              "jobTitle": "Freelancer for WordPress Websites, Google Ads & Tracking",
+              "description": "Tobias Meixner is a freelancer from Würzburg, Germany. Focus areas: WordPress websites and Google Ads campaigns (setup and ongoing management). Plus tracking with Google Tag Manager, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (GDPR-compliant) and CRM integration for German SMEs and B2B SaaS.",
               "url": "https://meixner-tobias.com",
               "email": "contact@meixner-tobias.com",
               "telephone": "+4915225308491",
@@ -5959,7 +5959,7 @@
               ],
               "hasOccupation": {
                 "@type": "Occupation",
-                "name": "Freelance Tracking Specialist & Web Developer",
+                "name": "Freelancer for WordPress Websites, Google Ads & Tracking",
                 "occupationLocation": {
                   "@type": "City",
                   "name": "Würzburg",
@@ -6153,9 +6153,9 @@
         }
       ],
       "language": "en",
-      "title": "About - WordPress & Tracking Freelancer | Tobias Meixner",
-      "main_text_sha256": "69f1df655fcac2774a0a24eca08e6c15772ce6d0a8c62dee480da82c6315d131",
-      "main_text_characters": 4375,
+      "title": "About - WordPress & Google Ads Freelancer | Tobias Meixner",
+      "main_text_sha256": "31a17a9b82eacd82f4b393cf1e94ae0014645bfbd89cbac54a79187679cb3225",
+      "main_text_characters": 4402,
       "ids": [
         "about-hero-heading",
         "burger",
@@ -11125,7 +11125,7 @@
         },
         {
           "name": "description",
-          "content": "Get in touch - website development, GTM & GA4 setup or care package. Freelancer from Würzburg, reply within 24h."
+          "content": "Get in touch - website, Google Ads campaigns, GTM & GA4 setup or care package, one by one or as a complete package. Freelancer from Würzburg, reply within 24h."
         },
         {
           "property": "og:type",
@@ -11141,7 +11141,7 @@
         },
         {
           "property": "og:description",
-          "content": "A quick message is enough - website development, GTM & GA4 setup or care package. Reply within 24h. Freelancer from Würzburg."
+          "content": "A quick message is enough - website, Google Ads campaigns, GTM & GA4 setup or care package. Reply within 24h. Freelancer from Würzburg."
         },
         {
           "property": "og:image",
@@ -11177,7 +11177,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "A quick message is enough. Reply within 24h. Freelancer from Würzburg for websites, GTM & GA4."
+          "content": "A quick message is enough. Reply within 24h. Freelancer from Würzburg for websites, Google Ads and tracking."
         },
         {
           "name": "twitter:image",
@@ -11388,12 +11388,17 @@
         {
           "type": "checkbox",
           "name": "topic",
-          "value": "tracking"
+          "value": "website"
         },
         {
           "type": "checkbox",
           "name": "topic",
-          "value": "website"
+          "value": "Google Ads"
+        },
+        {
+          "type": "checkbox",
+          "name": "topic",
+          "value": "tracking"
         },
         {
           "type": "checkbox",
@@ -11424,12 +11429,12 @@
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "Standard (€800-1,200)"
+          "value": "Standard (more events and domains)"
         },
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "B2B SaaS (€1,300-2,500)"
+          "value": "B2B SaaS (with CRM integration)"
         },
         {
           "type": "radio",
@@ -11459,6 +11464,11 @@
           "type": "radio",
           "name": "tier",
           "value": "plus"
+        },
+        {
+          "type": "radio",
+          "name": "tier",
+          "value": "Pro"
         },
         {
           "type": "radio",
@@ -11506,8 +11516,8 @@
       ],
       "language": "en",
       "title": "Contact - Get a free quote | Tobias Meixner Würzburg",
-      "main_text_sha256": "f1c8e0702911e7fa61a7ce93be947c2cd528c24525b3bda5b0ecc9226ad6e649",
-      "main_text_characters": 2794,
+      "main_text_sha256": "740875961a0abe48d3a9b4b452a636e041956870ff4728786e074d40384e2738",
+      "main_text_characters": 2902,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -11668,7 +11678,7 @@
         },
         {
           "name": "description",
-          "content": "Freelancer from Würzburg: websites with WordPress and WooCommerce, server-side tracking (GTM, GA4), Google and Meta Ads. Direct, transparent, from €390."
+          "content": "Freelancer from Würzburg: websites with WordPress and WooCommerce, Google Ads campaigns with ongoing management and tracking (GTM, GA4, server-side). Direct, transparent."
         },
         {
           "property": "og:type",
@@ -11680,11 +11690,11 @@
         },
         {
           "property": "og:title",
-          "content": "WordPress & Tracking Freelancer Würzburg | GA4, Ads | Tobias Meixner"
+          "content": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner"
         },
         {
           "property": "og:description",
-          "content": "Freelancer from Würzburg: websites with WordPress and WooCommerce, server-side tracking (GTM, GA4), Google and Meta Ads. Direct, transparent, from €390."
+          "content": "Freelancer from Würzburg: websites with WordPress and WooCommerce, Google Ads campaigns with ongoing management and tracking (GTM, GA4, server-side). Direct, transparent."
         },
         {
           "property": "og:image",
@@ -11716,11 +11726,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "WordPress & Tracking Freelancer Würzburg | GA4, Ads | Tobias Meixner"
+          "content": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner"
         },
         {
           "name": "twitter:description",
-          "content": "Tracking specialist Würzburg | GTM, GA4, server-side, CRM | plus lean website implementation."
+          "content": "WordPress websites, Google Ads campaigns and tracking from Würzburg | direct, no agency overhead."
         },
         {
           "name": "twitter:image",
@@ -11783,7 +11793,7 @@
               "@id": "https://meixner-tobias.com/#person",
               "name": "Tobias Meixner",
               "url": "https://meixner-tobias.com",
-              "jobTitle": "Tracking Specialist & Web Freelancer",
+              "jobTitle": "Freelancer for WordPress Websites, Google Ads & Tracking",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
               "email": "contact@meixner-tobias.com",
               "telephone": "+4915225308491",
@@ -11803,7 +11813,7 @@
               "@id": "https://meixner-tobias.com/#website",
               "url": "https://meixner-tobias.com",
               "name": "Tobias Meixner",
-              "description": "Tracking specialist and web freelancer from Würzburg - GTM, GA4, server-side tracking, GDPR-compliant.",
+              "description": "Freelancer from Würzburg for WordPress websites, Google Ads campaigns and tracking (GTM, GA4, server-side), GDPR-compliant.",
               "inLanguage": "en-US",
               "publisher": {
                 "@id": "https://meixner-tobias.com/#person"
@@ -11824,8 +11834,8 @@
               "url": "https://meixner-tobias.com",
               "logo": "https://meixner-tobias.com/assets/img/og/og-image.jpg",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
-              "description": "Tracking specialist and web freelancer from Würzburg, Germany. Focus: GTM, GA4, server-side tracking via Stape.io, Consent Mode v2 (GDPR-compliant) and CRM integration for German SMEs and B2B SaaS. Plus website creation with WordPress.",
-              "slogan": "Tracking specialist from Würzburg - direct, transparent, no agency overhead.",
+              "description": "Freelancer from Würzburg, Germany. Focus areas: WordPress websites and Google Ads campaigns (setup and ongoing management). Plus tracking with GTM, GA4, server-side tracking via Stape.io, Consent Mode v2 (GDPR-compliant) and CRM integration for German SMEs and B2B SaaS.",
+              "slogan": "WordPress websites and Google Ads from Würzburg - direct, transparent, no agency overhead.",
               "founder": {
                 "@id": "https://meixner-tobias.com/#person"
               },
@@ -12005,6 +12015,7 @@
         "/en/services/",
         "/en/services/",
         "/en/services/",
+        "/en/services/",
         "/en/about/",
         "/en/services/",
         "/en/projects/#main-erfolg",
@@ -12160,6 +12171,9 @@
           "data-d": "3"
         },
         {
+          "data-d": "4"
+        },
+        {
           "data-d": "1"
         },
         {
@@ -12167,6 +12181,9 @@
         },
         {
           "data-d": "3"
+        },
+        {
+          "data-d": "4"
         },
         {
           "data-d": "1"
@@ -12185,9 +12202,9 @@
         }
       ],
       "language": "en",
-      "title": "WordPress & Tracking Freelancer Würzburg | GA4, Ads | Tobias Meixner",
-      "main_text_sha256": "5093a2aa7dea4b703f0b156e0c01855871c130920ac5254a5717e12de12e74d5",
-      "main_text_characters": 6617,
+      "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
+      "main_text_sha256": "860802b6dd1d7ffac8d3b0955662fce5b6786e8300731686def495455f45db17",
+      "main_text_characters": 7147,
       "ids": [
         "about-heading",
         "burger",
@@ -12314,6 +12331,7 @@
         "nav-wordmark",
         "pain-card",
         "pain-grid",
+        "pain-grid--four",
         "pain-h",
         "pain-icon",
         "pain-p",
@@ -12341,6 +12359,7 @@
         "svc-card",
         "svc-foot",
         "svc-grid",
+        "svc-grid--four",
         "svc-h",
         "svc-icon",
         "svc-p",
@@ -12998,7 +13017,7 @@
         },
         {
           "name": "description",
-          "content": "E-Commerce student & freelancer from Würzburg. Building websites, setting up GTM & GA4 - direct, reliable, no agency overhead."
+          "content": "E-Commerce student & freelancer from Würzburg. WordPress websites, Google Ads campaigns and tracking with GTM & GA4 - direct, reliable, no agency overhead."
         },
         {
           "property": "og:type",
@@ -13010,7 +13029,7 @@
         },
         {
           "property": "og:title",
-          "content": "Projects - WordPress, Tracking & Ads Experience | Tobias Meixner"
+          "content": "Projects - WordPress, Google Ads & Tracking Experience | Tobias Meixner"
         },
         {
           "property": "og:description",
@@ -13046,7 +13065,7 @@
         },
         {
           "name": "twitter:title",
-          "content": "Projects - WordPress, Tracking & Ads Experience | Tobias Meixner"
+          "content": "Projects - WordPress, Google Ads & Tracking Experience | Tobias Meixner"
         },
         {
           "name": "twitter:description",
@@ -13444,9 +13463,9 @@
         }
       ],
       "language": "en",
-      "title": "Projects - WordPress, Tracking & Ads Experience | Tobias Meixner",
-      "main_text_sha256": "a13edde2b1ec431a20b1773011c9756a52d68ec1ef6e500bf590c5ba746a05a7",
-      "main_text_characters": 12769,
+      "title": "Projects - WordPress, Google Ads & Tracking Experience | Tobias Meixner",
+      "main_text_sha256": "6c9427453356230764278a3e53e2fff7df26c725467c85a76be1c5aa135d697f",
+      "main_text_characters": 12784,
       "ids": [
         "burger",
         "cases-heading",
@@ -13649,7 +13668,7 @@
         },
         {
           "name": "description",
-          "content": "Tracking specialist & web freelancer from Würzburg, Germany. GTM & GA4 from €390 one-time (Basic tier), extensions like server-side, Google Ads & CRM integration folded into fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care package from €49/mo."
+          "content": "Freelancer from Würzburg, Germany for WordPress websites and Google Ads campaigns, tracking included. Website implementation from €890, GTM & GA4 from €390, care package from €49/mo. Google Ads from €390. No agency markup."
         },
         {
           "property": "og:type",
@@ -13661,11 +13680,11 @@
         },
         {
           "property": "og:title",
-          "content": "Tracking & WordPress Freelancer Germany: from €390"
+          "content": "WordPress Websites & Google Ads Freelancer Germany"
         },
         {
           "property": "og:description",
-          "content": "GTM & GA4 from €390 (Basic tier), extensions like server-side, Google Ads & CRM in fixed-price quote. GDPR-compliant, no agency markup. Website implementation from €890, care from €49/mo."
+          "content": "WordPress websites from €890, Google Ads campaigns with ongoing management, tracking with GTM & GA4 from €390 and care from €49/mo. No agency markup."
         },
         {
           "property": "og:image",
@@ -13697,11 +13716,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "Tracking & WordPress Freelancer Germany: from €390"
+          "content": "WordPress Websites & Google Ads Freelancer Germany"
         },
         {
           "name": "twitter:description",
-          "content": "GTM & GA4 from €390 (Basic tier), extensions in fixed-price quote. GDPR-compliant, no agency markup."
+          "content": "WordPress websites, Google Ads campaigns and tracking from one person. Clear prices, no agency markup."
         },
         {
           "name": "twitter:image",
@@ -13779,7 +13798,7 @@
             {
               "@type": "ProfessionalService",
               "@id": "https://meixner-tobias.com/en/services/#localbusiness",
-              "name": "Tobias Meixner - Tracking Specialist & Web Freelancer",
+              "name": "Tobias Meixner - WordPress Websites, Google Ads & Tracking",
               "url": "https://meixner-tobias.com/en/services/",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
               "logo": "https://meixner-tobias.com/assets/favicon/favicon.svg",
@@ -13832,10 +13851,10 @@
             {
               "@type": "Service",
               "@id": "https://meixner-tobias.com/en/services/#service",
-              "name": "Freelancer Services - Web & Tracking",
+              "name": "Freelancer Services - Websites, Google Ads & Tracking",
               "url": "https://meixner-tobias.com/en/services/",
-              "description": "Tracking specialist from Würzburg: GTM &amp; GA4, server-side tracking, CRM integration, GDPR-compliant. Plus lean website implementation and monthly technical support.",
-              "serviceType": "Tracking implementation & website delivery",
+              "description": "Freelancer from Würzburg: WordPress websites, Google Ads campaigns with ongoing management, tracking with GTM &amp; GA4 and monthly technical support. GDPR-compliant.",
+              "serviceType": "Website delivery, Google Ads & tracking implementation",
               "provider": {
                 "@type": "Person",
                 "@id": "https://meixner-tobias.com/#person",
@@ -13871,7 +13890,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basic",
-                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Basic tier for simple setups from €390. Standard setups with 5+ events, dataLayer planning and Custom Dimensions: €800-1,200. B2B SaaS setups with CRM integration, cross-domain and custom integrations like Intercom: €1,300-2,500. Extensions like server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) are folded into the fixed-price quote based on actual scope. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
+                    "description": "Set up Google Tag Manager and GA4, track 2-3 conversion events, Consent Mode v2 and GDPR-compliant CMP integration. Simple setups from €390. Larger setups with more events, several domains, server-side tracking via Stape.io, Google Ads Conversion Tracking or CRM integration (HubSpot, Pipedrive) by scope, with a quote before we start. Combined orders with website implementation get a 20% bundle discount on all tracking extensions.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -13881,10 +13900,20 @@
                   {
                     "@type": "Offer",
                     "name": "Website Implementation",
-                    "description": "Lean website with WordPress (plugins, MU-plugins, shortcodes) or custom coded, with SSL, imprint, privacy policy, contact form, SEO foundation, Schema.org, sitemap and hosting setup. Performance optimized, tracking-ready. Basic tier (3-5 pages) from €890. Extended setups (6-10 pages, individual sections) €1,500-3,000. Multi-language or shop integration: individual quote.",
+                    "description": "Lean website with WordPress (plugins, MU-plugins, shortcodes) or custom coded, with SSL, imprint, privacy policy, contact form, SEO foundation, Schema.org, sitemap and hosting setup. Performance optimized, tracking-ready. From €890. Larger websites, several languages or a shop by scope, with a quote before we start.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "890",
+                      "priceCurrency": "EUR"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "name": "Google Ads campaigns",
+                    "description": "Setup of Google Ads campaigns for service businesses and online shops with keyword research, ad copy and conversion tracking, plus ongoing monthly management. Setup from €390, management from €249 per month, with a quote before the start.",
+                    "priceSpecification": {
+                      "@type": "PriceSpecification",
+                      "price": "390",
                       "priceCurrency": "EUR"
                     }
                   },
@@ -13901,7 +13930,7 @@
                   {
                     "@type": "Offer",
                     "name": "Care-free package Plus",
-                    "description": "Everything in Starter plus tracking maintenance, monthly mini-reporting, priority response and more capacity for changes. From €99/month.",
+                    "description": "Everything in Starter plus tracking maintenance, monthly mini-reporting and more capacity for changes. From €99/month.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "99",
@@ -13990,10 +14019,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Can website and tracking be combined?",
+                  "name": "Can I combine several services or book everything together?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes - and it makes sense. Anyone getting a new website should know from the start what's happening on it. With a combined order, you get 20% off the tracking base setup and all tracking modules (server-side, Google Ads, CRM). You save wherever work happens in parallel to the website build."
+                    "text": "Yes. Every service is available on its own, but you can also book everything together: website, Google Ads campaigns, tracking and ongoing care. The advantage: everything fits together from the start, the campaigns lead to a website built for them, and you see clearly what they deliver. You have one point of contact and get one quote for the whole thing. If you book website and tracking together, you get 20% off the tracking base setup and all selected tracking modules (server-side, Google Ads, CRM)."
                   }
                 },
                 {
@@ -14086,16 +14115,18 @@
         "/en/contact/",
         "/en/contact/",
         "/en/contact/",
+        "#betreuung",
+        "/en/contact/",
         "https://demo.meixner-tobias.com/tischkonfigurator/",
         "https://demo.meixner-tobias.com/shop/",
         "https://demo.meixner-tobias.com/kontakt/",
         "https://demo.meixner-tobias.com/kurse/",
         "/en/projects/maserwerk/",
+        "https://demo.meixner-tobias.com/",
         "/en/blog/bypassing-safari-itp/",
         "/en/blog/server-side-tracking/",
         "/en/blog/stape-io-setup/",
         "/en/blog/google-ads-enhanced-conversions/",
-        "https://demo.meixner-tobias.com/",
         "/en/contact/",
         "/en/contact/",
         "/en/projects/",
@@ -14130,6 +14161,9 @@
         },
         {
           "data-d": "3"
+        },
+        {
+          "data-d": "4"
         },
         {
           "data-demo": "leistung"
@@ -14181,14 +14215,14 @@
         }
       ],
       "language": "en",
-      "title": "Tracking & WordPress Freelancer Germany: from €390 | Tobias Meixner",
-      "main_text_sha256": "09e80a327afcb92b65acd652cd94692c39fc01637f5cb43b99bbd4ed56c89d34",
-      "main_text_characters": 13660,
+      "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
+      "main_text_sha256": "7bbc92bcfaa819797d03e1699569363985d865ced53055aa6d66ab1c3eec72d3",
+      "main_text_characters": 13818,
       "ids": [
+        "betreuung",
         "burger",
         "demo-try-heading",
         "drawer",
-        "extensions-heading-en",
         "faq-heading",
         "faq-q-1",
         "faq-q-10",
@@ -14207,7 +14241,7 @@
         "main-services-heading",
         "nav",
         "process-heading",
-        "scope-heading-en",
+        "scope-heading",
         "services-heading"
       ],
       "classes": [
@@ -14222,9 +14256,6 @@
         "btn-primary",
         "btn-white",
         "burger",
-        "cmp-label",
-        "cmp-new",
-        "cmp-old",
         "container",
         "cta-box",
         "cta-btns",
@@ -14268,9 +14299,6 @@
         "footer-demo",
         "footer-links",
         "footer-row",
-        "hl",
-        "inc-item",
-        "includes-grid",
         "lang-arrow",
         "lang-btn",
         "lang-check",
@@ -14281,6 +14309,7 @@
         "lang-option-text",
         "lang-switch",
         "mw-more",
+        "mw-spec",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -14315,7 +14344,6 @@
         "scope-tier--saas",
         "scope-tier--standard",
         "scope-tier-grid",
-        "scope-tier-grid--two",
         "scope-tier-label",
         "scope-tier-list",
         "scope-tier-multi",
@@ -14329,38 +14357,22 @@
         "step-desc",
         "step-title",
         "svc-badge",
-        "svc-badge-placeholder",
         "svc-block",
         "svc-block-desc",
         "svc-block-icon",
         "svc-block-title",
         "svc-chk",
-        "svc-compare",
-        "svc-compare-grid",
-        "svc-compare-head",
-        "svc-compare-note",
-        "svc-compare-row",
-        "svc-compare-sub",
-        "svc-compare-title",
         "svc-detail-card",
         "svc-detail-grid",
         "svc-detail-text",
         "svc-detail-title",
         "svc-divider",
-        "svc-extensions",
-        "svc-extensions-head",
-        "svc-extensions-list",
-        "svc-extensions-note",
-        "svc-extensions-sub",
-        "svc-extensions-title",
         "svc-feat-list",
-        "svc-feat-list--tier",
-        "svc-includes",
-        "svc-includes-title",
         "svc-main",
         "svc-main-card",
         "svc-main-card--tiered",
         "svc-main-grid",
+        "svc-main-grid--four",
         "svc-main-icon",
         "svc-main-name",
         "svc-main-tagline",
@@ -14373,14 +14385,6 @@
         "svc-section",
         "svc-tag",
         "svc-tags",
-        "svc-tier",
-        "svc-tier--highlight",
-        "svc-tier-head",
-        "svc-tier-info",
-        "svc-tier-name",
-        "svc-tier-per",
-        "svc-tier-price",
-        "svc-tier-sub",
         "svc-vat-note",
         "svc-vat-note--top",
         "svc-website-note",
@@ -14993,7 +14997,7 @@
         },
         {
           "name": "description",
-          "content": "Freelancer aus Würzburg: Websites mit WordPress und WooCommerce, Server-Side Tracking (GTM, GA4), Google und Meta Ads. Direkt, transparent, ab 390 €."
+          "content": "Freelancer aus Würzburg: Websites mit WordPress und WooCommerce, Google-Ads-Kampagnen mit laufender Betreuung und Tracking (GTM, GA4, Server-Side). Direkt, transparent."
         },
         {
           "property": "og:type",
@@ -15005,11 +15009,11 @@
         },
         {
           "property": "og:title",
-          "content": "WordPress & Tracking Freelancer Würzburg | GA4 - Ads | Tobias Meixner"
+          "content": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner"
         },
         {
           "property": "og:description",
-          "content": "Freelancer aus Würzburg: Websites mit WordPress und WooCommerce, Server-Side Tracking (GTM, GA4), Google und Meta Ads. Direkt, transparent, ab 390 €."
+          "content": "Freelancer aus Würzburg: Websites mit WordPress und WooCommerce, Google-Ads-Kampagnen mit laufender Betreuung und Tracking (GTM, GA4, Server-Side). Direkt, transparent."
         },
         {
           "property": "og:image",
@@ -15041,11 +15045,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "WordPress & Tracking Freelancer Würzburg | GA4 - Ads | Tobias Meixner"
+          "content": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner"
         },
         {
           "name": "twitter:description",
-          "content": "Tracking-Spezialist aus Würzburg | GTM, GA4, Server-Side, CRM | plus schlanke Website-Umsetzung."
+          "content": "WordPress-Websites, Google-Ads-Kampagnen und Tracking aus Würzburg | direkt, ohne Agentur-Overhead."
         },
         {
           "name": "twitter:image",
@@ -15108,7 +15112,7 @@
               "@id": "https://meixner-tobias.com/#person",
               "name": "Tobias Meixner",
               "url": "https://meixner-tobias.com",
-              "jobTitle": "Tracking-Spezialist & Web-Freelancer",
+              "jobTitle": "Freelancer für WordPress-Websites, Google Ads & Tracking",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
               "email": "contact@meixner-tobias.com",
               "telephone": "+4915225308491",
@@ -15128,7 +15132,7 @@
               "@id": "https://meixner-tobias.com/#website",
               "url": "https://meixner-tobias.com",
               "name": "Tobias Meixner",
-              "description": "Tracking-Spezialist und Web-Freelancer aus Würzburg - GTM, GA4, Server-Side Tracking, DSGVO-konform.",
+              "description": "Freelancer aus Würzburg für WordPress-Websites, Google-Ads-Kampagnen und Tracking (GTM, GA4, Server-Side), DSGVO-konform.",
               "inLanguage": "de-DE",
               "publisher": {
                 "@id": "https://meixner-tobias.com/#person"
@@ -15149,8 +15153,8 @@
               "url": "https://meixner-tobias.com",
               "logo": "https://meixner-tobias.com/assets/img/og/og-image.jpg",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
-              "description": "Tracking-Spezialist und Web-Freelancer aus Würzburg. Schwerpunkt: GTM, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und B2B-SaaS. Plus Website-Erstellung mit WordPress.",
-              "slogan": "Tracking-Spezialist aus Würzburg - direkt, transparent, ohne Agentur-Overhead.",
+              "description": "Freelancer aus Würzburg. Schwerpunkte: WordPress-Websites und Google-Ads-Kampagnen (Aufbau und laufende Betreuung). Dazu Tracking mit GTM, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und B2B-SaaS.",
+              "slogan": "WordPress-Websites und Google Ads aus Würzburg - direkt, transparent, ohne Agentur-Overhead.",
               "founder": {
                 "@id": "https://meixner-tobias.com/#person"
               },
@@ -15217,7 +15221,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup",
-                    "description": "Tracking-Setup mit Consent Mode v2, DSGVO-konform. Schwerpunkt-Leistung.",
+                    "description": "Tracking-Setup mit Consent Mode v2, DSGVO-konform.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -15327,6 +15331,7 @@
         "https://demo.meixner-tobias.com/",
         "https://demo.meixner-tobias.com/was-steckt-dahinter/",
         "/projekte/maserwerk/",
+        "/leistungen/",
         "/leistungen/",
         "/leistungen/",
         "/leistungen/",
@@ -15485,6 +15490,9 @@
           "data-d": "3"
         },
         {
+          "data-d": "4"
+        },
+        {
           "data-d": "1"
         },
         {
@@ -15492,6 +15500,9 @@
         },
         {
           "data-d": "3"
+        },
+        {
+          "data-d": "4"
         },
         {
           "data-d": "1"
@@ -15510,9 +15521,9 @@
         }
       ],
       "language": "de",
-      "title": "WordPress & Tracking Freelancer Würzburg | GA4 - Ads | Tobias Meixner",
-      "main_text_sha256": "200aa2338a55e4109d7dbdbf804db60b321f5e03e43a70dbd4a6a3f37466db68",
-      "main_text_characters": 6767,
+      "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
+      "main_text_sha256": "2d9005fc6efb7104a6702b91056a1051c9fa5d33b0f8ab391b1afcd8668abfd2",
+      "main_text_characters": 7333,
       "ids": [
         "about-heading",
         "burger",
@@ -15639,6 +15650,7 @@
         "nav-wordmark",
         "pain-card",
         "pain-grid",
+        "pain-grid--four",
         "pain-h",
         "pain-icon",
         "pain-p",
@@ -15666,6 +15678,7 @@
         "svc-card",
         "svc-foot",
         "svc-grid",
+        "svc-grid--four",
         "svc-h",
         "svc-icon",
         "svc-p",
@@ -15696,7 +15709,7 @@
         },
         {
           "name": "description",
-          "content": "Unverbindlich anfragen - Website erstellen, GTM & GA4 Setup oder Sorglos-Betreuung. Freelancer aus Würzburg, Antwort innerhalb 24h."
+          "content": "Unverbindlich anfragen - Website, Google-Ads-Kampagnen, GTM & GA4 Setup oder Sorglos-Betreuung, einzeln oder als Komplettpaket. Freelancer aus Würzburg, Antwort innerhalb 24h."
         },
         {
           "property": "og:type",
@@ -15712,7 +15725,7 @@
         },
         {
           "property": "og:description",
-          "content": "Kurz schreiben reicht - Website erstellen, GTM & GA4 Setup oder Sorglos-Betreuung anfragen. Antwort innerhalb 24h. Freelancer aus Würzburg."
+          "content": "Kurz schreiben reicht - Website, Google-Ads-Kampagnen, GTM & GA4 Setup oder Sorglos-Betreuung anfragen. Antwort innerhalb 24h. Freelancer aus Würzburg."
         },
         {
           "property": "og:image",
@@ -15752,7 +15765,7 @@
         },
         {
           "name": "twitter:description",
-          "content": "Kurz schreiben reicht. Antwort innerhalb 24h. Freelancer aus Würzburg für Websites, GTM & GA4."
+          "content": "Kurz schreiben reicht. Antwort innerhalb 24h. Freelancer aus Würzburg für Websites, Google Ads und Tracking."
         },
         {
           "name": "twitter:image",
@@ -15968,12 +15981,17 @@
         {
           "type": "checkbox",
           "name": "topic",
-          "value": "tracking"
+          "value": "website"
         },
         {
           "type": "checkbox",
           "name": "topic",
-          "value": "website"
+          "value": "Google Ads"
+        },
+        {
+          "type": "checkbox",
+          "name": "topic",
+          "value": "tracking"
         },
         {
           "type": "checkbox",
@@ -16004,12 +16022,12 @@
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "Standard (800-1.200 €)"
+          "value": "Standard (mehr Events und Domains)"
         },
         {
           "type": "radio",
           "name": "tracking_tier",
-          "value": "B2B SaaS (1.300-2.500 €)"
+          "value": "B2B SaaS (mit CRM-Anbindung)"
         },
         {
           "type": "radio",
@@ -16039,6 +16057,11 @@
           "type": "radio",
           "name": "tier",
           "value": "plus"
+        },
+        {
+          "type": "radio",
+          "name": "tier",
+          "value": "Pro"
         },
         {
           "type": "radio",
@@ -16086,8 +16109,8 @@
       ],
       "language": "de",
       "title": "Kontakt - Unverbindlich anfragen | Tobias Meixner Würzburg",
-      "main_text_sha256": "0c6ec54ba477ff263ced1e521f5bb2d308dc01800270753c4b7bbbd1ea77ade4",
-      "main_text_characters": 3020,
+      "main_text_sha256": "b97e64fa7eb16bd7a4649a16b7f961856412ca37e118be3b3b3849edc5fd0c38",
+      "main_text_characters": 3146,
       "ids": [
         "addonBox",
         "addonBoxBetreuung",
@@ -16248,7 +16271,7 @@
         },
         {
           "name": "description",
-          "content": "Tracking-Spezialist & Web-Freelancer aus Würzburg. GTM & GA4 ab 390 € einmalig (Basis-Tier), Erweiterungen wie Server-Side, Google Ads & CRM-Anbindung im Festpreis-Angebot. DSGVO-konform, ohne Agentur-Aufschlag. Website-Umsetzung ab 890 €, Sorglos-Betreuung ab 49 €/Mt."
+          "content": "Freelancer aus Würzburg für WordPress-Websites und Google-Ads-Kampagnen, inklusive Tracking. Website-Umsetzung ab 890 €, GTM & GA4 ab 390 €, Sorglos-Betreuung ab 49 €/Mt. Google Ads ab 390 €. Ohne Agentur-Aufschlag."
         },
         {
           "property": "og:type",
@@ -16260,11 +16283,11 @@
         },
         {
           "property": "og:title",
-          "content": "Tracking & WordPress Freelancer Würzburg: ab 390 €"
+          "content": "WordPress-Websites & Google Ads Freelancer Würzburg"
         },
         {
           "property": "og:description",
-          "content": "GTM & GA4 ab 390 € (Basis-Tier), Erweiterungen wie Server-Side, Google Ads & CRM im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag. Plus Website-Umsetzung ab 890 € und Sorglos-Betreuung ab 49 €/Mt."
+          "content": "WordPress-Websites ab 890 €, Google-Ads-Kampagnen mit laufender Betreuung, Tracking mit GTM & GA4 ab 390 € und Sorglos-Betreuung ab 49 €/Mt. Ohne Agentur-Aufschlag."
         },
         {
           "property": "og:image",
@@ -16300,11 +16323,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "Tracking & WordPress Freelancer Würzburg: ab 390 €"
+          "content": "WordPress-Websites & Google Ads Freelancer Würzburg"
         },
         {
           "name": "twitter:description",
-          "content": "GTM & GA4 ab 390 € (Basis-Tier), Erweiterungen im Festpreis. DSGVO-konform, ohne Agentur-Aufschlag."
+          "content": "WordPress-Websites, Google-Ads-Kampagnen und Tracking aus einer Hand. Klare Preise, ohne Agentur-Aufschlag."
         },
         {
           "name": "twitter:image",
@@ -16386,11 +16409,11 @@
             {
               "@type": "ProfessionalService",
               "@id": "https://meixner-tobias.com/leistungen/#localbusiness",
-              "name": "Tobias Meixner - Tracking-Spezialist & Web-Freelancer",
+              "name": "Tobias Meixner - WordPress-Websites, Google Ads & Tracking",
               "url": "https://meixner-tobias.com/leistungen/",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
               "logo": "https://meixner-tobias.com/assets/favicon/favicon.svg",
-              "description": "Freelancer aus Würzburg für Tracking-Setup (GTM, GA4, Server-Side via Stape.io), Google Ads Conversion Tracking, CRM-Anbindung (HubSpot, Pipedrive) und schlanke Website-Umsetzung. DSGVO-konform, ohne Agentur-Aufschlag.",
+              "description": "Freelancer aus Würzburg für WordPress-Websites, Google-Ads-Kampagnen (Aufbau und laufende Betreuung) und Tracking (GTM, GA4, Server-Side via Stape.io, CRM-Anbindung mit HubSpot oder Pipedrive). DSGVO-konform, ohne Agentur-Aufschlag.",
               "founder": {
                 "@type": "Person",
                 "@id": "https://meixner-tobias.com/#person"
@@ -16418,6 +16441,7 @@
               ],
               "knowsAbout": [
                 "WordPress",
+                "Google Ads",
                 "Google Tag Manager",
                 "Google Analytics 4",
                 "Server-Side Tracking",
@@ -16439,11 +16463,11 @@
             {
               "@type": "Service",
               "@id": "https://meixner-tobias.com/leistungen/#service",
-              "name": "Freelancer-Leistungen - Web & Tracking",
+              "name": "Freelancer-Leistungen - Websites, Google Ads & Tracking",
               "url": "https://meixner-tobias.com/leistungen/",
               "image": "https://meixner-tobias.com/assets/img/about/Profilbild2.jpg",
-              "description": "Tracking-Spezialist aus Würzburg: GTM &amp; GA4, Server-Side Tracking, CRM-Anbindung, DSGVO-konform. Plus schlanke Website-Umsetzung und monatliche technische Betreuung.",
-              "serviceType": "Tracking-Implementierung & Website-Umsetzung",
+              "description": "Freelancer aus Würzburg: WordPress-Websites, Google-Ads-Kampagnen mit laufender Betreuung, Tracking mit GTM &amp; GA4 und monatliche technische Betreuung. DSGVO-konform.",
+              "serviceType": "Website-Umsetzung, Google Ads & Tracking-Implementierung",
               "provider": {
                 "@type": "Person",
                 "@id": "https://meixner-tobias.com/#person",
@@ -16479,7 +16503,7 @@
                   {
                     "@type": "Offer",
                     "name": "GTM & GA4 Setup - Basis",
-                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Basis-Tier für einfache Setups ab 390 €. Standard-Setups mit 5+ Events, DataLayer-Planung und Custom Dimensions liegen bei 800-1.200 €. B2B-SaaS-Setups mit CRM-Anbindung, Cross-Domain und Custom-Integrationen wie Intercom: 1.300-2.500 €. Erweiterungen wie Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) werden je nach Setup ins Festpreis-Angebot eingerechnet. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
+                    "description": "Google Tag Manager und GA4 einrichten, 2-3 Conversion-Events tracken, Consent Mode v2 und DSGVO-konforme CMP-Integration. Einfache Setups ab 390 €. Umfangreichere Setups mit mehr Events, mehreren Domains, Server-Side Tracking via Stape.io, Google Ads Conversion Tracking oder CRM-Anbindung (HubSpot, Pipedrive) nach Umfang, mit Angebot vor dem Start. Bei kombiniertem Auftrag mit Website-Umsetzung: 20 % Bundle-Rabatt auf alle Tracking-Erweiterungen.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "390",
@@ -16489,7 +16513,7 @@
                   {
                     "@type": "Offer",
                     "name": "Website-Umsetzung",
-                    "description": "Schlanke Website mit WordPress (Plugins, MU-Plugins, Shortcodes) oder individuell programmiert, mit SSL, Impressum, Datenschutz, Kontaktformular, SEO-Grundstruktur, Schema.org, Sitemap und Hosting-Setup. Performance optimiert, Tracking-ready. Basis-Tier (3-5 Seiten) ab 890 €. Erweiterte Setups (6-10 Seiten, individuelle Sektionen) 1.500-3.000 €. Multi-Language oder Shop-Anbindung: individuelle Kalkulation.",
+                    "description": "Schlanke Website mit WordPress (Plugins, MU-Plugins, Shortcodes) oder individuell programmiert, mit SSL, Impressum, Datenschutz, Kontaktformular, SEO-Grundstruktur, Schema.org, Sitemap und Hosting-Setup. Performance optimiert, Tracking-ready. Ab 890 €. Größere Websites, Mehrsprachigkeit oder Shop nach Umfang, mit Angebot vor dem Start.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "890",
@@ -16498,8 +16522,18 @@
                   },
                   {
                     "@type": "Offer",
+                    "name": "Google-Ads-Kampagnen",
+                    "description": "Aufbau von Google-Ads-Kampagnen für Dienstleister und Online-Shops mit Keyword-Recherche, Anzeigentexten und Conversion-Tracking, dazu laufende monatliche Betreuung. Einrichtung ab 390 €, Betreuung ab 249 € monatlich, mit Angebot vor dem Start.",
+                    "priceSpecification": {
+                      "@type": "PriceSpecification",
+                      "price": "390",
+                      "priceCurrency": "EUR"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
                     "name": "Sorglos-Betreuung Starter",
-                    "description": "Monatliche technische Betreuung: Hosting, SSL, kleine Anpassungen, direkter Ansprechpartner. Ab 49€ monatlich, monatlich kündbar.",
+                    "description": "Monatliche technische Betreuung: Hosting, SSL, WordPress-, Plugin- und Sicherheitsupdates, Backups, kleine Anpassungen, direkter Ansprechpartner. Ab 49€ monatlich, monatlich kündbar.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "49",
@@ -16509,7 +16543,7 @@
                   {
                     "@type": "Offer",
                     "name": "Sorglos-Betreuung Plus",
-                    "description": "Alles aus Starter plus Tracking-Wartung, monatliches Mini-Reporting, Priority-Reaktion und mehr Kapazität für Änderungen. Ab 99€ monatlich.",
+                    "description": "Alles aus Starter plus Tracking-Wartung, monatliches Mini-Reporting und mehr Kapazität für Änderungen. Ab 99€ monatlich.",
                     "priceSpecification": {
                       "@type": "PriceSpecification",
                       "price": "99",
@@ -16598,10 +16632,10 @@
                 },
                 {
                   "@type": "Question",
-                  "name": "Kann man Website und Tracking kombinieren?",
+                  "name": "Kann ich mehrere Leistungen kombinieren oder alles zusammen buchen?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ja - und das macht Sinn. Wer eine neue Website bekommt, sollte von Anfang an wissen was darauf passiert. Als Add-on zur Website richte ich GTM und GA4 direkt mit ein. Bei kombiniertem Auftrag gibt es 20 % Rabatt auf das Tracking-Basis-Setup sowie auf alle gewählten Tracking-Module (Server-Side, Google Ads, CRM)."
+                    "text": "Ja. Jede Leistung gibt es einzeln, du kannst aber auch alles zusammen buchen: Website, Google-Ads-Kampagnen, Tracking und laufende Betreuung. Der Vorteil: Alles passt von Anfang an zusammen, die Kampagnen führen auf eine Website, die dafür gebaut ist, und du siehst sauber, was sie bringen. Du hast einen Ansprechpartner und bekommst ein Angebot für das Ganze. Wer Website und Tracking zusammen bucht, bekommt 20 % Rabatt auf das Tracking-Basis-Setup und auf alle gewählten Tracking-Module (Server-Side, Google Ads, CRM)."
                   }
                 },
                 {
@@ -16694,16 +16728,18 @@
         "/kontakt/",
         "/kontakt/",
         "/kontakt/",
+        "#betreuung",
+        "/kontakt/",
         "https://demo.meixner-tobias.com/tischkonfigurator/",
         "https://demo.meixner-tobias.com/shop/",
         "https://demo.meixner-tobias.com/kontakt/",
         "https://demo.meixner-tobias.com/kurse/",
         "/projekte/maserwerk/",
+        "https://demo.meixner-tobias.com/",
         "/blog/safari-itp-umgehen/",
         "/blog/server-side-tracking/",
         "/blog/stape-io-einrichten/",
         "/blog/google-ads-enhanced-conversions/",
-        "https://demo.meixner-tobias.com/",
         "/kontakt/",
         "/kontakt/",
         "/projekte/",
@@ -16738,6 +16774,9 @@
         },
         {
           "data-d": "3"
+        },
+        {
+          "data-d": "4"
         },
         {
           "data-demo": "leistung"
@@ -16789,14 +16828,14 @@
         }
       ],
       "language": "de",
-      "title": "Tracking & WordPress Freelancer Würzburg: ab 390 € | Tobias Meixner",
-      "main_text_sha256": "f886fa872a54980861eeb443326282dff767916bf93d32d55e3bd382a6da3285",
-      "main_text_characters": 14388,
+      "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
+      "main_text_sha256": "332bc878772e983058ac888075fb6277a438685b995fc854ca0da28b5ca20447",
+      "main_text_characters": 14528,
       "ids": [
+        "betreuung",
         "burger",
         "demo-try-heading",
         "drawer",
-        "extensions-heading",
         "faq-heading",
         "faq-q-1",
         "faq-q-10",
@@ -16830,9 +16869,6 @@
         "btn-primary",
         "btn-white",
         "burger",
-        "cmp-label",
-        "cmp-new",
-        "cmp-old",
         "container",
         "cta-box",
         "cta-btns",
@@ -16876,9 +16912,6 @@
         "footer-demo",
         "footer-links",
         "footer-row",
-        "hl",
-        "inc-item",
-        "includes-grid",
         "lang-arrow",
         "lang-btn",
         "lang-check",
@@ -16889,6 +16922,7 @@
         "lang-option-text",
         "lang-switch",
         "mw-more",
+        "mw-spec",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -16923,7 +16957,6 @@
         "scope-tier--saas",
         "scope-tier--standard",
         "scope-tier-grid",
-        "scope-tier-grid--two",
         "scope-tier-label",
         "scope-tier-list",
         "scope-tier-multi",
@@ -16937,38 +16970,22 @@
         "step-desc",
         "step-title",
         "svc-badge",
-        "svc-badge-placeholder",
         "svc-block",
         "svc-block-desc",
         "svc-block-icon",
         "svc-block-title",
         "svc-chk",
-        "svc-compare",
-        "svc-compare-grid",
-        "svc-compare-head",
-        "svc-compare-note",
-        "svc-compare-row",
-        "svc-compare-sub",
-        "svc-compare-title",
         "svc-detail-card",
         "svc-detail-grid",
         "svc-detail-text",
         "svc-detail-title",
         "svc-divider",
-        "svc-extensions",
-        "svc-extensions-head",
-        "svc-extensions-list",
-        "svc-extensions-note",
-        "svc-extensions-sub",
-        "svc-extensions-title",
         "svc-feat-list",
-        "svc-feat-list--tier",
-        "svc-includes",
-        "svc-includes-title",
         "svc-main",
         "svc-main-card",
         "svc-main-card--tiered",
         "svc-main-grid",
+        "svc-main-grid--four",
         "svc-main-icon",
         "svc-main-name",
         "svc-main-tagline",
@@ -16981,14 +16998,6 @@
         "svc-section",
         "svc-tag",
         "svc-tags",
-        "svc-tier",
-        "svc-tier--highlight",
-        "svc-tier-head",
-        "svc-tier-info",
-        "svc-tier-name",
-        "svc-tier-per",
-        "svc-tier-price",
-        "svc-tier-sub",
         "svc-vat-note",
         "svc-vat-note--top",
         "svc-website-note",
@@ -17006,7 +17015,7 @@
         },
         {
           "name": "description",
-          "content": "E-Commerce-Student & Freelancer aus Würzburg. Websites erstellen, GTM & GA4 einrichten - direkt, verlässlich, ohne Agentur-Overhead."
+          "content": "E-Commerce-Student & Freelancer aus Würzburg. WordPress-Websites, Google-Ads-Kampagnen und Tracking mit GTM & GA4 - direkt, verlässlich, ohne Agentur-Overhead."
         },
         {
           "property": "og:type",
@@ -17018,7 +17027,7 @@
         },
         {
           "property": "og:title",
-          "content": "Projekte - WordPress, Tracking & Ads Praxis | Tobias Meixner"
+          "content": "Projekte - WordPress, Google Ads & Tracking Praxis | Tobias Meixner"
         },
         {
           "property": "og:description",
@@ -17058,7 +17067,7 @@
         },
         {
           "name": "twitter:title",
-          "content": "Projekte - WordPress, Tracking & Ads Praxis | Tobias Meixner"
+          "content": "Projekte - WordPress, Google Ads & Tracking Praxis | Tobias Meixner"
         },
         {
           "name": "twitter:description",
@@ -17546,9 +17555,9 @@
         }
       ],
       "language": "de",
-      "title": "Projekte - WordPress, Tracking & Ads Praxis | Tobias Meixner",
-      "main_text_sha256": "e4436db8bc1283f8475bf17711ad14d9bba7a0a02e8419bd35fa3cadeb4c0262",
-      "main_text_characters": 13227,
+      "title": "Projekte - WordPress, Google Ads & Tracking Praxis | Tobias Meixner",
+      "main_text_sha256": "960f54d90506ec7b80e5e6837b0180c5761788b96a466aee5f1daae83a0c69f6",
+      "main_text_characters": 13241,
       "ids": [
         "burger",
         "cases-heading",
@@ -17778,7 +17787,7 @@
         },
         {
           "name": "description",
-          "content": "22, aus Würzburg. War allein per Motorrad auf Island und zwei Monate durch Südamerika. Heute baue ich saubere Tracking-Setups und schlanke Websites."
+          "content": "22, aus Würzburg. War allein per Motorrad auf Island und zwei Monate durch Südamerika. Heute baue ich WordPress-Websites, Google-Ads-Kampagnen und sauberes Tracking."
         },
         {
           "property": "og:type",
@@ -17790,11 +17799,11 @@
         },
         {
           "property": "og:title",
-          "content": "Über mich - WordPress & Tracking Freelancer | Tobias Meixner"
+          "content": "Über mich - WordPress & Google Ads Freelancer | Tobias Meixner"
         },
         {
           "property": "og:description",
-          "content": "22, aus Würzburg. War alleine mit dem Motorrad auf Island, zwei Monate durch Südamerika - und baue jetzt als Freelancer saubere Tracking-Setups und schlanke Websites für kleine Unternehmen."
+          "content": "22, aus Würzburg. War alleine mit dem Motorrad auf Island, zwei Monate durch Südamerika - und baue jetzt als Freelancer WordPress-Websites, Google-Ads-Kampagnen und sauberes Tracking für kleine Unternehmen."
         },
         {
           "property": "og:image",
@@ -17838,11 +17847,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "Über mich - WordPress & Tracking Freelancer | Tobias Meixner"
+          "content": "Über mich - WordPress & Google Ads Freelancer | Tobias Meixner"
         },
         {
           "name": "twitter:description",
-          "content": "22, aus Würzburg. War alleine mit dem Motorrad auf Island, zwei Monate durch Südamerika - und baue jetzt als Freelancer Tracking-Setups und schlanke Websites."
+          "content": "22, aus Würzburg. War alleine mit dem Motorrad auf Island, zwei Monate durch Südamerika - und baue jetzt als Freelancer WordPress-Websites, Google-Ads-Kampagnen und Tracking."
         },
         {
           "name": "twitter:image",
@@ -17927,8 +17936,8 @@
               "name": "Tobias Meixner",
               "givenName": "Tobias",
               "familyName": "Meixner",
-              "jobTitle": "Tracking-Spezialist & Web-Freelancer",
-              "description": "Tobias Meixner ist Tracking-Spezialist und Web-Freelancer aus Würzburg. Schwerpunkt: Google Tag Manager, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und B2B-SaaS. Plus Website-Erstellung mit WordPress.",
+              "jobTitle": "Freelancer für WordPress-Websites, Google Ads & Tracking",
+              "description": "Tobias Meixner ist Freelancer aus Würzburg. Schwerpunkte: WordPress-Websites und Google-Ads-Kampagnen (Aufbau und laufende Betreuung). Dazu Tracking mit Google Tag Manager, GA4, Server-Side Tracking via Stape.io, Consent Mode v2 (DSGVO-konform) und CRM-Anbindung für deutsche KMU und B2B-SaaS.",
               "url": "https://meixner-tobias.com",
               "email": "contact@meixner-tobias.com",
               "telephone": "+4915225308491",
@@ -18059,7 +18068,7 @@
               ],
               "hasOccupation": {
                 "@type": "Occupation",
-                "name": "Freelance Tracking-Spezialist & Web-Developer",
+                "name": "Freelancer für WordPress-Websites, Google Ads & Tracking",
                 "occupationLocation": {
                   "@type": "City",
                   "name": "Würzburg",
@@ -18253,9 +18262,9 @@
         }
       ],
       "language": "de",
-      "title": "Über mich - WordPress & Tracking Freelancer | Tobias Meixner",
-      "main_text_sha256": "bad3476eb3f7e3c3296765ba0c5796f8c70f137c3fbc987b48670d59e6243051",
-      "main_text_characters": 4790,
+      "title": "Über mich - WordPress & Google Ads Freelancer | Tobias Meixner",
+      "main_text_sha256": "8e1a9cf66dbeaaea03573be34c5258316f3db877c0691199be61c7833086d00c",
+      "main_text_characters": 4817,
       "ids": [
         "about-hero-heading",
         "burger",
@@ -18633,6 +18642,56 @@
         "Kein Preis geaendert"
       ],
       "unveraendert": "Alle bisherigen Links, Bilder, ids und classes bleiben vorhanden."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Vom Auftraggeber beauftragt: Leistungsseite kuerzen, nur noch ab-Preise, Abrechnung nach Stunden erwaehnen",
+      "pages": [
+        "en/contact/index.html",
+        "en/services/index.html",
+        "kontakt/index.html",
+        "leistungen/index.html"
+      ],
+      "changes": [
+        "Leistungen (DE und EN): Abschnitte Preisstufen mit Obergrenzen, In jeder Leistung dabei, Erweiterungen und Agentur-Vergleich entfernt; neuer Block 'So rechne ich ab' (Festpreis, nach Aufwand, monatlich)",
+        "Leistungen (DE und EN): Sorglos-Betreuung Starter um WordPress-, Plugin- und Sicherheitsupdates sowie Backups ergaenzt; Meta-Beschreibungen und Angebotsdaten (JSON-LD) ohne Preisspannen",
+        "Kontakt (DE und EN): Auswahl Tracking-Umfang ohne Preisspannen; Kurzwerte Basis, Standard, B2B SaaS bleiben gleich",
+        "Kein ab-Preis geaendert",
+        "Leistungen (DE und EN): Karten GTM & GA4 und Website getauscht, Website ist jetzt 'Mein Schwerpunkt'; Sorglos-Betreuung als drei Pakete Starter, Plus, Pro (Pro mit bis zu 10 Stunden pro Monat, Preis auf Anfrage); kleine Textaenderungen ohne Aufpreis genannt"
+      ],
+      "unveraendert": "Die mit den entfernten Abschnitten weggefallenen classes und ids sind oben ausgegeben; alle uebrigen Links, Bilder, ids und classes bleiben vorhanden."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Neue Positionierung auf Wunsch von Tobias: Schwerpunkte WordPress-Websites und Google-Ads-Kampagnen, Tracking bleibt Teil des Angebots. Google Ads als vierte Leistung, 'Schnellere Reaktion' entfernt (gilt fuer alle Pakete).",
+      "pages": [
+        "leistungen/index.html",
+        "en/services/index.html",
+        "kontakt/index.html",
+        "en/contact/index.html",
+        "index.html",
+        "en/index.html",
+        "ueber-mich/index.html",
+        "en/about/index.html",
+        "projekte/index.html",
+        "en/projects/index.html"
+      ],
+      "changes": [
+        "Leistungsseite DE/EN: vierte Karte Google-Ads-Kampagnen (Preis auf Anfrage), Karten in zwei Reihen, Detailblock Google Ads, Titel/Meta/JSON-LD neu ausgerichtet",
+        "Plus-Paket ohne 'Schnellere Reaktion' bzw. 'Priority-Reaktion' (Leistungen, Kontakt, JSON-LD)",
+        "Kontaktformular DE/EN: Auswahl Google-Ads-Kampagnen",
+        "Startseite und Ueber mich DE/EN: jobTitle, Beschreibungen und Slogan in Meta/JSON-LD",
+        "Startseite DE/EN: vierte Situation und vierte Leistung Google Ads, Reihenfolge Website, Google Ads, Tracking, Betreuung; Hero nennt Google Ads vor Tracking",
+        "Komplettpaket: Hinweis auf Leistungsseite (Einleitung, Abrechnung, FAQ) und Startseite, dass alle Leistungen einzeln oder zusammen buchbar sind",
+        "Kontaktformular DE/EN: Paket Pro waehlbar, Hinweis 'auch alles zusammen'",
+        "Ueber mich und Projekte DE/EN: Einleitung, Titel und Meta-Beschreibungen auf neue Schwerpunkte",
+        "Google-Ads-Preise auf Freigabe von Tobias (22.12.2026): Einrichtung ab 390 EUR, Betreuung ab 249 EUR pro Monat, statt 'auf Anfrage'"
+      ],
+      "unveraendert": [
+        "Alle bestehenden Preise",
+        "Blogartikel",
+        "Projektbeschreibungen und Werdegang (bis auf den Eintrag 'Selbststaendig taetig')"
+      ]
     }
   ]
 }
