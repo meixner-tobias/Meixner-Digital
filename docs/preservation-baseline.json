@@ -12203,8 +12203,8 @@
       ],
       "language": "en",
       "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
-      "main_text_sha256": "b3b56d9904bca04c8644c8036cd7bc6bb418e09e7820ef4a41a27986db13315a",
-      "main_text_characters": 7123,
+      "main_text_sha256": "860802b6dd1d7ffac8d3b0955662fce5b6786e8300731686def495455f45db17",
+      "main_text_characters": 7147,
       "ids": [
         "about-heading",
         "burger",
@@ -13668,7 +13668,7 @@
         },
         {
           "name": "description",
-          "content": "Freelancer from Würzburg, Germany for WordPress websites and Google Ads campaigns, tracking included. Website implementation from €890, GTM & GA4 from €390, care package from €49/mo. Google Ads on request. No agency markup."
+          "content": "Freelancer from Würzburg, Germany for WordPress websites and Google Ads campaigns, tracking included. Website implementation from €890, GTM & GA4 from €390, care package from €49/mo. Google Ads from €390. No agency markup."
         },
         {
           "property": "og:type",
@@ -13910,7 +13910,12 @@
                   {
                     "@type": "Offer",
                     "name": "Google Ads campaigns",
-                    "description": "Setup of Google Ads campaigns for service businesses and online shops with keyword research, ad copy and conversion tracking, plus ongoing monthly management. Price on request, with a quote before the start."
+                    "description": "Setup of Google Ads campaigns for service businesses and online shops with keyword research, ad copy and conversion tracking, plus ongoing monthly management. Setup from €390, management from €249 per month, with a quote before the start.",
+                    "priceSpecification": {
+                      "@type": "PriceSpecification",
+                      "price": "390",
+                      "priceCurrency": "EUR"
+                    }
                   },
                   {
                     "@type": "Offer",
@@ -14211,8 +14216,8 @@
       ],
       "language": "en",
       "title": "WordPress Websites & Google Ads Freelancer Germany | Tobias Meixner",
-      "main_text_sha256": "58104aaab9413fda6e92ce529ca1335980c68dc969b8a6fdd3720d817bbf6f3d",
-      "main_text_characters": 13800,
+      "main_text_sha256": "7bbc92bcfaa819797d03e1699569363985d865ced53055aa6d66ab1c3eec72d3",
+      "main_text_characters": 13818,
       "ids": [
         "betreuung",
         "burger",
@@ -15517,8 +15522,8 @@
       ],
       "language": "de",
       "title": "WordPress & Google Ads Freelancer Würzburg | Tracking | Tobias Meixner",
-      "main_text_sha256": "48c58fe9f4e85f79deaaeb65818b839b1b32d164012f3a03681803daa0f6ff4a",
-      "main_text_characters": 7308,
+      "main_text_sha256": "2d9005fc6efb7104a6702b91056a1051c9fa5d33b0f8ab391b1afcd8668abfd2",
+      "main_text_characters": 7333,
       "ids": [
         "about-heading",
         "burger",
@@ -16266,7 +16271,7 @@
         },
         {
           "name": "description",
-          "content": "Freelancer aus Würzburg für WordPress-Websites und Google-Ads-Kampagnen, inklusive Tracking. Website-Umsetzung ab 890 €, GTM & GA4 ab 390 €, Sorglos-Betreuung ab 49 €/Mt. Google Ads auf Anfrage. Ohne Agentur-Aufschlag."
+          "content": "Freelancer aus Würzburg für WordPress-Websites und Google-Ads-Kampagnen, inklusive Tracking. Website-Umsetzung ab 890 €, GTM & GA4 ab 390 €, Sorglos-Betreuung ab 49 €/Mt. Google Ads ab 390 €. Ohne Agentur-Aufschlag."
         },
         {
           "property": "og:type",
@@ -16518,7 +16523,12 @@
                   {
                     "@type": "Offer",
                     "name": "Google-Ads-Kampagnen",
-                    "description": "Aufbau von Google-Ads-Kampagnen für Dienstleister und Online-Shops mit Keyword-Recherche, Anzeigentexten und Conversion-Tracking, dazu laufende monatliche Betreuung. Preis auf Anfrage, mit Angebot vor dem Start."
+                    "description": "Aufbau von Google-Ads-Kampagnen für Dienstleister und Online-Shops mit Keyword-Recherche, Anzeigentexten und Conversion-Tracking, dazu laufende monatliche Betreuung. Einrichtung ab 390 €, Betreuung ab 249 € monatlich, mit Angebot vor dem Start.",
+                    "priceSpecification": {
+                      "@type": "PriceSpecification",
+                      "price": "390",
+                      "priceCurrency": "EUR"
+                    }
                   },
                   {
                     "@type": "Offer",
@@ -16819,8 +16829,8 @@
       ],
       "language": "de",
       "title": "WordPress-Websites & Google Ads Freelancer Würzburg | Tobias Meixner",
-      "main_text_sha256": "1f818f97742e7ad7edd8e059a7730de868bdee01a2e0b70849e539ab8a3c53a2",
-      "main_text_characters": 14512,
+      "main_text_sha256": "332bc878772e983058ac888075fb6277a438685b995fc854ca0da28b5ca20447",
+      "main_text_characters": 14528,
       "ids": [
         "betreuung",
         "burger",
@@ -18674,7 +18684,8 @@
         "Startseite DE/EN: vierte Situation und vierte Leistung Google Ads, Reihenfolge Website, Google Ads, Tracking, Betreuung; Hero nennt Google Ads vor Tracking",
         "Komplettpaket: Hinweis auf Leistungsseite (Einleitung, Abrechnung, FAQ) und Startseite, dass alle Leistungen einzeln oder zusammen buchbar sind",
         "Kontaktformular DE/EN: Paket Pro waehlbar, Hinweis 'auch alles zusammen'",
-        "Ueber mich und Projekte DE/EN: Einleitung, Titel und Meta-Beschreibungen auf neue Schwerpunkte"
+        "Ueber mich und Projekte DE/EN: Einleitung, Titel und Meta-Beschreibungen auf neue Schwerpunkte",
+        "Google-Ads-Preise auf Freigabe von Tobias (22.12.2026): Einrichtung ab 390 EUR, Betreuung ab 249 EUR pro Monat, statt 'auf Anfrage'"
       ],
       "unveraendert": [
         "Alle bestehenden Preise",

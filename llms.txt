@@ -60,7 +60,7 @@ JavaScript, Cloudflare Workers (Resend email).
   quoted by scope.
 - [Google Ads campaigns](/en/services/) — focus area. Campaign setup for
   service businesses and online shops plus ongoing monthly management.
-  Price on request, quoted before the start.
+  Setup from €390, management from €249/month, quoted before the start.
 - [GTM & GA4 Setup](/en/services/) — From €390 for a simple setup
   (1 domain, 2-3 events, Consent Mode v2). Larger setups (more events, several
   domains, server-side tracking, Google Ads, CRM integration) are quoted by
