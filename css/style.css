@@ -1914,7 +1914,8 @@ blockquote {
 .svc-compare-head .hl { color: var(--signal-text); }
 .svc-compare-row + .svc-compare-row { border-top: var(--hair) solid var(--line); }
 .cmp-label { font-weight: 600; color: var(--text); }
-.cmp-old { color: var(--text-faint); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+/* Nicht durchgestrichen: Agenturpreise sind Richtwerte, kein frueherer eigener Preis. */
+.cmp-old { color: var(--text-faint); font-variant-numeric: tabular-nums; }
 .cmp-new { color: var(--signal-text); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .process-step-num, .step-num, .approach-num {
@@ -3197,6 +3198,108 @@ html:not(.motion-paused) .flow-link:nth-of-type(6) .flow-signal { animation-dela
 }
 @keyframes demo-pop-in { from { opacity: 0; translate: 0 24px; } }
 @media print { .demo-pop { display: none; } }
+
+/* Projektseite Demo-Shop Maserwerk (/projekte/maserwerk/).
+   Die Bildschirmfotos erzeugt scripts/capture_demo.py; aendert sich die Demo,
+   genuegt ein neuer Lauf, die Dateinamen bleiben gleich. */
+.mw-crumbs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 22px;
+  font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint);
+}
+.mw-crumbs a { color: var(--text-soft); }
+.mw-crumbs a:hover, .mw-crumbs a:focus-visible { color: var(--signal-text); }
+.mw-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--btn-lead); }
+.mw-hero-btns .btn { margin-top: 0; }
+
+.mw-lead-shot { margin: 0 0 var(--band); }
+.mw-lead-shot img, .mw-row-shot img { display: block; width: 100%; height: auto; }
+.mw-lead-shot figcaption {
+  margin-top: 10px;
+  font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint);
+}
+.mw-lead-grid { display: grid; gap: var(--stack) var(--gap-col); }
+.mw-prose { max-width: var(--measure); color: var(--text-soft); }
+.mw-prose p + p { margin-top: 1em; }
+
+.mw-row {
+  display: grid; gap: 28px var(--gap-col); align-items: center;
+  padding-block: clamp(32px, 4vw, 56px);
+  border-top: var(--hair) solid var(--line);
+}
+.mw-row:last-child { padding-bottom: 0; }
+.mw-row-kind {
+  display: block; margin-bottom: 10px;
+  font-family: var(--sans); font-size: var(--t-meta); color: var(--text-faint);
+}
+.mw-row-title { font-size: var(--t-h3); margin-bottom: 0.5em; }
+.mw-row-text { color: var(--text-soft); max-width: 50ch; }
+.mw-row-list { margin: 18px 0 0; padding-left: 1.1em; color: var(--text-soft); max-width: 50ch; }
+.mw-row-list li + li { margin-top: 6px; }
+.mw-row-list li::marker { color: var(--signal-text); }
+.mw-row-link, .mw-tech-more a, .mw-more {
+  font-family: var(--sans); font-weight: 600; color: var(--signal-text);
+  text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 4px;
+}
+.mw-row-link { display: inline-block; margin-top: 22px; padding-block: 6px; }
+.mw-row-link:hover, .mw-row-link:focus-visible,
+.mw-tech-more a:hover, .mw-more:hover { text-decoration-thickness: 2px; }
+.mw-row-shot { margin: 0; min-width: 0; border: var(--hair) solid var(--line-strong); }
+
+.mw-spec { margin: 0; border-bottom: var(--hair) solid var(--line); }
+.mw-spec > div {
+  display: grid; gap: 4px var(--gap-col);
+  padding-block: 16px;
+  border-top: var(--hair) solid var(--line);
+}
+.mw-spec dt { font-family: var(--sans); font-weight: 600; color: var(--text); }
+.mw-spec dd { margin: 0; color: var(--text-soft); max-width: var(--measure); }
+.mw-tech-more { margin-top: var(--stack); color: var(--text-soft); }
+
+.mw-honest-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0 var(--gap-col);
+}
+.mw-honest-list li {
+  padding-block: 18px;
+  border-top: var(--hair) solid var(--line);
+  color: var(--text-soft);
+}
+.mw-honest-list strong { display: block; margin-bottom: 4px; font-family: var(--sans); color: var(--text); }
+
+@media (min-width: 900px) {
+  .mw-lead-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .mw-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .mw-row:nth-of-type(even) .mw-row-copy { order: 2; }
+  .mw-spec > div { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
+  .mw-honest-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Preisdarstellung Leistungen: Stufenpreis rechts neben dem Stufennamen,
+   Steuerhinweis direkt unter den drei Preiskarten. */
+.svc-tier-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.svc-tier-sub { margin-bottom: 0; }
+.svc-tier-price { font-family: var(--sans); font-size: var(--t-h4); font-weight: 620; color: var(--text); white-space: nowrap; }
+.svc-tier-per { font-size: var(--t-meta); font-weight: 500; color: var(--text-faint); }
+.svc-tier + .svc-tier { margin-top: 18px; padding-top: 18px; border-top: var(--hair) solid var(--line); }
+.svc-vat-note--top { margin-top: 18px; color: var(--text-soft); }
+
+/* Hinweis auf die Projektseite in der Projektliste. */
+.mw-teaser {
+  display: grid; gap: 24px var(--gap-col); align-items: center;
+  margin-bottom: var(--stack);
+  padding: var(--card-pad);
+  border: var(--hair) solid var(--line-strong);
+  border-radius: var(--r-control);
+}
+.mw-teaser img { display: block; width: 100%; height: auto; border: var(--hair) solid var(--line); }
+.mw-teaser h3 { font-size: var(--t-h3); margin-bottom: 0.4em; }
+.mw-teaser p { color: var(--text-soft); max-width: 52ch; }
+.mw-teaser .mw-more { display: inline-block; margin-top: 14px; padding-block: 6px; }
+.demo-more { margin-top: 18px; font-size: var(--t-ui); color: var(--text-soft); }
+@media (min-width: 900px) {
+  .mw-teaser { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
 
 /* ============================================================================
    18. RESPONSIVE
