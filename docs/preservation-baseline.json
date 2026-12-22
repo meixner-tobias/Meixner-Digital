@@ -12001,6 +12001,7 @@
         "https://gumb.app",
         "https://demo.meixner-tobias.com/",
         "https://demo.meixner-tobias.com/was-steckt-dahinter/",
+        "/en/projects/maserwerk/",
         "/en/services/",
         "/en/services/",
         "/en/services/",
@@ -12185,8 +12186,8 @@
       ],
       "language": "en",
       "title": "WordPress & Tracking Freelancer Würzburg | GA4, Ads | Tobias Meixner",
-      "main_text_sha256": "348ac52b3f099e938cdbf30ea4dff80de718a659ddc24a87dbdebf08bb2cd7c0",
-      "main_text_characters": 6563,
+      "main_text_sha256": "5093a2aa7dea4b703f0b156e0c01855871c130920ac5254a5717e12de12e74d5",
+      "main_text_characters": 6617,
       "ids": [
         "about-heading",
         "burger",
@@ -12238,6 +12239,7 @@
         "demo-frame-bar",
         "demo-grid",
         "demo-list",
+        "demo-more",
         "demo-section",
         "demo-shots",
         "demo-thumbs",
@@ -12294,6 +12296,7 @@
         "lang-option-sub",
         "lang-option-text",
         "lang-switch",
+        "mw-more",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -13254,6 +13257,7 @@
         "/en/contact/",
         "https://www.stefaniemischka.com/",
         "/en/contact/",
+        "/en/projects/maserwerk/",
         "/en/contact/",
         "/en/",
         "/en/blog/server-side-tracking/",
@@ -13377,6 +13381,16 @@
           "width": "497",
           "height": "72",
           "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/demo/maserwerk-projekt-tisch-800.webp",
+          "srcset": "/assets/img/demo/maserwerk-projekt-tisch-800.webp 800w, /assets/img/demo/maserwerk-projekt-tisch-1600.webp 1600w",
+          "sizes": "(max-width: 899px) 86vw, 400px",
+          "alt": "3D table configurator in the demo shop Maserwerk",
+          "width": "800",
+          "height": "500",
+          "loading": "lazy",
+          "decoding": "async"
         }
       ],
       "sources": [
@@ -13431,8 +13445,8 @@
       ],
       "language": "en",
       "title": "Projects - WordPress, Tracking & Ads Experience | Tobias Meixner",
-      "main_text_sha256": "6af00562710ba5abf8450e4f26515aa47b4c23f928f7e0e2fb191daae1ac67bd",
-      "main_text_characters": 12504,
+      "main_text_sha256": "a13edde2b1ec431a20b1773011c9756a52d68ec1ef6e500bf590c5ba746a05a7",
+      "main_text_characters": 12769,
       "ids": [
         "burger",
         "cases-heading",
@@ -13537,6 +13551,8 @@
         "metric-l",
         "metric-n",
         "metrics",
+        "mw-more",
+        "mw-teaser",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -14074,6 +14090,7 @@
         "https://demo.meixner-tobias.com/shop/",
         "https://demo.meixner-tobias.com/kontakt/",
         "https://demo.meixner-tobias.com/kurse/",
+        "/en/projects/maserwerk/",
         "/en/blog/bypassing-safari-itp/",
         "/en/blog/server-side-tracking/",
         "/en/blog/stape-io-setup/",
@@ -14165,8 +14182,8 @@
       ],
       "language": "en",
       "title": "Tracking & WordPress Freelancer Germany: from €390 | Tobias Meixner",
-      "main_text_sha256": "d38c4b69953f68272efd43a3a6bf2e3ccfc1a37f261eeed3bc2b70754255fff8",
-      "main_text_characters": 13447,
+      "main_text_sha256": "09e80a327afcb92b65acd652cd94692c39fc01637f5cb43b99bbd4ed56c89d34",
+      "main_text_characters": 13660,
       "ids": [
         "burger",
         "demo-try-heading",
@@ -14214,6 +14231,7 @@
         "cta-h",
         "cta-lbl",
         "cta-p",
+        "demo-more",
         "demo-try",
         "demo-try-list",
         "drawer",
@@ -14262,6 +14280,7 @@
         "lang-option-sub",
         "lang-option-text",
         "lang-switch",
+        "mw-more",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -14363,6 +14382,7 @@
         "svc-tier-price",
         "svc-tier-sub",
         "svc-vat-note",
+        "svc-vat-note--top",
         "svc-website-note",
         "text-center"
       ]
@@ -15306,6 +15326,7 @@
         "https://gumb.app",
         "https://demo.meixner-tobias.com/",
         "https://demo.meixner-tobias.com/was-steckt-dahinter/",
+        "/projekte/maserwerk/",
         "/leistungen/",
         "/leistungen/",
         "/leistungen/",
@@ -15490,8 +15511,8 @@
       ],
       "language": "de",
       "title": "WordPress & Tracking Freelancer Würzburg | GA4 - Ads | Tobias Meixner",
-      "main_text_sha256": "6ba94dd048c277a5aab4e250067a802d4f1aaaca7280ae58461bac270d532c8d",
-      "main_text_characters": 6702,
+      "main_text_sha256": "200aa2338a55e4109d7dbdbf804db60b321f5e03e43a70dbd4a6a3f37466db68",
+      "main_text_characters": 6767,
       "ids": [
         "about-heading",
         "burger",
@@ -15543,6 +15564,7 @@
         "demo-frame-bar",
         "demo-grid",
         "demo-list",
+        "demo-more",
         "demo-section",
         "demo-shots",
         "demo-thumbs",
@@ -15599,6 +15621,7 @@
         "lang-option-sub",
         "lang-option-text",
         "lang-switch",
+        "mw-more",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -16675,6 +16698,7 @@
         "https://demo.meixner-tobias.com/shop/",
         "https://demo.meixner-tobias.com/kontakt/",
         "https://demo.meixner-tobias.com/kurse/",
+        "/projekte/maserwerk/",
         "/blog/safari-itp-umgehen/",
         "/blog/server-side-tracking/",
         "/blog/stape-io-einrichten/",
@@ -16766,8 +16790,8 @@
       ],
       "language": "de",
       "title": "Tracking & WordPress Freelancer Würzburg: ab 390 € | Tobias Meixner",
-      "main_text_sha256": "235da452d7c7bd7da341db17682d02a85da9a4a93017d31b94e0cfae97456d62",
-      "main_text_characters": 14177,
+      "main_text_sha256": "f886fa872a54980861eeb443326282dff767916bf93d32d55e3bd382a6da3285",
+      "main_text_characters": 14388,
       "ids": [
         "burger",
         "demo-try-heading",
@@ -16815,6 +16839,7 @@
         "cta-h",
         "cta-lbl",
         "cta-p",
+        "demo-more",
         "demo-try",
         "demo-try-list",
         "drawer",
@@ -16863,6 +16888,7 @@
         "lang-option-sub",
         "lang-option-text",
         "lang-switch",
+        "mw-more",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -16964,6 +16990,7 @@
         "svc-tier-price",
         "svc-tier-sub",
         "svc-vat-note",
+        "svc-vat-note--top",
         "svc-website-note",
         "text-center"
       ]
@@ -17332,6 +17359,7 @@
         "/kontakt/",
         "https://www.stefaniemischka.com/",
         "/kontakt/",
+        "/projekte/maserwerk/",
         "/kontakt/",
         "/",
         "/blog/server-side-tracking/",
@@ -17455,6 +17483,16 @@
           "width": "497",
           "height": "72",
           "loading": "lazy"
+        },
+        {
+          "src": "/assets/img/demo/maserwerk-projekt-tisch-800.webp",
+          "srcset": "/assets/img/demo/maserwerk-projekt-tisch-800.webp 800w, /assets/img/demo/maserwerk-projekt-tisch-1600.webp 1600w",
+          "sizes": "(max-width: 899px) 86vw, 400px",
+          "alt": "3D-Tisch-Konfigurator im Demo-Shop Maserwerk",
+          "width": "800",
+          "height": "500",
+          "loading": "lazy",
+          "decoding": "async"
         }
       ],
       "sources": [
@@ -17509,8 +17547,8 @@
       ],
       "language": "de",
       "title": "Projekte - WordPress, Tracking & Ads Praxis | Tobias Meixner",
-      "main_text_sha256": "0ca64d05f23e5a6513b2da0f8fc72fb4bd5fd9e90d47439a4636ca0726f5beaf",
-      "main_text_characters": 12938,
+      "main_text_sha256": "e4436db8bc1283f8475bf17711ad14d9bba7a0a02e8419bd35fa3cadeb4c0262",
+      "main_text_characters": 13227,
       "ids": [
         "burger",
         "cases-heading",
@@ -17642,6 +17680,8 @@
         "metric-l",
         "metric-n",
         "metrics",
+        "mw-more",
+        "mw-teaser",
         "nav",
         "nav-cta",
         "nav-demo",
@@ -18573,6 +18613,24 @@
       ],
       "changes": [
         "title, og:title und twitter:title auf acht Seiten"
+      ],
+      "unveraendert": "Alle bisherigen Links, Bilder, ids und classes bleiben vorhanden."
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Vom Auftraggeber beauftragt: Projektseite Demo-Shop Maserwerk einbinden und Preisdarstellung verstaendlicher machen",
+      "pages": [
+        "en/index.html",
+        "en/projects/index.html",
+        "en/services/index.html",
+        "index.html",
+        "leistungen/index.html",
+        "projekte/index.html"
+      ],
+      "changes": [
+        "Startseite, Projekte und Leistungen (DE und EN): Verweis auf die neue Projektseite /projekte/maserwerk/ bzw. /en/projects/maserwerk/",
+        "Leistungen (DE und EN): Karte Sorglos-Betreuung zeigt oben 'ab 49 €' wie die anderen Karten; Prozentzeilen der Preisstufen durch Klartext ersetzt; Steuerhinweis steht direkt unter den drei Preiskarten und nennt das Festpreis-Angebot",
+        "Kein Preis geaendert"
       ],
       "unveraendert": "Alle bisherigen Links, Bilder, ids und classes bleiben vorhanden."
     }

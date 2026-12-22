@@ -1,0 +1,158 @@
+"""Screenshots der Demo-Website Maserwerk neu aufnehmen.
+
+    python scripts/capture_demo.py            -> alle Bilder
+    python scripts/capture_demo.py kurse shop -> nur diese
+
+Schreibt nach assets/img/demo/maserwerk-projekt-<name>-<breite>.webp, immer
+mit denselben Dateinamen und Seitenverhaeltnissen. Nach einem Redesign der
+Demo genuegt deshalb ein neuer Lauf; am HTML muss nichts geaendert werden.
+Aendert sich die Hoehe eines Bildes, stehen die neuen Masse am Ende in der
+Ausgabe und gehoeren in die width/height-Attribute der Projektseiten.
+
+Braucht nur fuer diesen Lauf: pip install playwright pillow, dazu Chromium.
+Liegt der Browser woanders: PLAYWRIGHT_CHROMIUM_EXECUTABLE setzen.
+Die Demo wird nur gelesen. Es wird "Nur notwendige" Cookies gewaehlt, nichts
+bestellt und kein Formular abgeschickt.
+"""
+
+import asyncio
+import io
+import os
+import sys
+from pathlib import Path
+
+from PIL import Image
+from playwright.async_api import async_playwright
+
+BASE = "https://demo.meixner-tobias.com"
+OUT = Path(__file__).resolve().parents[1] / "assets" / "img" / "demo"
+VIEW = (1440, 900)
+WIDTHS = (1600, 800)
+
+# Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
+# Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
+HIDE = """(keep) => {
+  for (const el of document.querySelectorAll('body *')) {
+    if (getComputedStyle(el).position !== 'fixed' || el.offsetHeight > 500) continue;
+    const text = (el.innerText || '').trim();
+    const mini = el.matches('.mwd-mini, .mwd-toggle-mini');
+    if (!mini && !/^(Beispielseite|Was ist selbst|Tracking live|−$)/.test(text) && text !== '') continue;
+    if (el.querySelector('nav, header, [role=menubar]') || el.closest('header, nav')) continue;
+    if (keep && /^Tracking live/.test(text)) continue;
+    el.style.setProperty('visibility', 'hidden', 'important');
+  }
+}"""
+
+
+async def scroll_to(page, selector, offset):
+    target = page.locator(selector).first
+    await target.wait_for(state="attached", timeout=10000)
+    top = await target.evaluate("el => el.getBoundingClientRect().top + scrollY")
+    for _ in range(3):  # die Demo scrollt weich (Lenis); mehrfach setzen
+        await page.evaluate(
+            "y => (window.lenis && lenis.scrollTo) ? lenis.scrollTo(y, {immediate: true}) : scrollTo(0, y)",
+            top - offset,
+        )
+        await page.wait_for_timeout(700)
+
+
+async def tisch(page):
+    await scroll_to(page, "canvas", 110)
+    await page.wait_for_timeout(11000)  # 3D-Szene und Texturen laden
+
+
+async def shop(page):
+    await scroll_to(page, ".woocommerce-ordering", 170)
+
+
+async def gravur(page):
+    await page.get_by_text("Mit Gravur").first.click()
+    await page.wait_for_timeout(500)
+    await page.locator("form.cart input[type=text]:visible").first.fill("Für Oma Hilde, 2026")
+
+
+async def kurse(page):
+    await scroll_to(page, "text=Die nächsten Kurse", 150)
+
+
+async def termin(page):
+    await scroll_to(page, "text=Komm in die Werkstatt", 150)
+    await page.wait_for_timeout(1500)
+
+
+async def tracking(page):
+    await page.wait_for_timeout(2500)
+    await page.evaluate(
+        "() => [...document.querySelectorAll('button')]"
+        ".filter(b => /Tracking live/.test(b.innerText) && b.offsetHeight)[0].click()"
+    )
+    await page.wait_for_timeout(1200)
+
+
+SHOTS = {
+    "tisch": ("/tischkonfigurator/", tisch, False),
+    "shop": ("/shop/", shop, False),
+    "gravur": ("/produkt/brotbrett/", gravur, False),
+    "kurse": ("/kurse/", kurse, False),
+    "termin": ("/kontakt/", termin, False),
+    "tracking": ("/produkt/brotbrett/", tracking, True),
+}
+
+
+async def capture(browser, name):
+    path, prepare, keep_tracking = SHOTS[name]
+    context = await browser.new_context(
+        viewport={"width": VIEW[0], "height": VIEW[1]},
+        device_scale_factor=2, locale="de-DE", timezone_id="Europe/Berlin",
+    )
+    page = await context.new_page()
+    try:
+        await page.goto(BASE + path, wait_until="load", timeout=45000)
+        await page.wait_for_timeout(2000)
+        try:
+            await page.get_by_role("button", name="Nur notwendige").first.click(timeout=3000)
+        except Exception:
+            pass  # Banner schon beantwortet oder nicht vorhanden
+        await page.wait_for_timeout(600)
+        await prepare(page)
+        await page.wait_for_timeout(900)
+        await page.evaluate(HIDE, keep_tracking)
+        await page.wait_for_timeout(300)
+        image = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
+    finally:
+        await context.close()
+    sizes = []
+    for width in WIDTHS:
+        height = round(image.height * width / image.width)
+        target = OUT / f"maserwerk-projekt-{name}-{width}.webp"
+        image.resize((width, height), Image.LANCZOS).save(target, "WEBP", quality=82, method=6)
+        sizes.append(f"{target.name} {width}x{height} {target.stat().st_size // 1024} KB")
+    return name, sizes
+
+
+async def main(names):
+    unknown = [name for name in names if name not in SHOTS]
+    if unknown:
+        raise SystemExit(f"Unbekannt: {', '.join(unknown)}. Moeglich: {', '.join(SHOTS)}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(
+            executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE") or None,
+            # Software-WebGL, damit der 3D-Tisch auch ohne Grafikkarte rendert.
+            args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+        )
+        limit = asyncio.Semaphore(3)
+
+        async def one(name):
+            async with limit:
+                return await capture(browser, name)
+
+        for name, sizes in await asyncio.gather(*(one(name) for name in names)):
+            print(name)
+            for line in sizes:
+                print("  " + line)
+        await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1:] or list(SHOTS)))

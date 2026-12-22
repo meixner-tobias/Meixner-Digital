@@ -190,6 +190,12 @@ can take over the implementation cleanly.
   ongoing 8-week cycle campaign management with ad creatives, copy optimisation
   and A/B tests. Live at workshop.herzvollgold.de/medium since May 2026, ongoing
   campaign management starting August 2026.
+- [Demo shop Maserwerk](/en/projects/maserwerk/): Demo project for a made-up
+  joinery (not a client). WordPress with WooCommerce shop and engraving option,
+  self-written appointment booking plugin, courses with seat reservation,
+  3D table configurator, GTM via Stape server container with Consent Mode v2.
+  Live at https://demo.meixner-tobias.com/ (deliberately noindex; nothing is
+  ordered, booked or stored).
 - [Personal site meixner-tobias.com](/en/projects/): HTML/CSS/JS,
   GitHub Pages hosting, full GTM/GA4 tracking with custom dimensions,
   complete schema.org markup, llms.txt protocol.
@@ -229,6 +235,8 @@ Pricing model: Small business (§19 UStG) - prices are final, no VAT.
 - [Über mich (DE)](https://meixner-tobias.com/ueber-mich/)
 - [Projects (EN)](https://meixner-tobias.com/en/projects/)
 - [Projekte (DE)](https://meixner-tobias.com/projekte/)
+- [Demo shop Maserwerk (EN)](https://meixner-tobias.com/en/projects/maserwerk/)
+- [Demo-Shop Maserwerk (DE)](https://meixner-tobias.com/projekte/maserwerk/)
 - [Blog (EN)](https://meixner-tobias.com/en/blog/)
 - [Blog (DE)](https://meixner-tobias.com/blog/)
 - [Contact (EN)](https://meixner-tobias.com/en/contact/)
