@@ -3,7 +3,9 @@
     python scripts/capture_demo.py            -> alle Bilder
     python scripts/capture_demo.py kurse shop -> nur diese
 
-Schreibt nach assets/img/demo/maserwerk-projekt-<name>-<breite>.webp, immer
+Schreibt nach assets/img/demo/maserwerk-projekt-<name>-<breite>.webp (Bilder
+der Projektseiten) und, fuer die Namen mit "start-", die drei Bilder im
+Demo-Abschnitt der Startseite (maserwerk-tisch, -start, -shop.webp). Immer
 mit denselben Dateinamen und Seitenverhaeltnissen. Nach einem Redesign der
 Demo genuegt deshalb ein neuer Lauf; am HTML muss nichts geaendert werden.
 Aendert sich die Hoehe eines Bildes, stehen die neuen Masse am Ende in der
@@ -28,6 +30,7 @@ BASE = "https://demo.meixner-tobias.com"
 OUT = Path(__file__).resolve().parents[1] / "assets" / "img" / "demo"
 VIEW = (1440, 900)
 WIDTHS = (1600, 800)
+START_VIEW = (1440, 800)  # 9:5 wie die Bilder im Demo-Abschnitt der Startseite
 
 # Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
 # Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
@@ -59,6 +62,10 @@ async def scroll_to(page, selector, offset):
 async def tisch(page):
     await scroll_to(page, "canvas", 110)
     await page.wait_for_timeout(11000)  # 3D-Szene und Texturen laden
+
+
+async def oben(page):
+    await page.wait_for_timeout(2500)  # Kopfbild und Schrift laden
 
 
 async def shop(page):
@@ -98,11 +105,24 @@ SHOTS = {
     "tracking": ("/produkt/brotbrett/", tracking, True),
 }
 
+# Demo-Abschnitt der Startseite: Name -> (Pfad, Vorbereitung, Datei, Breite).
+START_SHOTS = {
+    "start-tisch": ("/tischkonfigurator/", tisch, "maserwerk-tisch.webp", 1200),
+    "start-start": ("/", oben, "maserwerk-start.webp", 720),
+    "start-shop": ("/shop/", shop, "maserwerk-shop.webp", 720),
+}
+
 
 async def capture(browser, name):
-    path, prepare, keep_tracking = SHOTS[name]
+    if name in START_SHOTS:
+        path, prepare, filename, width = START_SHOTS[name]
+        keep_tracking, view, targets = False, START_VIEW, [(filename, width)]
+    else:
+        path, prepare, keep_tracking = SHOTS[name]
+        view = VIEW
+        targets = [(f"maserwerk-projekt-{name}-{width}.webp", width) for width in WIDTHS]
     context = await browser.new_context(
-        viewport={"width": VIEW[0], "height": VIEW[1]},
+        viewport={"width": view[0], "height": view[1]},
         device_scale_factor=2, locale="de-DE", timezone_id="Europe/Berlin",
     )
     page = await context.new_page()
@@ -122,18 +142,19 @@ async def capture(browser, name):
     finally:
         await context.close()
     sizes = []
-    for width in WIDTHS:
+    for filename, width in targets:
         height = round(image.height * width / image.width)
-        target = OUT / f"maserwerk-projekt-{name}-{width}.webp"
+        target = OUT / filename
         image.resize((width, height), Image.LANCZOS).save(target, "WEBP", quality=82, method=6)
         sizes.append(f"{target.name} {width}x{height} {target.stat().st_size // 1024} KB")
     return name, sizes
 
 
 async def main(names):
-    unknown = [name for name in names if name not in SHOTS]
+    known = [*SHOTS, *START_SHOTS]
+    unknown = [name for name in names if name not in known]
     if unknown:
-        raise SystemExit(f"Unbekannt: {', '.join(unknown)}. Moeglich: {', '.join(SHOTS)}")
+        raise SystemExit(f"Unbekannt: {', '.join(unknown)}. Moeglich: {', '.join(known)}")
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(
@@ -155,4 +176,4 @@ async def main(names):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or list(SHOTS)))
+    asyncio.run(main(sys.argv[1:] or [*SHOTS, *START_SHOTS]))
