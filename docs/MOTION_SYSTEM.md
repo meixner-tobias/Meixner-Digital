@@ -108,10 +108,48 @@ mit und ohne JavaScript.
 | Nav-Unterstreichung | Hover | Linie fährt von links ein | 280 ms | — | bleibt |
 | Button-Füllung | Hover, Fokus | Füllung fährt nach unten weg | 280 ms | — | bleibt |
 | FAQ öffnen | Klick, Enter | Höhe 0 → natürliche Höhe | 350 ms | je Öffnung | ohne Animation |
+| Tipp-Rückmeldung | Tipp mit Finger oder Stift | Element wird kurz kleiner (rund 7 px) und blasser (72 %), dann zurück | 420 ms | je Tipp | nur Deckkraft, 260 ms |
 | Signal der Ablaufgrafik | dauerhaft | Punkt läuft die Kette „Vom Klick zur Anfrage“ entlang, am Telefon senkrecht, ab 860 px waagerecht | 9 s Zyklus | **endlos** | aus |
 
 **Genau ein orchestrierter Moment**: der Hero-Auftritt. Kein Einblenden pro
 Abschnitt.
+
+### Rückmeldung beim Antippen
+
+Stand: 23. Dezember 2026. Am Handy legt der Browser beim Tippen einen grauen
+oder blauen Schleier über Links und Knöpfe. Der ist abgeschaltet:
+`-webkit-tap-highlight-color: transparent` am `html`-Element. Die Eigenschaft
+vererbt sich und gilt damit für jedes Element, auch für den nachgeladenen
+Cookie-Hinweis.
+
+Damit trotzdem zu sehen ist, dass der Tipp angekommen ist, gibt das angetippte
+Element kurz nach (`initTapFeedback` in `js/main.js`). Das gilt für jeden Link,
+jeden Knopf, jede aufklappbare Zeile, die Auswahlzeilen im Kontaktformular und
+die Knöpfe des Cookie-Hinweises.
+
+| | Wert |
+| --- | --- |
+| Auslöser | Finger und Stift, nicht die Maus |
+| Finger bleibt liegen | Rückmeldung nach 90 ms |
+| kurzer Tipp | Rückmeldung sofort beim Abheben |
+| Wisch (mehr als 10 px oder `pointercancel`) | keine Rückmeldung |
+| Hub | rund 7 px, begrenzt auf 1,4 % bis 5 % der Breite |
+| Deckkraft | 72 % des aktuellen Werts |
+
+Drei Entscheidungen, die nicht offensichtlich sind:
+
+1. **Wartezeit statt Sofortreaktion.** Ohne die 90 ms blitzt jede Karte auf,
+   auf der ein Wisch beginnt. So verhält sich auch der Schleier des Browsers.
+2. **Web Animations statt Klasse mit `@keyframes`.** Eine eigene `animation`
+   am Element ersetzt die Auftritts-Animation (`.reveal`) und spielt sie nach
+   dem Entfernen erneut ab.
+3. **Kein `:active`.** Safari auf dem iPhone setzt `:active` nur, wenn ein
+   Touch-Lauscher hängt, und wie lange Chrome den Zustand nach einem kurzen
+   Tipp hält, ließ sich in der Testumgebung nicht verlässlich messen.
+
+Ohne JavaScript übernimmt `:active` mit derselben Deckkraft
+(`@media (scripting: none)`). `tests/test_browser.py::test_tap_feedback_on_touch`
+und `tests/test_static.py::test_tap_highlight_is_off` halten beides fest.
 
 ## 5. Scroll-gebunden statt zeitgesteuert
 
@@ -172,5 +210,5 @@ solange gescrollt wird. `tests/test_static.py` prüft entsprechend eng.
   reine Dekoration und darf abbrechen. Beim Schließen bleibt keine unsichtbare,
   weiter fokussierbare Fläche stehen.
 - Keine RAF-Schleife, kein Canvas, kein Scroll-Hijacking.
-- JavaScript steuert nur noch die Pause. Fällt es aus, ist die Seite
-  vollständig sichtbar und bedienbar.
+- JavaScript steuert nur die Pause und die Rückmeldung beim Antippen. Fällt
+  es aus, ist die Seite vollständig sichtbar und bedienbar.
