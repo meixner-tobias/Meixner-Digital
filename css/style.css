@@ -243,7 +243,7 @@ em { font-style: italic; }
 /* Ohne JavaScript faellt die Tipp-Rueckmeldung aus js/main.js weg. Dann
    zeigt der gedrueckte Zustand, dass der Finger angekommen ist. */
 @media (scripting: none) {
-  :where(a[href], button, summary, label):active { opacity: 0.72; }
+  :where(a[href], button, summary, label):where(:not(.btn, .form-submit, .nav-demo, .drawer-demo)):active { opacity: 0.72; }
 }
 
 pre, .table-wrap { overflow-x: auto; }
@@ -819,15 +819,20 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   --fill: var(--signal);
   border-color: var(--signal);
 }
-.btn-primary:hover, .btn-primary:focus-visible,
-.btn-indigo:hover, .btn-indigo:focus-visible,
-.form-submit:hover:not(:disabled), .form-submit:focus-visible:not(:disabled) {
+/* .is-tapped setzt initTapFeedback in js/main.js fuer einen Moment: beim
+   Tippen laeuft dieselbe Fuellung wie beim Ueberfahren. Am Handy haengt
+   :hover vom Browser ab und kommt erst nach dem Abheben des Fingers. */
+.btn-primary:hover, .btn-primary:focus-visible, .btn-primary.is-tapped,
+.btn-indigo:hover, .btn-indigo:focus-visible, .btn-indigo.is-tapped,
+.form-submit:hover:not(:disabled), .form-submit:focus-visible:not(:disabled),
+.form-submit.is-tapped:not(:disabled) {
   color: var(--signal-text);
   background: transparent;
 }
-.btn-primary:hover::before, .btn-primary:focus-visible::before,
-.btn-indigo:hover::before, .btn-indigo:focus-visible::before,
-.form-submit:hover:not(:disabled)::before, .form-submit:focus-visible:not(:disabled)::before {
+.btn-primary:hover::before, .btn-primary:focus-visible::before, .btn-primary.is-tapped::before,
+.btn-indigo:hover::before, .btn-indigo:focus-visible::before, .btn-indigo.is-tapped::before,
+.form-submit:hover:not(:disabled)::before, .form-submit:focus-visible:not(:disabled)::before,
+.form-submit.is-tapped:not(:disabled)::before {
   scale: 1 0;
 }
 
@@ -837,8 +842,8 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   --fill: var(--text);
   border-color: var(--text);
 }
-.btn-white:hover, .btn-white:focus-visible { color: var(--text); background: transparent; }
-.btn-white:hover::before, .btn-white:focus-visible::before { scale: 1 0; }
+.btn-white:hover, .btn-white:focus-visible, .btn-white.is-tapped { color: var(--text); background: transparent; }
+.btn-white:hover::before, .btn-white:focus-visible::before, .btn-white.is-tapped::before { scale: 1 0; }
 
 .btn-outline, .btn-outline-indigo, .btn-ghost {
   color: var(--text);
@@ -846,12 +851,20 @@ html:not([data-ui-ready]) .lang-switch { min-width: 66px; min-height: 34px; }
   --fill: var(--text);
 }
 .btn-outline::before, .btn-outline-indigo::before, .btn-ghost::before { scale: 1 0; }
-.btn-outline:hover, .btn-outline:focus-visible,
-.btn-outline-indigo:hover, .btn-outline-indigo:focus-visible,
-.btn-ghost:hover, .btn-ghost:focus-visible { color: var(--surface); border-color: var(--text); }
-.btn-outline:hover::before, .btn-outline:focus-visible::before,
-.btn-outline-indigo:hover::before, .btn-outline-indigo:focus-visible::before,
-.btn-ghost:hover::before, .btn-ghost:focus-visible::before { scale: 1 1; }
+.btn-outline:hover, .btn-outline:focus-visible, .btn-outline.is-tapped,
+.btn-outline-indigo:hover, .btn-outline-indigo:focus-visible, .btn-outline-indigo.is-tapped,
+.btn-ghost:hover, .btn-ghost:focus-visible, .btn-ghost.is-tapped { color: var(--surface); border-color: var(--text); }
+.btn-outline:hover::before, .btn-outline:focus-visible::before, .btn-outline.is-tapped::before,
+.btn-outline-indigo:hover::before, .btn-outline-indigo:focus-visible::before, .btn-outline-indigo.is-tapped::before,
+.btn-ghost:hover::before, .btn-ghost:focus-visible::before, .btn-ghost.is-tapped::before { scale: 1 1; }
+
+/* Der Tipp soll sofort antworten: die Fuellung startet ohne den weichen
+   Anlauf, den sie beim Ueberfahren hat. Zurueck laeuft sie wie gewohnt. */
+:is(.btn, .form-submit).is-tapped,
+:is(.btn, .form-submit).is-tapped::before {
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease);
+}
 
 .btn-sm { padding: 11px 20px; min-height: 42px; font-size: var(--t-meta); }
 /* In Eintraegen ist der Button eine Nebenhandlung - er nimmt nur seine
@@ -3206,14 +3219,26 @@ html:not(.motion-paused) .flow-signal { animation: flow-travel 9s linear infinit
 }
 .nav-links > li > a.nav-demo::after { display: none; }
 .nav-links > li > a.nav-demo:hover,
-.nav-links > li > a.nav-demo:focus-visible { background: var(--signal); color: #16110a; }
+.nav-links > li > a.nav-demo:focus-visible,
+.nav-links > li > a.nav-demo.is-tapped { background: var(--signal); color: #16110a; }
 .drawer a.drawer-demo {
   justify-content: center;
   margin-block: 4px 8px;
-  background: var(--signal);
+  /* Die Flaeche ist ein Verlauf in einer Farbe, damit sie beim Tippen wie
+     bei .btn-primary nach unten leerlaufen kann. Der Rahmen bleibt stehen;
+     er ist ein Schatten nach innen und veraendert die Masse nicht. */
+  background: linear-gradient(var(--signal), var(--signal)) no-repeat bottom / 100% 100%;
+  box-shadow: inset 0 0 0 var(--hair) var(--signal);
   border-radius: var(--r-control);
   color: #16110a;
   font-weight: 640;
+  transition: background-size var(--dur) var(--ease-inout), color var(--dur) var(--ease);
+}
+.drawer a.drawer-demo.is-tapped {
+  background-size: 100% 0%;
+  color: var(--signal-text);
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease);
 }
 
 .demo-grid { display: grid; gap: var(--gap-col); align-items: center; }

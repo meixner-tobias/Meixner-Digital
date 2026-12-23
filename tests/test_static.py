@@ -320,6 +320,45 @@ class StaticTests(unittest.TestCase):
         js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
         self.assertIn("initTapFeedback();", js, "Tap feedback is not initialised")
 
+        # Knoepfe antworten beim Tipp mit ihrer Fuellung: jede Regel, die die
+        # Fuellung beim Ueberfahren wechselt, gilt auch fuer .is-tapped.
+        hover_fills = re.findall(r"([^{}]+)\{\s*scale\s*:\s*1 [01]\s*;?\s*\}", css)
+        hover_fills = [rule for rule in hover_fills
+                       if ":hover" in rule and re.search(r"\.(?:btn|form-submit)\b", rule)]
+        self.assertEqual(3, len(hover_fills), "Expected the three button fill rules")
+        for rule in hover_fills:
+            for selector in (part.strip() for part in rule.split(",")):
+                if ":hover" not in selector:
+                    continue
+                twin = selector.replace(":hover", ".is-tapped")
+                self.assertIn(twin, [part.strip() for part in rule.split(",")],
+                              f"{selector} fills on hover but not on tap")
+
+    def test_demo_links_open_in_a_new_tab(self):
+        """Wer die Demo ansieht, soll die Website dabei nicht verlieren.
+
+        Jeder Link zur Demo oeffnet deshalb in einem neuen Tab - in der
+        Kopfzeile, im Handy-Menue, auf Knoepfen, im Text, in der Fusszeile und
+        im Hinweis-Kasten, den js/main.js einblendet.
+        """
+        demo = "https://demo.meixner-tobias.com"
+        count = 0
+        for path in files(".html"):
+            for tag, attrs, line, _ in Page(path).nodes:
+                if tag != "a" or not (attrs.get("href") or "").startswith(demo):
+                    continue
+                count += 1
+                where = f"{path.relative_to(ROOT)}:{line}"
+                self.assertEqual("_blank", attrs.get("target"), f"{where}: demo link stays in the same tab")
+                self.assertIn("noopener", (attrs.get("rel") or "").split(), f"{where}: demo link without rel=noopener")
+        self.assertGreater(count, 100, "Expected the demo links of all pages")
+        js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+        in_script = re.findall(r"<a\b[^>]*" + re.escape(demo) + r"[^>]*>", js)
+        self.assertEqual(1, len(in_script), "Expected the demo link of the hint box in js/main.js")
+        for tag in in_script:
+            self.assertIn('target="_blank"', tag)
+            self.assertIn('rel="noopener"', tag)
+
     def test_scroll_linked_animation_never_sits_on_an_image_parent(self):
         """A scroll-driven animation on an image's parent stops lazy loading.
 
