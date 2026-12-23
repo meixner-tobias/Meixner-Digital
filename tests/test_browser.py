@@ -626,6 +626,35 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(0, frame["pulses"])
         calm.close()
 
+    def test_demo_links_open_in_a_new_tab(self):
+        """Ein Demo-Link oeffnet einen neuen Tab, die Website bleibt in ihrem stehen."""
+        def follow(locator):
+            before = self.page.url
+            with self.context.expect_page() as opened:
+                locator.click()
+            tab = opened.value
+            tab.wait_for_load_state()
+            url = tab.url
+            tab.close()
+            self.assertEqual(before, self.page.url, "The site must stay open in its own tab")
+            return url
+
+        # Hinweis-Kasten zuerst: nach einem Klick auf einen Demo-Link erscheint er nicht mehr.
+        self.goto("/")
+        self.page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight * 0.7)")
+        self.page.wait_for_selector(".demo-pop")
+        self.assertEqual("https://demo.meixner-tobias.com/", follow(self.page.locator(".demo-pop a[data-demo]")))
+        # Wer zurueckkommt, hat den Kasten nicht noch einmal vor sich.
+        self.page.wait_for_selector(".demo-pop", state="detached")
+
+        self.goto("/")
+        self.assertEqual("https://demo.meixner-tobias.com/", follow(self.page.locator(".nav-links a.nav-demo")))
+        self.assertEqual("https://demo.meixner-tobias.com/",
+                         follow(self.page.locator('footer a[data-demo="footer"]')))
+        self.goto("/leistungen/")
+        link = self.page.locator('a[data-demo="leistung"]').first
+        self.assertEqual(link.get_attribute("href"), follow(link))
+
     def test_without_javascript_and_reduced_motion(self):
         no_js = self.browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 740})
         no_js.route("**/*", self.route)

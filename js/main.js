@@ -721,7 +721,7 @@
         "</h2><p>" +
         (en ? "Click through my demo joinery (in German): shop, 3D configurator, booking."
             : "Klick dich durch meine Demo-Schreinerei: Shop, 3D-Konfigurator, Buchung.") +
-        '</p><a class="btn btn-primary btn-sm" href="https://demo.meixner-tobias.com/" data-demo="popup">' +
+        '</p><a class="btn btn-primary btn-sm" href="https://demo.meixner-tobias.com/" target="_blank" rel="noopener" data-demo="popup">' +
         (en ? "View demo" : "Demo ansehen") + "</a>";
 
       var returnTo = null;
@@ -741,6 +741,12 @@
         if (event.key === "Escape") close();
       }
       box.querySelector(".demo-pop-close").addEventListener("click", close);
+      // Die Demo oeffnet in einem neuen Tab. Wer danach zurueckkommt, soll den
+      // Hinweis nicht noch einmal vor sich haben. Geschlossen wird erst nach
+      // dem Klick, damit der Klick selbst unveraendert durchlaeuft.
+      box.querySelector("a[data-demo]").addEventListener("click", function () {
+        window.setTimeout(close, 0);
+      });
       document.addEventListener("keydown", onKey);
       // Der Fokus bleibt beim Leser: der Hinweis erscheint von selbst.
       document.body.appendChild(box);
