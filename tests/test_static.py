@@ -305,6 +305,21 @@ class StaticTests(unittest.TestCase):
             self.assertIn("motion-paused", selector,
                           "A loop set through animation-iteration-count must be pausable")
 
+    def test_tap_highlight_is_off(self):
+        """Kein Browser-Schleier beim Antippen - an genau einer Stelle geregelt.
+
+        Die Eigenschaft vererbt sich. Sie gehoert deshalb ans html-Element und
+        darf nirgends wieder eingeschaltet werden. Die eigene Rueckmeldung beim
+        Tippen kommt aus js/main.js; ohne sie waere der Tipp unsichtbar.
+        """
+        css = re.sub(r"/\*[\s\S]*?\*/", "", (ROOT / "css" / "style.css").read_text(encoding="utf-8"))
+        values = [value.strip() for value in re.findall(r"-webkit-tap-highlight-color\s*:\s*([^;}]+)", css)]
+        self.assertEqual(["transparent"], values, "Tap highlight must be switched off exactly once")
+        self.assertRegex(css, r"(?:^|\})\s*html\s*\{[^{}]*-webkit-tap-highlight-color\s*:\s*transparent",
+                         "Tap highlight is not switched off on the html element")
+        js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+        self.assertIn("initTapFeedback();", js, "Tap feedback is not initialised")
+
     def test_scroll_linked_animation_never_sits_on_an_image_parent(self):
         """A scroll-driven animation on an image's parent stops lazy loading.
 

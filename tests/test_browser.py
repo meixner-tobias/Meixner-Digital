@@ -406,6 +406,140 @@ class BrowserTests(unittest.TestCase):
                     .map(el => el.tagName + '.' + el.className)""")
                 self.assertEqual([], hidden, "A section stayed hidden after jumping past it")
 
+    def test_tap_feedback_on_touch(self):
+        """Am Handy: kein Browser-Schleier beim Tippen, dafuer eine eigene Rueckmeldung.
+
+        Der Schleier ist fuer jedes Element abgeschaltet. Jedes antippbare
+        Element gibt stattdessen kurz nach (initTapFeedback in js/main.js) -
+        bei einem Tipp, nicht bei einem Wisch und nicht bei der Maus.
+        """
+        helpers = """
+          const TAPPABLE = 'a[href], button, summary, [role="button"], input[type="submit"], ' +
+            'input[type="checkbox"], input[type="radio"], .topic-check, .addon-option, .form-check-label';
+          const ROW = '.topic-check, .addon-option, .form-check';
+          const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+            (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/).join('.') : '');
+          const fire = (el, type, extra) => el.dispatchEvent(new PointerEvent(type, Object.assign(
+            {bubbles: true, pointerType: 'touch', isPrimary: true, clientX: 40, clientY: 40}, extra)));
+          const pulses = el => el.getAnimations().filter(a => a.id === 'tap');
+          const pressed = el => pulses(el)[0].effect.getKeyframes().find(k => k.offset > 0 && k.offset < 1);
+        """
+        touch = self.browser.new_context(viewport={"width": 390, "height": 844},
+                                         has_touch=True, is_mobile=True)
+        touch.route("**/*", self.route)
+        page = touch.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+
+        def goto(target, path):
+            target.goto(self.base + path)
+            target.wait_for_function("document.documentElement.hasAttribute('data-ui-ready')")
+
+        for path in ["/", "/en/", "/leistungen/", "/kontakt/", "/en/contact/", "/blog/",
+                     "/blog/server-side-tracking/", "/projekte/", "/projekte/maserwerk/", "/404.html"]:
+            with self.subTest(path=path):
+                goto(page, path)
+                state = page.evaluate("() => {" + helpers + """
+                  const out = {highlighted: [], silent: [], tappable: 0};
+                  for (const el of document.querySelectorAll('*')) {
+                    if (getComputedStyle(el).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)') out.highlighted.push(name(el));
+                  }
+                  for (const el of document.querySelectorAll(TAPPABLE)) {
+                    if (el.disabled) continue;
+                    out.tappable++;
+                    const carrier = el.matches('input, label') ? (el.closest(ROW) || el) : el;
+                    fire(el, 'pointerdown'); fire(el, 'pointerup');
+                    const found = pulses(carrier);
+                    if (found.length !== 1) out.silent.push(name(el));
+                    found.forEach(a => a.cancel());
+                  }
+                  return out;
+                }""")
+                self.assertEqual([], state["highlighted"], "Browser tap highlight is still on")
+                self.assertGreater(state["tappable"], 20)
+                self.assertEqual([], state["silent"], "Tappable element without tap feedback")
+
+        # Wann die Rueckmeldung kommt - und wann nicht.
+        goto(page, "/")
+        state = page.evaluate("() => {" + helpers + """
+          const el = document.querySelector('.hero-btns .btn');
+          const out = {};
+          fire(el, 'pointerdown'); fire(el, 'pointermove', {clientY: 80}); fire(el, 'pointerup');
+          out.swipe = pulses(el).length;
+          fire(el, 'pointerdown'); fire(el, 'pointercancel');
+          out.cancel = pulses(el).length;
+          fire(el, 'pointerdown', {pointerType: 'mouse'}); fire(el, 'pointerup', {pointerType: 'mouse'});
+          out.mouse = pulses(el).length;
+          fire(el, 'pointerdown'); fire(el, 'pointerup');
+          const frame = pressed(el);
+          out.scale = parseFloat(frame.scale);
+          out.opacity = parseFloat(frame.opacity);
+          pulses(el).forEach(a => a.cancel());
+          // Ein Schalter mit eigener Deckkraft wird im Verhaeltnis blasser.
+          const toggle = document.querySelector('.motion-toggle');
+          const base = parseFloat(getComputedStyle(toggle).opacity);
+          fire(toggle, 'pointerdown'); fire(toggle, 'pointerup');
+          out.relative = Math.abs(parseFloat(pressed(toggle).opacity) - base * 0.72) < 0.005;
+          pulses(toggle).forEach(a => a.cancel());
+          return out;
+        }""")
+        self.assertEqual(0, state["swipe"], "A swipe must not trigger tap feedback")
+        self.assertEqual(0, state["cancel"], "A cancelled touch must not trigger tap feedback")
+        self.assertEqual(0, state["mouse"], "Tap feedback is for touch and pen, not for the mouse")
+        self.assertTrue(0.9 < state["scale"] < 1, state)
+        self.assertTrue(0.5 < state["opacity"] < 1, state)
+        self.assertTrue(state["relative"], "Pressed opacity must follow the element's own opacity")
+
+        # Finger bleibt liegen: Rueckmeldung nach kurzer Wartezeit, beim
+        # Abheben kein zweites Mal.
+        page.evaluate("() => {" + helpers + """
+          const el = document.querySelector('.hero-btns .btn');
+          fire(el, 'pointerdown');
+        }""")
+        page.wait_for_timeout(250)
+        held = page.evaluate("() => {" + helpers + """
+          const el = document.querySelector('.hero-btns .btn');
+          const before = pulses(el);
+          fire(el, 'pointerup');
+          const after = pulses(el);
+          return {before: before.length, same: after.length === 1 && after[0] === before[0]};
+        }""")
+        self.assertEqual(1, held["before"], "Holding a finger down must show the feedback")
+        self.assertTrue(held["same"], "Lifting the finger must not replay the feedback")
+
+        # Echte Touch-Eingabe statt nachgebauter Ereignisse.
+        page.wait_for_timeout(500)
+        page.evaluate("""() => {
+          window.__pulsed = [];
+          const animate = Element.prototype.animate;
+          Element.prototype.animate = function (frames, options) {
+            if (Array.isArray(frames) && frames.length === 1) window.__pulsed.push(this.id || this.className);
+            return animate.call(this, frames, options);
+          };
+        }""")
+        page.tap("#burger")
+        page.wait_for_timeout(200)
+        self.assertEqual(["burger"], page.evaluate("window.__pulsed"))
+        self.assertEqual("true", page.get_attribute("#burger", "aria-expanded"))
+        self.assertEqual([], errors, "Browser errors on touch")
+        touch.close()
+
+        # Reduzierte Bewegung: die Rueckmeldung bleibt, aber ohne Groessenwechsel.
+        calm = self.browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True,
+                                        is_mobile=True, reduced_motion="reduce")
+        calm.route("**/*", self.route)
+        page = calm.new_page()
+        goto(page, "/")
+        frame = page.evaluate("() => {" + helpers + """
+          const el = document.querySelector('.hero-btns .btn');
+          fire(el, 'pointerdown'); fire(el, 'pointerup');
+          const frame = pressed(el);
+          return {scale: 'scale' in frame, opacity: parseFloat(frame.opacity)};
+        }""")
+        self.assertFalse(frame["scale"], "Reduced motion must not resize the tapped element")
+        self.assertTrue(0.5 < frame["opacity"] < 1, frame)
+        calm.close()
+
     def test_without_javascript_and_reduced_motion(self):
         no_js = self.browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 740})
         no_js.route("**/*", self.route)

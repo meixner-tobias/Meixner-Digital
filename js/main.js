@@ -253,6 +253,90 @@
     initMotionToggle();
   }
 
+  // Rueckmeldung beim Antippen (Finger und Stift, nicht Maus).
+  //
+  // Den Browser-Schleier beim Tippen schaltet css/style.css ab
+  // (-webkit-tap-highlight-color). Damit trotzdem zu sehen ist, dass der Tipp
+  // angekommen ist, gibt das angetippte Element kurz nach: es wird einen
+  // Moment kleiner und blasser und kehrt zurueck.
+  //
+  // Ausgeloest wird wie beim Schleier des Browsers:
+  //   - bleibt der Finger liegen, nach SHOW_PRESS_MS;
+  //   - hebt er vorher ab (kurzer Tipp), sofort beim Abheben;
+  //   - beginnt er zu scrollen, gar nicht.
+  // Ohne die Wartezeit wuerde jede Karte aufblitzen, auf der ein Wisch beginnt.
+  //
+  // Bewusst Web Animations statt einer Klasse mit @keyframes: eine eigene
+  // `animation` am Element wuerde die Auftritts-Animation (.reveal) ersetzen
+  // und sie danach erneut abspielen.
+  var TAPPABLE = 'a[href], button, summary, [role="button"], input[type="submit"], ' +
+    'input[type="checkbox"], input[type="radio"], ' +
+    ".topic-check, .addon-option, .form-check-label, #cookiescript_badge";
+  // Bei Auswahlzeilen gibt die ganze Zeile nach, nicht nur das Kaestchen.
+  var TAP_ROW = ".topic-check, .addon-option, .form-check";
+  var SHOW_PRESS_MS = 90;
+  var TAP_SLOP_PX = 10;
+  var TAP_EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
+
+  function tapPulse(el) {
+    var calm = decorativeMotionOff();
+    var opacity = parseFloat(window.getComputedStyle(el).opacity);
+    if (isNaN(opacity)) opacity = 1;
+    var pressed = { opacity: opacity * 0.72, offset: 0.34 };
+    if (!calm) {
+      // Rund 7 px Hub, egal wie breit das Element ist: ein kleiner Knopf
+      // gibt deutlich nach, eine Zeile ueber die ganze Breite nur leicht.
+      var width = el.getBoundingClientRect().width || 1;
+      pressed.scale = String(1 - Math.min(0.05, Math.max(0.014, 7 / width)));
+    }
+    try {
+      if (tapPulse.last) tapPulse.last.cancel();
+      // Nur der gedrueckte Zustand ist benannt; Anfang und Ende nimmt der
+      // Browser aus dem aktuellen Stil, auch waehrend ein Hover-Uebergang laeuft.
+      tapPulse.last = el.animate([pressed], { duration: calm ? 260 : 420, easing: TAP_EASE });
+      tapPulse.last.id = "tap";
+    } catch (err) {
+      /* Aeltere Browser ohne implizite Keyframes: keine Rueckmeldung, kein Fehler. */
+    }
+  }
+
+  function initTapFeedback() {
+    if (!window.PointerEvent || !Element.prototype.animate || !Element.prototype.closest) return;
+    var press = null;
+
+    function settle(fire) {
+      if (!press) return;
+      var current = press;
+      press = null;
+      window.clearTimeout(current.timer);
+      if (fire && !current.shown) tapPulse(current.el);
+    }
+
+    document.addEventListener("pointerdown", function (event) {
+      settle(false);
+      if (event.pointerType === "mouse" || event.isPrimary === false) return;
+      var el = event.target && event.target.closest ? event.target.closest(TAPPABLE) : null;
+      if (!el || el.disabled || el.getAttribute("aria-disabled") === "true") return;
+      if (el.matches("input, label")) el = el.closest(TAP_ROW) || el;
+      var current = { el: el, x: event.clientX, y: event.clientY, shown: false, timer: 0 };
+      current.timer = window.setTimeout(function () {
+        if (press !== current) return;
+        current.shown = true;
+        tapPulse(el);
+      }, SHOW_PRESS_MS);
+      press = current;
+    }, { passive: true });
+
+    document.addEventListener("pointermove", function (event) {
+      if (!press || press.shown) return;
+      if (Math.abs(event.clientX - press.x) > TAP_SLOP_PX ||
+          Math.abs(event.clientY - press.y) > TAP_SLOP_PX) settle(false);
+    }, { passive: true });
+
+    document.addEventListener("pointerup", function () { settle(true); }, { passive: true });
+    document.addEventListener("pointercancel", function () { settle(false); }, { passive: true });
+  }
+
   // Kennzahlen zaehlen beim Erscheinen hoch.
   //
   // Die Werte sind sehr unterschiedlich geschrieben: "30-40 %", ">2,5 Mrd.",
@@ -494,6 +578,7 @@
     initContactForm();
     initDemoTracking();
     initDemoPopup();
+    initTapFeedback();
     document.documentElement.setAttribute("data-ui-ready", "");
     initMotion();
   });

@@ -158,6 +158,11 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Kein grauer oder blauer Browser-Schleier beim Antippen. Die Eigenschaft
+     vererbt sich, gilt also fuer jedes Element der Seite - auch fuer den
+     nachgeladenen Cookie-Hinweis. Die Rueckmeldung beim Tippen uebernimmt
+     initTapFeedback in js/main.js (docs/MOTION_SYSTEM.md, Abschnitt 4). */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   /* Sprungziele duerfen nicht unter der stehenden Leiste landen. */
   scroll-padding-top: calc(var(--nav-h) + 12px);
@@ -234,6 +239,12 @@ em { font-style: italic; }
 }
 
 ::selection { background: var(--signal); color: #16110a; }
+
+/* Ohne JavaScript faellt die Tipp-Rueckmeldung aus js/main.js weg. Dann
+   zeigt der gedrueckte Zustand, dass der Finger angekommen ist. */
+@media (scripting: none) {
+  :where(a[href], button, summary, label):active { opacity: 0.72; }
+}
 
 pre, .table-wrap { overflow-x: auto; }
 
