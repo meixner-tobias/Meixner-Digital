@@ -257,8 +257,11 @@
   //
   // Den Browser-Schleier beim Tippen schaltet css/style.css ab
   // (-webkit-tap-highlight-color). Damit trotzdem zu sehen ist, dass der Tipp
-  // angekommen ist, gibt das angetippte Element kurz nach: es wird einen
-  // Moment kleiner und blasser und kehrt zurueck.
+  // angekommen ist, antwortet das angetippte Element selbst:
+  //   - Knoepfe mit ihrer Fuellung (tapFill): der gefuellte laeuft leer, der
+  //     mit Rahmen fuellt sich - derselbe Zustand wie beim Ueberfahren;
+  //   - alles andere gibt kurz nach (tapPulse): einen Moment kleiner und
+  //     blasser, dann zurueck.
   //
   // Ausgeloest wird wie beim Schleier des Browsers:
   //   - bleibt der Finger liegen, nach SHOW_PRESS_MS;
@@ -274,9 +277,37 @@
     ".topic-check, .addon-option, .form-check-label, #cookiescript_badge";
   // Bei Auswahlzeilen gibt die ganze Zeile nach, nicht nur das Kaestchen.
   var TAP_ROW = ".topic-check, .addon-option, .form-check";
+  // Diese Knoepfe haben eine Fuellung, die css/style.css ueber .is-tapped steuert.
+  var TAP_FILL = ".btn, .form-submit, .nav-demo, .drawer-demo";
+  var TAP_FILL_MS = 520;
   var SHOW_PRESS_MS = 90;
   var TAP_SLOP_PX = 10;
   var TAP_EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
+
+  // Die Fuellung bleibt, solange der Finger liegt, und mindestens
+  // TAP_FILL_MS - sonst waere sie bei einem kurzen Tipp nicht zu sehen.
+  function tapFill(el) {
+    if (tapFill.el && tapFill.el !== el) tapFill.el.classList.remove("is-tapped");
+    window.clearTimeout(tapFill.timer);
+    tapFill.el = el;
+    tapFill.since = Date.now();
+    el.classList.add("is-tapped");
+    // Netz, falls weder pointerup noch pointercancel ankommt.
+    tapFill.timer = window.setTimeout(tapFillEnd, 4000);
+  }
+
+  function tapFillEnd() {
+    if (!tapFill.el) return;
+    tapFill.el.classList.remove("is-tapped");
+    tapFill.el = null;
+  }
+
+  function tapFillRelease() {
+    if (!tapFill.el) return;
+    window.clearTimeout(tapFill.timer);
+    tapFill.timer = window.setTimeout(
+      tapFillEnd, Math.max(0, TAP_FILL_MS - (Date.now() - tapFill.since)));
+  }
 
   function tapPulse(el) {
     var calm = decorativeMotionOff();
@@ -301,15 +332,19 @@
   }
 
   function initTapFeedback() {
-    if (!window.PointerEvent || !Element.prototype.animate || !Element.prototype.closest) return;
+    if (!window.PointerEvent || !Element.prototype.closest) return;
     var press = null;
+
+    function show(el) {
+      if (el.matches(TAP_FILL)) tapFill(el); else tapPulse(el);
+    }
 
     function settle(fire) {
       if (!press) return;
       var current = press;
       press = null;
       window.clearTimeout(current.timer);
-      if (fire && !current.shown) tapPulse(current.el);
+      if (fire && !current.shown) show(current.el);
     }
 
     document.addEventListener("pointerdown", function (event) {
@@ -322,7 +357,7 @@
       current.timer = window.setTimeout(function () {
         if (press !== current) return;
         current.shown = true;
-        tapPulse(el);
+        show(el);
       }, SHOW_PRESS_MS);
       press = current;
     }, { passive: true });
@@ -333,8 +368,17 @@
           Math.abs(event.clientY - press.y) > TAP_SLOP_PX) settle(false);
     }, { passive: true });
 
-    document.addEventListener("pointerup", function () { settle(true); }, { passive: true });
-    document.addEventListener("pointercancel", function () { settle(false); }, { passive: true });
+    document.addEventListener("pointerup", function () {
+      settle(true);
+      tapFillRelease();
+    }, { passive: true });
+    // Der Browser hat die Beruehrung uebernommen (Scrollen, Zoomen): das war
+    // kein Tipp, eine schon gezeigte Fuellung laeuft sofort zurueck.
+    document.addEventListener("pointercancel", function () {
+      settle(false);
+      window.clearTimeout(tapFill.timer);
+      tapFillEnd();
+    }, { passive: true });
   }
 
   // Kennzahlen zaehlen beim Erscheinen hoch.

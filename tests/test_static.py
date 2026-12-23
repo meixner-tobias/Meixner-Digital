@@ -320,6 +320,20 @@ class StaticTests(unittest.TestCase):
         js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
         self.assertIn("initTapFeedback();", js, "Tap feedback is not initialised")
 
+        # Knoepfe antworten beim Tipp mit ihrer Fuellung: jede Regel, die die
+        # Fuellung beim Ueberfahren wechselt, gilt auch fuer .is-tapped.
+        hover_fills = re.findall(r"([^{}]+)\{\s*scale\s*:\s*1 [01]\s*;?\s*\}", css)
+        hover_fills = [rule for rule in hover_fills
+                       if ":hover" in rule and re.search(r"\.(?:btn|form-submit)\b", rule)]
+        self.assertEqual(3, len(hover_fills), "Expected the three button fill rules")
+        for rule in hover_fills:
+            for selector in (part.strip() for part in rule.split(",")):
+                if ":hover" not in selector:
+                    continue
+                twin = selector.replace(":hover", ".is-tapped")
+                self.assertIn(twin, [part.strip() for part in rule.split(",")],
+                              f"{selector} fills on hover but not on tap")
+
     def test_scroll_linked_animation_never_sits_on_an_image_parent(self):
         """A scroll-driven animation on an image's parent stops lazy loading.
 

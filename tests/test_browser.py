@@ -409,20 +409,30 @@ class BrowserTests(unittest.TestCase):
     def test_tap_feedback_on_touch(self):
         """Am Handy: kein Browser-Schleier beim Tippen, dafuer eine eigene Rueckmeldung.
 
-        Der Schleier ist fuer jedes Element abgeschaltet. Jedes antippbare
-        Element gibt stattdessen kurz nach (initTapFeedback in js/main.js) -
-        bei einem Tipp, nicht bei einem Wisch und nicht bei der Maus.
+        Der Schleier ist fuer jedes Element abgeschaltet. Stattdessen antwortet
+        das angetippte Element selbst (initTapFeedback in js/main.js): Knoepfe
+        mit ihrer Fuellung, alles andere gibt kurz nach - bei einem Tipp, nicht
+        bei einem Wisch und nicht bei der Maus.
         """
         helpers = """
           const TAPPABLE = 'a[href], button, summary, [role="button"], input[type="submit"], ' +
             'input[type="checkbox"], input[type="radio"], .topic-check, .addon-option, .form-check-label';
           const ROW = '.topic-check, .addon-option, .form-check';
+          const FILL = '.btn, .form-submit, .nav-demo, .drawer-demo';
           const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
             (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\\s+/).join('.') : '');
           const fire = (el, type, extra) => el.dispatchEvent(new PointerEvent(type, Object.assign(
             {bubbles: true, pointerType: 'touch', isPrimary: true, clientX: 40, clientY: 40}, extra)));
           const pulses = el => el.getAnimations().filter(a => a.id === 'tap');
           const pressed = el => pulses(el)[0].effect.getKeyframes().find(k => k.offset > 0 && k.offset < 1);
+          const tapped = el => el.classList.contains('is-tapped');
+          // Laufende Uebergaenge ans Ende stellen und den sichtbaren Zustand lesen.
+          const look = el => {
+            el.getAnimations({subtree: true}).forEach(a => { if (a.id !== 'tap') { try { a.finish(); } catch (endless) {} } });
+            const own = getComputedStyle(el), fill = getComputedStyle(el, '::before');
+            return {fill: fill.content === 'none' ? own.backgroundSize + ' ' + own.backgroundColor : fill.scale,
+                    color: own.color, opacity: own.opacity, scale: own.scale};
+          };
         """
         touch = self.browser.new_context(viewport={"width": 390, "height": 844},
                                          has_touch=True, is_mobile=True)
@@ -440,7 +450,7 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(path=path):
                 goto(page, path)
                 state = page.evaluate("() => {" + helpers + """
-                  const out = {highlighted: [], silent: [], tappable: 0};
+                  const out = {highlighted: [], silent: [], dimmed: [], tappable: 0, buttons: 0};
                   for (const el of document.querySelectorAll('*')) {
                     if (getComputedStyle(el).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)') out.highlighted.push(name(el));
                   }
@@ -448,22 +458,35 @@ class BrowserTests(unittest.TestCase):
                     if (el.disabled) continue;
                     out.tappable++;
                     const carrier = el.matches('input, label') ? (el.closest(ROW) || el) : el;
+                    if (el.matches(FILL)) {
+                      // Knopf: die Fuellung wechselt, der Knopf wird weder kleiner noch blasser.
+                      out.buttons++;
+                      const rest = look(el);
+                      fire(el, 'pointerdown'); fire(el, 'pointerup');
+                      const now = look(el);
+                      if (!tapped(el) || now.fill === rest.fill || now.color === rest.color) out.silent.push(name(el));
+                      if (pulses(el).length || now.opacity !== rest.opacity || now.scale !== rest.scale) out.dimmed.push(name(el));
+                      continue;
+                    }
                     fire(el, 'pointerdown'); fire(el, 'pointerup');
                     const found = pulses(carrier);
-                    if (found.length !== 1) out.silent.push(name(el));
+                    if (found.length !== 1 || tapped(el)) out.silent.push(name(el));
                     found.forEach(a => a.cancel());
                   }
                   return out;
                 }""")
                 self.assertEqual([], state["highlighted"], "Browser tap highlight is still on")
                 self.assertGreater(state["tappable"], 20)
+                self.assertGreater(state["buttons"], 1, "The phone menu and the header each carry a button")
                 self.assertEqual([], state["silent"], "Tappable element without tap feedback")
+                self.assertEqual([], state["dimmed"], "A button must answer with its fill, not by fading")
 
         # Wann die Rueckmeldung kommt - und wann nicht.
         goto(page, "/")
         state = page.evaluate("() => {" + helpers + """
-          const el = document.querySelector('.hero-btns .btn');
           const out = {};
+          // Alles ausser Knoepfen gibt kurz nach.
+          const el = document.querySelector('#burger');
           fire(el, 'pointerdown'); fire(el, 'pointermove', {clientY: 80}); fire(el, 'pointerup');
           out.swipe = pulses(el).length;
           fire(el, 'pointerdown'); fire(el, 'pointercancel');
@@ -481,6 +504,23 @@ class BrowserTests(unittest.TestCase):
           fire(toggle, 'pointerdown'); fire(toggle, 'pointerup');
           out.relative = Math.abs(parseFloat(pressed(toggle).opacity) - base * 0.72) < 0.005;
           pulses(toggle).forEach(a => a.cancel());
+
+          // Knoepfe antworten mit ihrer Fuellung.
+          const primary = document.querySelector('.hero-btns .btn-primary');
+          const outline = document.querySelector('.hero-btns .btn-outline');
+          fire(primary, 'pointerdown'); fire(primary, 'pointermove', {clientY: 80}); fire(primary, 'pointerup');
+          out.fillSwipe = tapped(primary);
+          fire(primary, 'pointerdown'); fire(primary, 'pointercancel');
+          out.fillCancel = tapped(primary);
+          fire(primary, 'pointerdown', {pointerType: 'mouse'}); fire(primary, 'pointerup', {pointerType: 'mouse'});
+          out.fillMouse = tapped(primary);
+          out.primaryRest = look(primary).fill;
+          fire(primary, 'pointerdown'); fire(primary, 'pointerup');
+          out.primaryTapped = look(primary).fill;
+          out.outlineRest = look(outline).fill;
+          fire(outline, 'pointerdown'); fire(outline, 'pointerup');
+          out.outlineTapped = look(outline).fill;
+          out.onlyOne = document.querySelectorAll('.is-tapped').length;
           return out;
         }""")
         self.assertEqual(0, state["swipe"], "A swipe must not trigger tap feedback")
@@ -489,16 +529,27 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(0.9 < state["scale"] < 1, state)
         self.assertTrue(0.5 < state["opacity"] < 1, state)
         self.assertTrue(state["relative"], "Pressed opacity must follow the element's own opacity")
+        self.assertFalse(state["fillSwipe"], "A swipe must not fill a button")
+        self.assertFalse(state["fillCancel"], "A cancelled touch must not fill a button")
+        self.assertFalse(state["fillMouse"], "The mouse has :hover, it must not set the tap state")
+        # `scale: 1 1` liest der Browser als "1" zurueck, `scale: 1 0` als "1 0".
+        self.assertEqual(["1", "1 0"], [state["primaryRest"], state["primaryTapped"]],
+                         "A filled button must run empty on tap")
+        self.assertEqual(["1 0", "1"], [state["outlineRest"], state["outlineTapped"]],
+                         "An outlined button must fill on tap")
+        self.assertEqual(1, state["onlyOne"], "Only the button tapped last keeps the tap state")
+        # Die Fuellung geht von allein zurueck.
+        page.wait_for_timeout(700)
+        self.assertEqual(0, page.locator(".is-tapped").count(), "The tap state must end on its own")
 
         # Finger bleibt liegen: Rueckmeldung nach kurzer Wartezeit, beim
         # Abheben kein zweites Mal.
         page.evaluate("() => {" + helpers + """
-          const el = document.querySelector('.hero-btns .btn');
-          fire(el, 'pointerdown');
+          fire(document.querySelector('#burger'), 'pointerdown');
         }""")
         page.wait_for_timeout(250)
         held = page.evaluate("() => {" + helpers + """
-          const el = document.querySelector('.hero-btns .btn');
+          const el = document.querySelector('#burger');
           const before = pulses(el);
           fire(el, 'pointerup');
           const after = pulses(el);
@@ -507,8 +558,24 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(1, held["before"], "Holding a finger down must show the feedback")
         self.assertTrue(held["same"], "Lifting the finger must not replay the feedback")
 
-        # Echte Touch-Eingabe statt nachgebauter Ereignisse.
+        # Dasselbe am Knopf: die Fuellung kommt unter dem Finger und bleibt,
+        # solange er liegt. Beginnt danach ein Wisch, laeuft sie sofort zurueck.
         page.wait_for_timeout(500)
+        page.evaluate("() => {" + helpers + """
+          fire(document.querySelector('.hero-btns .btn-primary'), 'pointerdown');
+        }""")
+        page.wait_for_timeout(900)
+        held = page.evaluate("() => {" + helpers + """
+          const el = document.querySelector('.hero-btns .btn-primary');
+          const out = {down: tapped(el)};
+          fire(el, 'pointercancel');
+          out.cancelled = tapped(el);
+          return out;
+        }""")
+        self.assertTrue(held["down"], "A button must stay filled while the finger rests on it")
+        self.assertFalse(held["cancelled"], "A swipe that follows must take the fill back at once")
+
+        # Echte Touch-Eingabe statt nachgebauter Ereignisse.
         page.evaluate("""() => {
           window.__pulsed = [];
           const animate = Element.prototype.animate;
@@ -516,7 +583,20 @@ class BrowserTests(unittest.TestCase):
             if (Array.isArray(frames) && frames.length === 1) window.__pulsed.push(this.id || this.className);
             return animate.call(this, frames, options);
           };
+          window.__filled = [];
+          new MutationObserver(records => records.forEach(record => {
+            if (record.target.classList.contains('is-tapped')) window.__filled.push(record.target.className);
+          })).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['class']});
+          // Der Tipp soll hier nicht wegfuehren.
+          document.addEventListener('click', event => {
+            if (event.target.closest('.hero-btns')) event.preventDefault();
+          }, true);
         }""")
+        page.tap(".hero-btns .btn-outline")
+        page.wait_for_timeout(200)
+        self.assertEqual([], page.evaluate("window.__pulsed"), "A real tap on a button must not fade it")
+        self.assertEqual(1, page.evaluate("window.__filled.length"), page.evaluate("window.__filled"))
+        self.assertIn("btn-outline", page.evaluate("window.__filled[0]"))
         page.tap("#burger")
         page.wait_for_timeout(200)
         self.assertEqual(["burger"], page.evaluate("window.__pulsed"))
@@ -525,19 +605,25 @@ class BrowserTests(unittest.TestCase):
         touch.close()
 
         # Reduzierte Bewegung: die Rueckmeldung bleibt, aber ohne Groessenwechsel.
+        # Der Knopf wechselt seine Fuellung weiter, nur ohne Uebergang.
         calm = self.browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True,
                                         is_mobile=True, reduced_motion="reduce")
         calm.route("**/*", self.route)
         page = calm.new_page()
         goto(page, "/")
         frame = page.evaluate("() => {" + helpers + """
-          const el = document.querySelector('.hero-btns .btn');
+          const el = document.querySelector('#burger');
           fire(el, 'pointerdown'); fire(el, 'pointerup');
           const frame = pressed(el);
-          return {scale: 'scale' in frame, opacity: parseFloat(frame.opacity)};
+          const button = document.querySelector('.hero-btns .btn-primary');
+          fire(button, 'pointerdown'); fire(button, 'pointerup');
+          return {scale: 'scale' in frame, opacity: parseFloat(frame.opacity),
+                  fill: look(button).fill, pulses: pulses(button).length};
         }""")
         self.assertFalse(frame["scale"], "Reduced motion must not resize the tapped element")
         self.assertTrue(0.5 < frame["opacity"] < 1, frame)
+        self.assertEqual("1 0", frame["fill"], "Reduced motion keeps the button's tap state")
+        self.assertEqual(0, frame["pulses"])
         calm.close()
 
     def test_without_javascript_and_reduced_motion(self):

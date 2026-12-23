@@ -106,9 +106,9 @@ mit und ohne JavaScript.
 | Trennlinien | Scroll | Haarlinie zeichnet sich von 0 auf volle Breite | scroll-gebunden | stetig | aus |
 | Seitenwechsel | Navigation | Cross-Document View Transition, weicher Übergang | 220/320 ms | je Wechsel | aus |
 | Nav-Unterstreichung | Hover | Linie fährt von links ein | 280 ms | — | bleibt |
-| Button-Füllung | Hover, Fokus | Füllung fährt nach unten weg | 280 ms | — | bleibt |
+| Button-Füllung | Hover, Fokus, Tipp | Füllung fährt nach unten weg (gefüllter Knopf) oder von unten ein (Knopf mit Rahmen) | 280 ms, beim Tipp 240 ms | — | bleibt |
 | FAQ öffnen | Klick, Enter | Höhe 0 → natürliche Höhe | 350 ms | je Öffnung | ohne Animation |
-| Tipp-Rückmeldung | Tipp mit Finger oder Stift | Element wird kurz kleiner (rund 7 px) und blasser (72 %), dann zurück | 420 ms | je Tipp | nur Deckkraft, 260 ms |
+| Tipp-Rückmeldung | Tipp mit Finger oder Stift | Knöpfe: ihre Füllung (Zeile darüber). Alles andere: wird kurz kleiner (rund 7 px) und blasser (72 %), dann zurück | 420 ms | je Tipp | nur Deckkraft, 260 ms |
 | Signal der Ablaufgrafik | dauerhaft | Punkt läuft die Kette „Vom Klick zur Anfrage“ entlang, am Telefon senkrecht, ab 860 px waagerecht | 9 s Zyklus | **endlos** | aus |
 
 **Genau ein orchestrierter Moment**: der Hero-Auftritt. Kein Einblenden pro
@@ -122,10 +122,27 @@ oder blauen Schleier über Links und Knöpfe. Der ist abgeschaltet:
 vererbt sich und gilt damit für jedes Element, auch für den nachgeladenen
 Cookie-Hinweis.
 
-Damit trotzdem zu sehen ist, dass der Tipp angekommen ist, gibt das angetippte
-Element kurz nach (`initTapFeedback` in `js/main.js`). Das gilt für jeden Link,
-jeden Knopf, jede aufklappbare Zeile, die Auswahlzeilen im Kontaktformular und
-die Knöpfe des Cookie-Hinweises.
+Damit trotzdem zu sehen ist, dass der Tipp angekommen ist, antwortet das
+angetippte Element selbst (`initTapFeedback` in `js/main.js`), auf zwei Arten:
+
+- **Knöpfe antworten mit ihrer Füllung.** Das sind `.btn`, `.form-submit`,
+  der Demo-Knopf im Handy-Menü (`.drawer-demo`) und der in der Kopfzeile
+  (`.nav-demo`). Der gefüllte Knopf läuft nach unten leer, bis nur Rahmen und
+  Schrift in seiner Farbe stehen. Der Knopf mit Rahmen füllt sich von unten.
+  Das ist derselbe Zustand wie beim Überfahren mit der Maus: das Skript setzt
+  für den Moment die Klasse `.is-tapped`, und `css/style.css` führt sie in
+  denselben Regeln wie `:hover` und `:focus-visible`. Die Klasse bleibt,
+  solange der Finger liegt, und mindestens 520 ms. Ein Knopf wird dabei weder
+  kleiner noch blasser.
+- **Alles andere gibt kurz nach.** Jeder Link, jede aufklappbare Zeile, die
+  Auswahlzeilen im Kontaktformular, der Menüknopf und die Knöpfe des
+  Cookie-Hinweises werden einen Moment kleiner und blasser.
+
+Warum zwei Arten: Tobias fand am 23. Dezember 2026 am eigenen Handy, dass ein
+Knopf, der nur blasser wird, schwächer wirkt als die Füllung, die er vom
+Überfahren kennt. Die Füllung kam am Handy vorher nur über den `:hover`, den
+der Browser nach dem Abheben des Fingers nachreicht. Mit der Klasse beginnt
+sie schon unter dem Finger und hängt nicht mehr vom Browser ab.
 
 | | Wert |
 | --- | --- |
@@ -133,10 +150,12 @@ die Knöpfe des Cookie-Hinweises.
 | Finger bleibt liegen | Rückmeldung nach 90 ms |
 | kurzer Tipp | Rückmeldung sofort beim Abheben |
 | Wisch (mehr als 10 px oder `pointercancel`) | keine Rückmeldung |
-| Hub | rund 7 px, begrenzt auf 1,4 % bis 5 % der Breite |
-| Deckkraft | 72 % des aktuellen Werts |
+| Wisch, nachdem die Füllung schon läuft | Füllung läuft sofort zurück |
+| Knopf: Füllung | 240 ms hin, bleibt mindestens 520 ms, 280 ms zurück |
+| Sonst: Hub | rund 7 px, begrenzt auf 1,4 % bis 5 % der Breite |
+| Sonst: Deckkraft | 72 % des aktuellen Werts |
 
-Drei Entscheidungen, die nicht offensichtlich sind:
+Vier Entscheidungen, die nicht offensichtlich sind:
 
 1. **Wartezeit statt Sofortreaktion.** Ohne die 90 ms blitzt jede Karte auf,
    auf der ein Wisch beginnt. So verhält sich auch der Schleier des Browsers.
@@ -146,10 +165,16 @@ Drei Entscheidungen, die nicht offensichtlich sind:
 3. **Kein `:active`.** Safari auf dem iPhone setzt `:active` nur, wenn ein
    Touch-Lauscher hängt, und wie lange Chrome den Zustand nach einem kurzen
    Tipp hält, ließ sich in der Testumgebung nicht verlässlich messen.
+4. **Beim Tipp startet die Füllung ohne Anlauf.** Beim Überfahren läuft sie
+   mit `--ease-inout` an, nach 100 ms ist dann erst ein Fünftel zu sehen. Ein
+   Tipp ist oft kürzer als das. Solange `.is-tapped` steht, gilt deshalb
+   `--ease` und 240 ms.
 
 Ohne JavaScript übernimmt `:active` mit derselben Deckkraft
-(`@media (scripting: none)`). `tests/test_browser.py::test_tap_feedback_on_touch`
-und `tests/test_static.py::test_tap_highlight_is_off` halten beides fest.
+(`@media (scripting: none)`). Knöpfe sind davon ausgenommen, sie behalten den
+`:hover`, den der Browser nach dem Tipp setzt.
+`tests/test_browser.py::test_tap_feedback_on_touch` und
+`tests/test_static.py::test_tap_highlight_is_off` halten beides fest.
 
 ## 5. Scroll-gebunden statt zeitgesteuert
 
