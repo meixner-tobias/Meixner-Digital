@@ -5,7 +5,9 @@
 
 Schreibt nach assets/img/demo/maserwerk-projekt-<name>-<breite>.webp (Bilder
 der Projektseiten) und, fuer die Namen mit "start-", die drei Bilder im
-Demo-Abschnitt der Startseite (maserwerk-tisch, -start, -shop.webp). Immer
+Demo-Abschnitt der Startseite (maserwerk-tisch, -start, -shop.webp). Der Name
+"og" schreibt assets/img/og/og-maserwerk.jpg, das Vorschaubild der
+Projektseite fuer geteilte Links. Immer
 mit denselben Dateinamen und Seitenverhaeltnissen. Nach einem Redesign der
 Demo genuegt deshalb ein neuer Lauf; am HTML muss nichts geaendert werden.
 Aendert sich die Hoehe eines Bildes, stehen die neuen Masse am Ende in der
@@ -130,8 +132,19 @@ START_SHOTS = {
 }
 
 
+# Vorschaubild der Projektseite fuer geteilte Links (og:image, 1200 x 630):
+# der Tisch-Konfigurator ohne Kopfzeile. Der Ausschnitt steht in CSS-Pixeln des
+# Fensters, beginnt unter der Kapsel und endet nach dem Richtpreis.
+OG_FILE = OUT.parent / "og" / "og-maserwerk.jpg"
+OG_SIZE = (1200, 630)
+OG_CLIP = {"x": 0, "y": 90, "width": 1440, "height": 756}
+
+
 async def capture(browser, name):
-    if name in START_SHOTS:
+    clip = None
+    if name == "og":
+        path, prepare, keep_tracking, view, targets, clip = "/tischkonfigurator/", tisch, False, VIEW, [], OG_CLIP
+    elif name in START_SHOTS:
         path, prepare, filename, width = START_SHOTS[name]
         keep_tracking, view, targets = False, START_VIEW, [(filename, width)]
     else:
@@ -156,10 +169,13 @@ async def capture(browser, name):
         await page.wait_for_timeout(900)
         await page.evaluate(HIDE, keep_tracking)
         await page.wait_for_timeout(300)
-        image = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
+        image = Image.open(io.BytesIO(await page.screenshot(clip=clip))).convert("RGB")
     finally:
         await context.close()
     sizes = []
+    if name == "og":
+        image.resize(OG_SIZE, Image.LANCZOS).save(OG_FILE, "JPEG", quality=86, optimize=True, progressive=True)
+        sizes.append(f"{OG_FILE.name} {OG_SIZE[0]}x{OG_SIZE[1]} {OG_FILE.stat().st_size // 1024} KB")
     for filename, width in targets:
         height = round(image.height * width / image.width)
         target = OUT / filename
@@ -169,7 +185,7 @@ async def capture(browser, name):
 
 
 async def main(names):
-    known = [*SHOTS, *START_SHOTS]
+    known = [*SHOTS, *START_SHOTS, "og"]
     unknown = [name for name in names if name not in known]
     if unknown:
         raise SystemExit(f"Unbekannt: {', '.join(unknown)}. Moeglich: {', '.join(known)}")
@@ -194,4 +210,4 @@ async def main(names):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or [*SHOTS, *START_SHOTS]))
+    asyncio.run(main(sys.argv[1:] or [*SHOTS, *START_SHOTS, "og"]))
