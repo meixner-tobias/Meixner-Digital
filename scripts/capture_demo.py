@@ -42,7 +42,10 @@ START_VIEW = (1440, 800)  # 9:5 wie die Bilder im Demo-Abschnitt der Startseite
 # der Ueberschrift und ueber dem Hinweis "Selbst gebaut" an der Ecke. Unten
 # endet er auf der Projektseite nach der Zeile mit den Kombinationen, auf der
 # Startseite und im Vorschaubild nach dem Richtpreis.
-VIEWS = {"tisch": (1440, 1040), "start-tisch": (1440, 1040), "og": (1500, 1040)}
+# Gravur: ein etwas kleineres Fenster im selben Seitenverhaeltnis. Bei 900 px
+# Hoehe ragt die Oberkante des Reiter-Umschalters unter dem Formular (ab etwa
+# 889 px) als heller Strich in den unteren Bildrand.
+VIEWS = {"tisch": (1440, 1040), "start-tisch": (1440, 1040), "og": (1500, 1040), "gravur": (1408, 880)}
 CLIPS = {
     "tisch": {"x": 4, "y": 120, "width": 1432, "height": 895},  # 16:10
     "start-tisch": {"x": 13, "y": 120, "width": 1413, "height": 785},  # 9:5
