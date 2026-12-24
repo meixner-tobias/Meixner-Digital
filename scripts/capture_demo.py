@@ -33,12 +33,21 @@ OUT = Path(__file__).resolve().parents[1] / "assets" / "img" / "demo"
 VIEW = (1440, 900)
 WIDTHS = (1600, 800)
 START_VIEW = (1440, 800)  # 9:5 wie die Bilder im Demo-Abschnitt der Startseite
-# Eigene Fenstergroesse fuer einzelne Bilder, im selben Seitenverhaeltnis. Beim
-# Tisch legt die Kopfzeile den oberen Rand fest (siehe scroll_to); die Hoehe
-# sorgt dafuer, dass unten keine Zeile des Bedienfelds angeschnitten wird: auf
-# der Projektseite endet das Bild nach der Zeile unter dem Richtpreis, auf der
-# Startseite nach dem Richtpreis.
-VIEWS = {"tisch": (1424, 890), "start-tisch": (1530, 850)}
+# Die drei Bilder vom Tisch-Konfigurator zeigen ihn ohne die Kopfzeile der
+# Demo: Sie liegt als Logo und Glas-Pille frei ueber dem Inhalt, und die
+# Ueberschrift der Seite stuende sonst scharf und angeschnitten dahinter.
+# CLIPS nennt den Ausschnitt in CSS-Pixeln des Fensters, VIEWS das Fenster
+# dazu. Der Tisch steht 160 px unter dem oberen Rand (siehe tisch), der
+# Ausschnitt beginnt 40 px darueber: unter dem Schatten der Kopfzeile, unter
+# der Ueberschrift und ueber dem Hinweis "Selbst gebaut" an der Ecke. Unten
+# endet er auf der Projektseite nach der Zeile mit den Kombinationen, auf der
+# Startseite und im Vorschaubild nach dem Richtpreis.
+VIEWS = {"tisch": (1440, 1040), "start-tisch": (1440, 1040), "og": (1500, 1040)}
+CLIPS = {
+    "tisch": {"x": 4, "y": 120, "width": 1432, "height": 895},  # 16:10
+    "start-tisch": {"x": 13, "y": 120, "width": 1413, "height": 785},  # 9:5
+    "og": {"x": 1, "y": 120, "width": 1497, "height": 786},  # 1200:630
+}
 
 # Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
 # Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
@@ -55,11 +64,12 @@ HIDE = """(keep) => {
 }"""
 
 
-# Die Kopfzeile der Demo schwebt als Glas-Kapsel ueber dem Inhalt: 11 bis 69 px
-# unter dem oberen Rand, mit 23 px Luft an den Seiten. Was dahinter liegt,
-# scheint weichgezeichnet durch; was im schmalen Streifen darueber liegt, steht
-# scharf und angeschnitten im Bild. Die Abstaende unten sind deshalb so
-# gewaehlt, dass dieser Streifen leer bleibt. Aendert die Demo Kopfzeile oder
+# Die Kopfzeile der Demo hat keinen eigenen Hintergrund: Links steht das Logo
+# frei, rechts liegt eine Glas-Pille um die Menuepunkte. Ganz oben ist die
+# Leiste 98 px hoch, gescrollt 74 px (Logo 17 bis 57, Pille 12 bis 62 px unter
+# dem oberen Rand). Alles, was in diesem Streifen liegt, steht scharf im Bild
+# und laeuft hinter Logo und Pille durch. Die Abstaende unten sind deshalb so
+# gewaehlt, dass der Streifen leer bleibt. Aendert die Demo Kopfzeile oder
 # Seitenaufbau, hier nachmessen.
 async def scroll_to(page, selector, offset):
     target = page.locator(selector).first
@@ -74,9 +84,8 @@ async def scroll_to(page, selector, offset):
 
 
 async def tisch(page):
-    # 103: die Zeile ueber dem Tisch (Ueberschrift, Einleitung) liegt ganz
-    # hinter der Kapsel. Zum unteren Bildrand siehe VIEWS.
-    await scroll_to(page, "canvas", 103)
+    # 160: siehe CLIPS. Die Kopfzeile bleibt ueber dem Ausschnitt.
+    await scroll_to(page, "canvas", 160)
     await page.wait_for_timeout(11000)  # 3D-Szene und Texturen laden
 
 
@@ -86,7 +95,7 @@ async def oben(page):
 
 async def shop(page):
     # 163: das dunkle Kopfbild endet genau am oberen Rand, der Demo-Hinweis
-    # steht direkt unter der Kapsel.
+    # steht direkt unter der Kopfzeile.
     await scroll_to(page, ".woocommerce-ordering", 163)
 
 
@@ -133,17 +142,14 @@ START_SHOTS = {
 
 
 # Vorschaubild der Projektseite fuer geteilte Links (og:image, 1200 x 630):
-# der Tisch-Konfigurator ohne Kopfzeile. Der Ausschnitt steht in CSS-Pixeln des
-# Fensters, beginnt unter der Kapsel und endet nach dem Richtpreis.
+# der Tisch-Konfigurator, Ausschnitt siehe CLIPS.
 OG_FILE = OUT.parent / "og" / "og-maserwerk.jpg"
 OG_SIZE = (1200, 630)
-OG_CLIP = {"x": 0, "y": 90, "width": 1440, "height": 756}
 
 
 async def capture(browser, name):
-    clip = None
     if name == "og":
-        path, prepare, keep_tracking, view, targets, clip = "/tischkonfigurator/", tisch, False, VIEW, [], OG_CLIP
+        path, prepare, keep_tracking, view, targets = "/tischkonfigurator/", tisch, False, VIEW, []
     elif name in START_SHOTS:
         path, prepare, filename, width = START_SHOTS[name]
         keep_tracking, view, targets = False, START_VIEW, [(filename, width)]
@@ -151,7 +157,7 @@ async def capture(browser, name):
         path, prepare, keep_tracking = SHOTS[name]
         view = VIEW
         targets = [(f"maserwerk-projekt-{name}-{width}.webp", width) for width in WIDTHS]
-    view = VIEWS.get(name, view)
+    view, clip = VIEWS.get(name, view), CLIPS.get(name)
     context = await browser.new_context(
         viewport={"width": view[0], "height": view[1]},
         device_scale_factor=2, locale="de-DE", timezone_id="Europe/Berlin",
