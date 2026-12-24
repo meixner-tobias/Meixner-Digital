@@ -31,6 +31,12 @@ OUT = Path(__file__).resolve().parents[1] / "assets" / "img" / "demo"
 VIEW = (1440, 900)
 WIDTHS = (1600, 800)
 START_VIEW = (1440, 800)  # 9:5 wie die Bilder im Demo-Abschnitt der Startseite
+# Eigene Fenstergroesse fuer einzelne Bilder, im selben Seitenverhaeltnis. Beim
+# Tisch legt die Kopfzeile den oberen Rand fest (siehe scroll_to); die Hoehe
+# sorgt dafuer, dass unten keine Zeile des Bedienfelds angeschnitten wird: auf
+# der Projektseite endet das Bild nach der Zeile unter dem Richtpreis, auf der
+# Startseite nach dem Richtpreis.
+VIEWS = {"tisch": (1424, 890), "start-tisch": (1530, 850)}
 
 # Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
 # Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
@@ -47,6 +53,12 @@ HIDE = """(keep) => {
 }"""
 
 
+# Die Kopfzeile der Demo schwebt als Glas-Kapsel ueber dem Inhalt: 11 bis 69 px
+# unter dem oberen Rand, mit 23 px Luft an den Seiten. Was dahinter liegt,
+# scheint weichgezeichnet durch; was im schmalen Streifen darueber liegt, steht
+# scharf und angeschnitten im Bild. Die Abstaende unten sind deshalb so
+# gewaehlt, dass dieser Streifen leer bleibt. Aendert die Demo Kopfzeile oder
+# Seitenaufbau, hier nachmessen.
 async def scroll_to(page, selector, offset):
     target = page.locator(selector).first
     await target.wait_for(state="attached", timeout=10000)
@@ -60,7 +72,9 @@ async def scroll_to(page, selector, offset):
 
 
 async def tisch(page):
-    await scroll_to(page, "canvas", 110)
+    # 103: die Zeile ueber dem Tisch (Ueberschrift, Einleitung) liegt ganz
+    # hinter der Kapsel. Zum unteren Bildrand siehe VIEWS.
+    await scroll_to(page, "canvas", 103)
     await page.wait_for_timeout(11000)  # 3D-Szene und Texturen laden
 
 
@@ -69,7 +83,9 @@ async def oben(page):
 
 
 async def shop(page):
-    await scroll_to(page, ".woocommerce-ordering", 170)
+    # 163: das dunkle Kopfbild endet genau am oberen Rand, der Demo-Hinweis
+    # steht direkt unter der Kapsel.
+    await scroll_to(page, ".woocommerce-ordering", 163)
 
 
 async def gravur(page):
@@ -83,7 +99,8 @@ async def kurse(page):
 
 
 async def termin(page):
-    await scroll_to(page, "text=Komm in die Werkstatt", 150)
+    # 120: die Demo-Zeile ueber den beiden Karten ist ganz aus dem Bild.
+    await scroll_to(page, "text=Komm in die Werkstatt", 120)
     await page.wait_for_timeout(1500)
 
 
@@ -121,6 +138,7 @@ async def capture(browser, name):
         path, prepare, keep_tracking = SHOTS[name]
         view = VIEW
         targets = [(f"maserwerk-projekt-{name}-{width}.webp", width) for width in WIDTHS]
+    view = VIEWS.get(name, view)
     context = await browser.new_context(
         viewport={"width": view[0], "height": view[1]},
         device_scale_factor=2, locale="de-DE", timezone_id="Europe/Berlin",
