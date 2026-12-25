@@ -52,8 +52,10 @@ CLIPS = {
     "og": {"x": 1, "y": 120, "width": 1497, "height": 786},  # 1200:630
 }
 
-# Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
-# Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
+# Die schwebenden Hinweise der Demo verdecken sonst den Inhalt: unten rechts
+# die Beispielseiten-Leiste, unten links die Leiste .mwd-dock mit den Knoepfen
+# "Was ist selbst gebaut?" und "Tracking live". Mit keep bleibt die Leiste
+# unten links samt geoeffnetem Tracking-Fenster stehen (Bild "tracking").
 HIDE = """(keep) => {
   for (const el of document.querySelectorAll('body *')) {
     if (getComputedStyle(el).position !== 'fixed' || el.offsetHeight > 500) continue;
@@ -61,7 +63,7 @@ HIDE = """(keep) => {
     const mini = el.matches('.mwd-mini, .mwd-toggle-mini');
     if (!mini && !/^(Beispielseite|Was ist selbst|Tracking live|−$)/.test(text) && text !== '') continue;
     if (el.querySelector('nav, header, [role=menubar]') || el.closest('header, nav')) continue;
-    if (keep && /^Tracking live/.test(text)) continue;
+    if (keep && (el.matches('.mwd-dock') || /^Tracking live/.test(text))) continue;
     el.style.setProperty('visibility', 'hidden', 'important');
   }
 }"""
