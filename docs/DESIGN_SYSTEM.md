@@ -119,6 +119,13 @@ JS (`mobileViewport` in `js/main.js`) teilen diese Grenze.
 - **Buttons** — nahezu rechteckig, Füllung liegt **am Element** (nicht nur im
   `::before`), damit Prüfwerkzeuge, Forced-Colors und Druck sie sehen. Das
   `::before` übernimmt nur den Hover-Wisch von unten.
+- **Buttons am Telefon** (bis 599 px) — 44 px hoch statt 50, Schrift 13 bis
+  14 px. Zwei Buttons einer Reihe (`.hero-btns`, `.about-hero-btns`,
+  `.mw-hero-btns`, `.demo-btns`, `.cta-btns`, Fehlerseite) stehen immer
+  nebeneinander in zwei gleichen Spalten über die volle Breite. Ein einzelner
+  Button im Hero (`.page-hero-inner > .btn`) ist so breit wie eine Spalte und
+  steht mittig. Eine neue Knopfreihe gehört in diese Liste in `css/style.css`
+  (Abschnitt 18); `test_phone_button_rows` prüft die Regel auf allen Seiten.
 - **Einträge** statt Karten — `.pain-card`, `.svc-card` sind Rasterzeilen mit
   Haarlinie: Ordnungsangabe links, Aussage in der Mitte, Kennwert rechts.
 - **Zitate** — die drei Situationen sind wörtliche Zitate und werden in

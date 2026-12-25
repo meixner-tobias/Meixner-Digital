@@ -2717,7 +2717,14 @@ a.cluster-card-pillar:hover { border-color: var(--signal); }
 .legal-h2 { font-family: var(--sans); font-size: var(--t-h3); display: flex; gap: 12px; align-items: baseline; margin-bottom: 0.55em; }
 .legal-h2-num { color: var(--signal-text); font-variant-numeric: tabular-nums; flex: none; }
 
-.error-page { padding-block: clamp(80px, 13vw, 180px); text-align: left; }
+/* Die Fehlerseite hat keinen .container: ohne eigenen Seitenrand klebte ihr
+   Inhalt am linken Fensterrand, waehrend Kopf- und Fusszeile eingerueckt sind. */
+.error-page {
+  width: 100%; max-width: var(--page);
+  margin-inline: auto;
+  padding: clamp(80px, 13vw, 180px) var(--gutter);
+  text-align: left;
+}
 .error-code {
   font-size: clamp(5rem, 3rem + 12vw, 14rem);
   font-weight: 650; line-height: 0.85; color: var(--signal-text);
@@ -3463,7 +3470,6 @@ html:not(.motion-paused) .flow-signal { animation: flow-travel 9s linear infinit
 
 @media (max-width: 768px) {
   .trust { gap: 2px 20px; }
-  .hero-btns .btn { flex: 1 1 100%; }
   .footer-row { flex-direction: column; align-items: flex-start; }
   .svc-compare-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 
@@ -3471,6 +3477,51 @@ html:not(.motion-paused) .flow-signal { animation: flow-travel 9s linear infinit
   #cookiescript_injected {
     max-height: 62vh !important;
     overflow-y: auto !important;
+  }
+}
+
+/* Knoepfe am Telefon.
+   1. Alle Knoepfe sind etwas kleiner: 44 px hoch statt 50 (weiterhin die
+      empfohlene Mindestgroesse fuer Finger), Schrift 13 bis 14 px statt 15.
+      Die Schrift waechst mit der Fensterbreite, damit auch die laengste
+      Beschriftung eines Knopfpaars ("So etwas fuer mich anfragen") ab 360 px
+      in eine Zeile passt.
+   2. Zwei Knoepfe einer Reihe stehen immer nebeneinander und sind gleich
+      gross: zwei gleiche Spalten ueber die volle Breite, bei zweizeiliger
+      Beschriftung gleich hoch. Vorher standen sie je nach Textlaenge mal
+      neben-, mal untereinander und waren verschieden breit.
+   3. Ein einzelner Knopf im Hero ist genauso gross wie einer aus einem Paar
+      und steht mittig. */
+@media (max-width: 599px) {
+  .btn:where(:not(.btn-sm)), .form-submit {
+    padding: 12px 22px;
+    min-height: 44px;
+    font-size: clamp(var(--t-meta), 3.6vw, 0.875rem);
+  }
+
+  :is(.hero-btns, .about-hero-btns, .mw-hero-btns, .demo-btns, .cta-btns),
+  .error-page > div:not(.error-code) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  :is(.hero-btns, .about-hero-btns, .mw-hero-btns, .demo-btns, .cta-btns) > .btn,
+  .error-page > div > .btn,
+  .page-hero-inner > .btn {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  /* Bleibt ein Knopf allein in seiner Zeile, bekommt er die Breite einer
+     Spalte und rueckt in die Mitte. */
+  :is(.hero-btns, .about-hero-btns, .mw-hero-btns, .demo-btns, .cta-btns) > .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 5px);
+  }
+  .page-hero-inner > .btn {
+    display: flex;
+    width: calc(50% - 5px);
+    margin-inline: auto;
   }
 }
 

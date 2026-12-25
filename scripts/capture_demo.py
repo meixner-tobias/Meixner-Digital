@@ -5,7 +5,9 @@
 
 Schreibt nach assets/img/demo/maserwerk-projekt-<name>-<breite>.webp (Bilder
 der Projektseiten) und, fuer die Namen mit "start-", die drei Bilder im
-Demo-Abschnitt der Startseite (maserwerk-tisch, -start, -shop.webp). Immer
+Demo-Abschnitt der Startseite (maserwerk-tisch, -start, -shop.webp). Der Name
+"og" schreibt assets/img/og/og-maserwerk.jpg, das Vorschaubild der
+Projektseite fuer geteilte Links. Immer
 mit denselben Dateinamen und Seitenverhaeltnissen. Nach einem Redesign der
 Demo genuegt deshalb ein neuer Lauf; am HTML muss nichts geaendert werden.
 Aendert sich die Hoehe eines Bildes, stehen die neuen Masse am Ende in der
@@ -31,6 +33,24 @@ OUT = Path(__file__).resolve().parents[1] / "assets" / "img" / "demo"
 VIEW = (1440, 900)
 WIDTHS = (1600, 800)
 START_VIEW = (1440, 800)  # 9:5 wie die Bilder im Demo-Abschnitt der Startseite
+# Die drei Bilder vom Tisch-Konfigurator zeigen ihn ohne die Kopfzeile der
+# Demo: Sie liegt als Logo und Glas-Pille frei ueber dem Inhalt, und die
+# Ueberschrift der Seite stuende sonst scharf und angeschnitten dahinter.
+# CLIPS nennt den Ausschnitt in CSS-Pixeln des Fensters, VIEWS das Fenster
+# dazu. Der Tisch steht 160 px unter dem oberen Rand (siehe tisch), der
+# Ausschnitt beginnt 40 px darueber: unter dem Schatten der Kopfzeile, unter
+# der Ueberschrift und ueber dem Hinweis "Selbst gebaut" an der Ecke. Unten
+# endet er auf der Projektseite nach der Zeile mit den Kombinationen, auf der
+# Startseite und im Vorschaubild nach dem Richtpreis.
+# Gravur: ein etwas kleineres Fenster im selben Seitenverhaeltnis. Bei 900 px
+# Hoehe ragt die Oberkante des Reiter-Umschalters unter dem Formular (ab etwa
+# 889 px) als heller Strich in den unteren Bildrand.
+VIEWS = {"tisch": (1440, 1040), "start-tisch": (1440, 1040), "og": (1500, 1040), "gravur": (1408, 880)}
+CLIPS = {
+    "tisch": {"x": 4, "y": 120, "width": 1432, "height": 895},  # 16:10
+    "start-tisch": {"x": 13, "y": 120, "width": 1413, "height": 785},  # 9:5
+    "og": {"x": 1, "y": 120, "width": 1497, "height": 786},  # 1200:630
+}
 
 # Die schwebenden Hinweise der Demo (Beispielseiten-Leiste, Werkstatt-Blick,
 # Tracking-Knopf) verdecken sonst den Inhalt. KEEP nennt, was stehen bleibt.
@@ -47,6 +67,13 @@ HIDE = """(keep) => {
 }"""
 
 
+# Die Kopfzeile der Demo hat keinen eigenen Hintergrund: Links steht das Logo
+# frei, rechts liegt eine Glas-Pille um die Menuepunkte. Ganz oben ist die
+# Leiste 98 px hoch, gescrollt 74 px (Logo 17 bis 57, Pille 12 bis 62 px unter
+# dem oberen Rand). Alles, was in diesem Streifen liegt, steht scharf im Bild
+# und laeuft hinter Logo und Pille durch. Die Abstaende unten sind deshalb so
+# gewaehlt, dass der Streifen leer bleibt. Aendert die Demo Kopfzeile oder
+# Seitenaufbau, hier nachmessen.
 async def scroll_to(page, selector, offset):
     target = page.locator(selector).first
     await target.wait_for(state="attached", timeout=10000)
@@ -60,7 +87,8 @@ async def scroll_to(page, selector, offset):
 
 
 async def tisch(page):
-    await scroll_to(page, "canvas", 110)
+    # 160: siehe CLIPS. Die Kopfzeile bleibt ueber dem Ausschnitt.
+    await scroll_to(page, "canvas", 160)
     await page.wait_for_timeout(11000)  # 3D-Szene und Texturen laden
 
 
@@ -69,7 +97,9 @@ async def oben(page):
 
 
 async def shop(page):
-    await scroll_to(page, ".woocommerce-ordering", 170)
+    # 163: das dunkle Kopfbild endet genau am oberen Rand, der Demo-Hinweis
+    # steht direkt unter der Kopfzeile.
+    await scroll_to(page, ".woocommerce-ordering", 163)
 
 
 async def gravur(page):
@@ -83,7 +113,8 @@ async def kurse(page):
 
 
 async def termin(page):
-    await scroll_to(page, "text=Komm in die Werkstatt", 150)
+    # 120: die Demo-Zeile ueber den beiden Karten ist ganz aus dem Bild.
+    await scroll_to(page, "text=Komm in die Werkstatt", 120)
     await page.wait_for_timeout(1500)
 
 
@@ -113,14 +144,23 @@ START_SHOTS = {
 }
 
 
+# Vorschaubild der Projektseite fuer geteilte Links (og:image, 1200 x 630):
+# der Tisch-Konfigurator, Ausschnitt siehe CLIPS.
+OG_FILE = OUT.parent / "og" / "og-maserwerk.jpg"
+OG_SIZE = (1200, 630)
+
+
 async def capture(browser, name):
-    if name in START_SHOTS:
+    if name == "og":
+        path, prepare, keep_tracking, view, targets = "/tischkonfigurator/", tisch, False, VIEW, []
+    elif name in START_SHOTS:
         path, prepare, filename, width = START_SHOTS[name]
         keep_tracking, view, targets = False, START_VIEW, [(filename, width)]
     else:
         path, prepare, keep_tracking = SHOTS[name]
         view = VIEW
         targets = [(f"maserwerk-projekt-{name}-{width}.webp", width) for width in WIDTHS]
+    view, clip = VIEWS.get(name, view), CLIPS.get(name)
     context = await browser.new_context(
         viewport={"width": view[0], "height": view[1]},
         device_scale_factor=2, locale="de-DE", timezone_id="Europe/Berlin",
@@ -138,10 +178,13 @@ async def capture(browser, name):
         await page.wait_for_timeout(900)
         await page.evaluate(HIDE, keep_tracking)
         await page.wait_for_timeout(300)
-        image = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
+        image = Image.open(io.BytesIO(await page.screenshot(clip=clip))).convert("RGB")
     finally:
         await context.close()
     sizes = []
+    if name == "og":
+        image.resize(OG_SIZE, Image.LANCZOS).save(OG_FILE, "JPEG", quality=86, optimize=True, progressive=True)
+        sizes.append(f"{OG_FILE.name} {OG_SIZE[0]}x{OG_SIZE[1]} {OG_FILE.stat().st_size // 1024} KB")
     for filename, width in targets:
         height = round(image.height * width / image.width)
         target = OUT / filename
@@ -151,7 +194,7 @@ async def capture(browser, name):
 
 
 async def main(names):
-    known = [*SHOTS, *START_SHOTS]
+    known = [*SHOTS, *START_SHOTS, "og"]
     unknown = [name for name in names if name not in known]
     if unknown:
         raise SystemExit(f"Unbekannt: {', '.join(unknown)}. Moeglich: {', '.join(known)}")
@@ -176,4 +219,4 @@ async def main(names):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or [*SHOTS, *START_SHOTS]))
+    asyncio.run(main(sys.argv[1:] or [*SHOTS, *START_SHOTS, "og"]))

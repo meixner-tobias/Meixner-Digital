@@ -626,6 +626,83 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(0, frame["pulses"])
         calm.close()
 
+    def test_phone_button_rows(self):
+        """Am Handy: zwei Knoepfe einer Reihe stehen nebeneinander und sind gleich gross.
+
+        Vorher standen sie je nach Textlaenge mal neben-, mal untereinander und
+        waren verschieden breit. Ein einzelner Knopf im Hero ist so gross wie
+        einer aus einem Paar und steht mittig. Kein Knopf ist niedriger als die
+        44 px, die fuer Finger empfohlen sind (.btn-sm ausgenommen).
+        """
+        measure = """() => {
+          document.querySelectorAll('details').forEach(d => d.open = true);
+          const shown = el => el.getBoundingClientRect().width > 0;
+          const box = el => { const r = el.getBoundingClientRect();
+            return {top: r.top, left: r.left, right: innerWidth - r.right, width: r.width, height: r.height}; };
+          const rows = [...document.querySelectorAll(
+              '.hero-btns, .about-hero-btns, .mw-hero-btns, .demo-btns, .cta-btns, .case-actions, .error-page > div')]
+            .map(row => [...row.children].filter(c => c.matches('.btn') && shown(c)).map(box))
+            .filter(row => row.length);
+          const single = document.querySelector('.page-hero-inner > .btn');
+          const paired = document.querySelector('.cta-btns > .btn');
+          return {
+            rows,
+            single: single && box(single),
+            paired: paired && box(paired),
+            low: [...document.querySelectorAll('.btn:not(.btn-sm), .form-submit')].filter(shown)
+              .filter(b => b.getBoundingClientRect().height < 43.5).map(b => b.textContent.trim()),
+            cut: [...document.querySelectorAll('.btn, .form-submit')].filter(shown)
+              .filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent.trim()),
+            overflow: document.documentElement.scrollWidth - innerWidth,
+          };
+        }"""
+        files = site_pages()
+        pairs = singles = 0
+        for width in (360, 430):
+            phone = self.browser.new_context(viewport={"width": width, "height": 844},
+                                             has_touch=True, is_mobile=True)
+            phone.route("**/*", self.route)
+            page = phone.new_page()
+            for path in files:
+                url = "/" + path.relative_to(ROOT).as_posix()
+                with self.subTest(path=url, width=width):
+                    page.goto(self.base + url)
+                    page.wait_for_function("document.documentElement.hasAttribute('data-ui-ready')")
+                    state = page.evaluate(measure)
+                    self.assertEqual([], state["low"], "Button below the 44 px touch size")
+                    self.assertEqual([], state["cut"], "Button label does not fit")
+                    self.assertLessEqual(state["overflow"], 1)
+                    for row in state["rows"]:
+                        self.assertEqual(2, len(row), "A phone button row holds a pair")
+                        first, second = row
+                        pairs += 1
+                        self.assertAlmostEqual(first["top"], second["top"], delta=0.6,
+                                               msg="Two buttons must sit side by side")
+                        self.assertAlmostEqual(first["width"], second["width"], delta=0.6,
+                                               msg="Two buttons must be equally wide")
+                        self.assertAlmostEqual(first["height"], second["height"], delta=0.6,
+                                               msg="Two buttons must be equally high")
+                        self.assertAlmostEqual(first["left"], second["right"], delta=0.6,
+                                               msg="A button pair must be centred")
+                    if state["single"]:
+                        singles += 1
+                        self.assertAlmostEqual(state["single"]["left"], state["single"]["right"], delta=0.6,
+                                               msg="A single hero button must be centred")
+                        self.assertAlmostEqual(state["single"]["width"], state["paired"]["width"], delta=0.6,
+                                               msg="A single hero button is as wide as a paired one")
+                        self.assertAlmostEqual(state["single"]["height"], state["paired"]["height"], delta=0.6)
+            phone.close()
+        self.assertGreater(pairs, 30)
+        self.assertEqual(4, singles, "Leistungen and Services at two widths")
+
+        # Auch auf dem Tablet bleiben die beiden Hero-Knoepfe nebeneinander.
+        self.page.set_viewport_size({"width": 700, "height": 900})
+        self.goto("/")
+        tops = self.page.evaluate(
+            "[...document.querySelectorAll('.hero-btns > .btn')].map(b => b.getBoundingClientRect().top)")
+        self.assertEqual(2, len(tops))
+        self.assertAlmostEqual(tops[0], tops[1], delta=0.6)
+
     def test_demo_links_open_in_a_new_tab(self):
         """Ein Demo-Link oeffnet einen neuen Tab, die Website bleibt in ihrem stehen."""
         def follow(locator):
