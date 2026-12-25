@@ -2717,7 +2717,14 @@ a.cluster-card-pillar:hover { border-color: var(--signal); }
 .legal-h2 { font-family: var(--sans); font-size: var(--t-h3); display: flex; gap: 12px; align-items: baseline; margin-bottom: 0.55em; }
 .legal-h2-num { color: var(--signal-text); font-variant-numeric: tabular-nums; flex: none; }
 
-.error-page { padding-block: clamp(80px, 13vw, 180px); text-align: left; }
+/* Die Fehlerseite hat keinen .container: ohne eigenen Seitenrand klebte ihr
+   Inhalt am linken Fensterrand, waehrend Kopf- und Fusszeile eingerueckt sind. */
+.error-page {
+  width: 100%; max-width: var(--page);
+  margin-inline: auto;
+  padding: clamp(80px, 13vw, 180px) var(--gutter);
+  text-align: left;
+}
 .error-code {
   font-size: clamp(5rem, 3rem + 12vw, 14rem);
   font-weight: 650; line-height: 0.85; color: var(--signal-text);
