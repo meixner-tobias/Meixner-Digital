@@ -359,6 +359,37 @@ class StaticTests(unittest.TestCase):
             self.assertIn('target="_blank"', tag)
             self.assertIn('rel="noopener"', tag)
 
+    def test_own_devices_switch_sits_before_the_tag_manager(self):
+        """Eigene Geraete und automatische Pruefungen zaehlen nicht mit.
+
+        Ein kleines Skript im Seitenkopf setzt Googles Ausschalter
+        ga-disable-<Mess-ID>, wenn das Cookie mw_intern=1 gesetzt ist (die Demo
+        setzt es fuer die ganze Domain) oder der Browser ferngesteuert wird.
+        Es wirkt nur, wenn es vor dem Google Tag Manager steht, und es muss auf
+        jeder Seite gleich sein. js/main.js gibt das Kennzeichen beim
+        Kontaktformular an den Worker weiter.
+        """
+        switch = re.compile(r"<script>[^<]*window\.mwIntern=[^<]*</script>")
+        found = set()
+        for path in self.pages:
+            where = str(path.relative_to(ROOT))
+            text = path.read_text(encoding="utf-8")
+            matches = switch.findall(text)
+            self.assertEqual(1, len(matches), f"{where}: expected the switch exactly once")
+            found.add(matches[0])
+            self.assertEqual(1, text.count("data.meixner-tobias.com/e5jncwjrlbsgj.js"), f"{where}: tag manager loader")
+            self.assertLess(text.index(matches[0]), text.index("data.meixner-tobias.com/e5jncwjrlbsgj.js"),
+                            f"{where}: the switch must come before the tag manager")
+        self.assertGreater(len(self.pages), 30, "Expected all pages")
+        self.assertEqual(1, len(found), "The switch must be identical on all pages")
+        code = found.pop()
+        self.assertIn("window['ga-disable-G-MCDXZPNZVS']=true", code)
+        self.assertIn("mw_intern=1", code)
+        self.assertIn("navigator.webdriver===true", code)
+        self.assertIn("mw_pruefung=1", code)
+        js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+        self.assertIn("if (window.mwIntern === true) payload.intern = true;", js)
+
     def test_scroll_linked_animation_never_sits_on_an_image_parent(self):
         """A scroll-driven animation on an image's parent stops lazy loading.
 
