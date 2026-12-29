@@ -79,6 +79,10 @@ class BrowserTests(unittest.TestCase):
 
     def setUp(self):
         self.context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        # Der Testbrowser ist ferngesteuert und gaelte der Website damit als
+        # automatische Pruefung (window.mwIntern). mw_pruefung=1 stellt ihn
+        # einem gewoehnlichen Besucher gleich; siehe test_own_devices_are_not_counted.
+        self.context.add_cookies([{"name": "mw_pruefung", "value": "1", "url": self.base}])
         self.requests = []
         self.context.route("**/*", self.route)
         self.page = self.context.new_page()
@@ -731,6 +735,40 @@ class BrowserTests(unittest.TestCase):
         self.goto("/leistungen/")
         link = self.page.locator('a[data-demo="leistung"]').first
         self.assertEqual(link.get_attribute("href"), follow(link))
+
+    def test_own_devices_are_not_counted(self):
+        """Eigene Geraete und automatische Pruefungen zaehlen nicht mit.
+
+        Der Seitenkopf setzt Googles Ausschalter fuer Analytics, sobald das
+        Cookie mw_intern=1 gesetzt ist oder der Browser ferngesteuert wird.
+        Pruefungen, die Treffer sehen muessen, setzen mw_pruefung=1. Das
+        Kontaktformular gibt das Kennzeichen an den Worker weiter, damit er die
+        Anfrage nicht als Lead meldet.
+        """
+        def state(cookies, path="/"):
+            self.context.clear_cookies()
+            if cookies:
+                self.context.add_cookies([{"name": name, "value": value, "url": self.base}
+                                          for name, value in cookies.items()])
+            self.goto(path)
+            return self.page.evaluate("[window.mwIntern, window['ga-disable-G-MCDXZPNZVS'] === true]")
+
+        self.assertEqual([True, True], state({}), "A remote-controlled browser must not be counted")
+        self.assertTrue(self.page.evaluate("navigator.webdriver"))
+        self.assertEqual([False, False], state({"mw_pruefung": "1"}), "mw_pruefung=1 counts like a visitor")
+        self.assertEqual([True, True], state({"mw_pruefung": "1", "mw_intern": "1"}), "Own device")
+        self.assertEqual([False, False], state({"mw_pruefung": "1", "mw_intern": "0"}), "Counted again on purpose")
+        self.assertEqual([True, True], state({"mw_pruefung": "1", "mw_intern": "1"}, "/en/services/"))
+
+        def submit(cookies):
+            state(cookies, "/kontakt/")
+            self.fill_valid_form()
+            self.page.locator("#submitBtn").click()
+            self.page.locator("#formSuccess").wait_for(state="visible")
+            return self.requests[-1]
+
+        self.assertIs(True, submit({"mw_pruefung": "1", "mw_intern": "1"}).get("intern"))
+        self.assertNotIn("intern", submit({"mw_pruefung": "1"}))
 
     def test_without_javascript_and_reduced_motion(self):
         no_js = self.browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 740})

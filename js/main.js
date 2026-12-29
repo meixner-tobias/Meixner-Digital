@@ -987,20 +987,26 @@
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
 
+      var payload = {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        phone: phoneValue,
+        company: companyValue,
+        topic: topicValue,
+        message: message.value.trim(),
+        addon_tracking: addonValue,
+        tracking_tier: trackingTierValue,
+        tracking_extensions: extensionsValue,
+        addon_tier: tierValue,
+      };
+      // Eigene Geraete und automatische Pruefungen (window.mwIntern, gesetzt
+      // im Seitenkopf): Die Anfrage geht normal raus, der Worker soll sie aber
+      // nicht als Lead an Google Analytics melden.
+      if (window.mwIntern === true) payload.intern = true;
+
       fetch("https://kontakt-form.small-grass-e8fa.workers.dev", {
         method: "POST",
-        body: JSON.stringify({
-          name: name.value.trim(),
-          email: email.value.trim(),
-          phone: phoneValue,
-          company: companyValue,
-          topic: topicValue,
-          message: message.value.trim(),
-          addon_tracking: addonValue,
-          tracking_tier: trackingTierValue,
-          tracking_extensions: extensionsValue,
-          addon_tier: tierValue,
-        }),
+        body: JSON.stringify(payload),
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         signal: controller ? controller.signal : undefined,
       })
