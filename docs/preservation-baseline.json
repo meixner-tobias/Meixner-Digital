@@ -5599,8 +5599,8 @@
       ],
       "language": "de",
       "title": "Datenschutzerklärung | Tobias Meixner",
-      "main_text_sha256": "9ff1a7ea73d919eeae990f1a15733b936dae7ec1715e0d72c0315481a90fe28a",
-      "main_text_characters": 12674,
+      "main_text_sha256": "960cb0825c01834e78f2ba9bba1b3d7f76aef9798332dd293f5538987eac3ad3",
+      "main_text_characters": 13178,
       "ids": [
         "aenderungen",
         "burger",
@@ -12973,8 +12973,8 @@
       ],
       "language": "en",
       "title": "Privacy Policy | Tobias Meixner",
-      "main_text_sha256": "6b365ff22faada0f900cd57479966dddf85f4fad47fad293bfc60552e1bfb13b",
-      "main_text_characters": 11415,
+      "main_text_sha256": "b553cc447626a58c358c8967581e864c7a5cabd87cd650ee5e215d931374bed9",
+      "main_text_characters": 11888,
       "ids": [
         "burger",
         "changes",
@@ -19043,6 +19043,20 @@
         "Seitenkopf aller Seiten: neues Inline-Skript zwischen Consent-Voreinstellung und Google Tag Manager. Es setzt window.mwIntern und Googles Ausschalter window['ga-disable-G-MCDXZPNZVS'], wenn das Cookie mw_intern=1 gesetzt ist oder der Browser ferngesteuert wird (navigator.webdriver, ausser mit Cookie mw_pruefung=1)."
       ],
       "unveraendert": "Consent-Voreinstellung und Google-Tag-Manager-Schnipsel selbst, alle Texte, Links, Bilder, Formulare und strukturierten Daten."
+    },
+    {
+      "date": "2026-12-29",
+      "reason": "Tobias hat am 29.12.2026 per Karte im Thread Demo ausbauen entschieden, dass die automatischen Berichte über BigQuery laufen. Die Datenschutzerklärung nannte weder BigQuery noch eine Speicherdauer.",
+      "pages": [
+        "datenschutz/index.html",
+        "en/policy-privacy/index.html"
+      ],
+      "changes": [
+        "Abschnitt 6 (Google Analytics 4) DE/EN: neuer Absatz 'Speicherung in Google BigQuery' (Anbieter Google Cloud EMEA Limited, Speicherort EU, einzelne Ereignisse mit pseudonymer Kennung, Löschung nach 14 Monaten, Vertrag zur Auftragsverarbeitung).",
+        "Abschnitte 6, 7 und 9 DE/EN: Verweis auf die Datenübermittlung in die USA zeigt auf Abschnitt 14 statt auf Abschnitt 12 (Abschnitt 12 ist Cloudflare Workers).",
+        "Stand im Seitenkopf DE/EN: Dezember 2026 statt November 2026."
+      ],
+      "unveraendert": "Alle übrigen Abschnitte, Links, Metadaten, Skripte und strukturierten Daten beider Seiten."
     }
   ]
 }
