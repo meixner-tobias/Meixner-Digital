@@ -5599,8 +5599,8 @@
       ],
       "language": "de",
       "title": "Datenschutzerklärung | Tobias Meixner",
-      "main_text_sha256": "960cb0825c01834e78f2ba9bba1b3d7f76aef9798332dd293f5538987eac3ad3",
-      "main_text_characters": 13178,
+      "main_text_sha256": "21d088ab68b4479352d80936c4d61e7bbf8e27fd3231499cff1de02f6e064d85",
+      "main_text_characters": 13867,
       "ids": [
         "aenderungen",
         "burger",
@@ -12973,8 +12973,8 @@
       ],
       "language": "en",
       "title": "Privacy Policy | Tobias Meixner",
-      "main_text_sha256": "b553cc447626a58c358c8967581e864c7a5cabd87cd650ee5e215d931374bed9",
-      "main_text_characters": 11888,
+      "main_text_sha256": "abf90228b923fc9b11cdfb3cd1fa25ec8869541591605a997bb368d8ddf70f18",
+      "main_text_characters": 12549,
       "ids": [
         "burger",
         "changes",
@@ -19057,6 +19057,18 @@
         "Stand im Seitenkopf DE/EN: Dezember 2026 statt November 2026."
       ],
       "unveraendert": "Alle übrigen Abschnitte, Links, Metadaten, Skripte und strukturierten Daten beider Seiten."
+    },
+    {
+      "date": "2026-12-30",
+      "reason": "Tobias hat am 30.12.2026 per Karte gewählt, dass die Server-Meldung des Kontaktformulars an Google Analytics bleibt und der Text ergänzt wird, und dazu geschrieben: 'solange es nicht doppelt gezählt wird'.",
+      "pages": [
+        "datenschutz/index.html",
+        "en/policy-privacy/index.html"
+      ],
+      "changes": [
+        "Abschnitt 11 (Kontaktformular) DE/EN: neuer Absatz 'Zählung der Anfragen' (jede Anfrage zählt als ein Ereignis in Google Analytics 4; mit Zustimmung meldet der Browser, sonst der Cloudflare Worker ohne Bezug zum Besuch; welche Angaben dabei übermittelt werden und welche nicht; Rechtsgrundlage)."
+      ],
+      "unveraendert": "Alle übrigen Abschnitte, Links, Metadaten, Skripte und strukturierten Daten der beiden Seiten."
     }
   ]
 }
