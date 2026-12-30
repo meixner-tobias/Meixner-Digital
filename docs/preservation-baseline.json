@@ -5556,6 +5556,7 @@
         "#usa",
         "#rechte",
         "#widerruf",
+        "#demo",
         "#aenderungen",
         "mailto:datenschutz@meixner-tobias.com",
         "https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement",
@@ -5570,6 +5571,8 @@
         "https://resend.com/legal/privacy-policy",
         "mailto:datenschutz@meixner-tobias.com",
         "mailto:datenschutz@meixner-tobias.com",
+        "https://all-inkl.com/datenschutzinformationen/",
+        "https://stape.io/privacy-notice",
         "/blog/server-side-tracking/",
         "/blog/stape-io-einrichten/",
         "/blog/meta-capi-server-side-gtm/",
@@ -5599,13 +5602,14 @@
       ],
       "language": "de",
       "title": "Datenschutzerklärung | Tobias Meixner",
-      "main_text_sha256": "21d088ab68b4479352d80936c4d61e7bbf8e27fd3231499cff1de02f6e064d85",
-      "main_text_characters": 13867,
+      "main_text_sha256": "d6ec52d6a86840d6573d7bf1552d0047b8b460d6f5caec0fe1179f16825a87ce",
+      "main_text_characters": 19770,
       "ids": [
         "aenderungen",
         "burger",
         "cloudflare",
         "cookies",
+        "demo",
         "drawer",
         "ga4",
         "gads",
@@ -12930,6 +12934,7 @@
         "#usa",
         "#rights",
         "#withdrawal",
+        "#demo",
         "#changes",
         "mailto:datenschutz@meixner-tobias.com",
         "https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement",
@@ -12944,6 +12949,8 @@
         "https://resend.com/legal/privacy-policy",
         "mailto:datenschutz@meixner-tobias.com",
         "mailto:datenschutz@meixner-tobias.com",
+        "https://all-inkl.com/datenschutzinformationen/",
+        "https://stape.io/privacy-notice",
         "/en/blog/server-side-tracking/",
         "/en/blog/stape-io-setup/",
         "/en/blog/meta-capi-server-side-gtm/",
@@ -12973,8 +12980,8 @@
       ],
       "language": "en",
       "title": "Privacy Policy | Tobias Meixner",
-      "main_text_sha256": "abf90228b923fc9b11cdfb3cd1fa25ec8869541591605a997bb368d8ddf70f18",
-      "main_text_characters": 12549,
+      "main_text_sha256": "b8ca838fe546b4967a3680437e71a914b5cdb38be2292e35d79a4fcb720e8aa8",
+      "main_text_characters": 17965,
       "ids": [
         "burger",
         "changes",
@@ -12982,6 +12989,7 @@
         "contact-form",
         "controller",
         "cookies",
+        "demo",
         "drawer",
         "ga4",
         "gads",
@@ -19069,6 +19077,21 @@
         "Abschnitt 11 (Kontaktformular) DE/EN: neuer Absatz 'Zählung der Anfragen' (jede Anfrage zählt als ein Ereignis in Google Analytics 4; mit Zustimmung meldet der Browser, sonst der Cloudflare Worker ohne Bezug zum Besuch; welche Angaben dabei übermittelt werden und welche nicht; Rechtsgrundlage)."
       ],
       "unveraendert": "Alle übrigen Abschnitte, Links, Metadaten, Skripte und strukturierten Daten der beiden Seiten."
+    },
+    {
+      "date": "2026-12-30",
+      "reason": "Bitte des Threads 'Demo ausbauen' vom 30.12.2026: Die Datenschutzerklärung soll auch die Demo-Website demo.meixner-tobias.com abdecken. Entwurf, live nur auf Tobias' Wort.",
+      "pages": [
+        "datenschutz/index.html",
+        "en/policy-privacy/index.html"
+      ],
+      "changes": [
+        "Neuer Abschnitt 17 'Demo-Website (demo.meixner-tobias.com)' DE/EN: Hosting bei ALL-INKL.COM, Cookies und Einwilligung (Complianz), Reichweitenmessung nur mit Einwilligung (Google Analytics 4 über einen Server-Container bei Stape, Cookie _sbp), Demo-Abläufe zum Ausprobieren, echte Anfragen und Termine über die Demo, Sicherungen bei Google Drive.",
+        "'Änderungen dieser Erklärung' ist jetzt Abschnitt 18, Inhaltsverzeichnis entsprechend.",
+        "Kopfzeile: Die Erklärung gilt für meixner-tobias.com und die Demo-Website (Abschnitt 17).",
+        "Neue Links je Seite: Sprungmarke #demo im Inhaltsverzeichnis, Datenschutzhinweise von ALL-INKL.COM und von Stape. Neue Sprungmarke id='demo'."
+      ],
+      "unveraendert": "Die Abschnitte 1 bis 16 samt Wortlaut, alle Metadaten, Skripte und strukturierten Daten der beiden Seiten."
     }
   ]
 }
