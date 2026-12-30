@@ -646,6 +646,15 @@
     }
   }
 
+  // Der Tag Manager traegt sich unter seiner Container-Kennung ein, sobald
+  // sein Skript gelaufen ist. Fehlt der Eintrag (etwa wegen eines
+  // Werbeblockers), kommt ein Ereignis aus dem dataLayer nirgends an.
+  function tagManagerLoaded() {
+    var loaded = window.google_tag_manager;
+    if (!loaded) return false;
+    return Object.keys(loaded).some(function (key) { return key.indexOf("GTM-") === 0; });
+  }
+
   function demoSeenRecently() {
     // Ohne Speicher laesst sich "nur einmal" nicht halten: dann gar nicht zeigen.
     try {
@@ -1003,6 +1012,13 @@
       // im Seitenkopf): Die Anfrage geht normal raus, der Worker soll sie aber
       // nicht als Lead an Google Analytics melden.
       if (window.mwIntern === true) payload.intern = true;
+      // Jede Anfrage soll in Google Analytics genau einmal zaehlen. Mit
+      // Zustimmung zur Analyse und laufendem Tag Manager meldet sie der Browser
+      // (generate_lead, siehe unten) und sagt dem Worker, dass er sie nicht
+      // noch einmal melden soll. Sonst meldet sie der Worker ohne Bezug zum
+      // Besuch. Eigene Geraete melden gar nichts.
+      var browserReportsLead = window.mwIntern !== true && analyticsAllowed() && tagManagerLoaded();
+      if (browserReportsLead) payload.analytics_browser = true;
 
       fetch("https://kontakt-form.small-grass-e8fa.workers.dev", {
         method: "POST",
@@ -1024,6 +1040,7 @@
           submitting = false;
           form.removeAttribute("aria-busy");
 
+          if (!browserReportsLead) return;
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: "generate_lead",

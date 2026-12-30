@@ -347,9 +347,9 @@ class BrowserTests(unittest.TestCase):
                 self.assertEqual("website", self.requests[-1]["topic"])
                 self.assertEqual({"name", "email", "phone", "company", "topic", "message", "addon_tracking",
                                   "tracking_tier", "tracking_extensions", "addon_tier"}, set(self.requests[-1]))
-                events = self.page.evaluate("window.dataLayer.filter(e => e.event === 'generate_lead')")
-                self.assertEqual(1, len(events))
-                self.assertEqual("Website build" if path.startswith("/en/") else "Website erstellen", events[0]["lead_topic"])
+                # Ohne Zustimmung zur Analyse meldet der Browser nichts, dann zaehlt
+                # der Worker die Anfrage; siehe test_lead_is_counted_once.
+                self.assertEqual([], self.page.evaluate("window.dataLayer.filter(e => e.event === 'generate_lead')"))
                 self.page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
                 self.assertTrue(self.page.locator("#formContent").is_visible())
                 self.assertFalse(self.page.locator("#formSuccess").is_visible())
@@ -769,6 +769,57 @@ class BrowserTests(unittest.TestCase):
 
         self.assertIs(True, submit({"mw_pruefung": "1", "mw_intern": "1"}).get("intern"))
         self.assertNotIn("intern", submit({"mw_pruefung": "1"}))
+
+    def test_lead_is_counted_once(self):
+        """Jede Anfrage zaehlt in Google Analytics genau einmal.
+
+        Mit Zustimmung zur Analyse und geladenem Tag Manager meldet der Browser
+        generate_lead und sagt dem Worker mit analytics_browser, dass er die
+        Anfrage nicht noch einmal melden soll. In jedem anderen Fall meldet der
+        Browser nichts und der Worker zaehlt. Eigene Geraete melden gar nichts.
+        """
+        accepted = json.dumps({"action": "accept", "categories": json.dumps(["performance", "targeting"])})
+        rejected = json.dumps({"action": "reject", "categories": "[]"})
+        tag_manager = "{'GTM-TEST': {}, 'G-TEST': {}}"
+
+        def submit(consent, loaded=tag_manager, own_device=False, path="/kontakt/"):
+            self.context.clear_cookies()
+            self.context.add_cookies([{"name": name, "value": "1", "url": self.base}
+                                      for name in ["mw_pruefung"] + (["mw_intern"] if own_device else [])])
+            self.goto(path)
+            # Auf 127.0.0.1 traegt der Seitenkopf selbst eine Zustimmung ein. Die
+            # Auswahl wird deshalb nach dem Laden gesetzt, wie CookieScript es tut.
+            self.page.evaluate(
+                "value => { document.cookie = 'CookieScriptConsent=' + (value === null ? '; max-age=0' :"
+                " encodeURIComponent(value)) + '; path=/'; }", consent)
+            if loaded:
+                self.page.evaluate("window.google_tag_manager = " + loaded)
+            self.fill_valid_form()
+            self.page.locator("#submitBtn").click()
+            self.page.locator("#formSuccess").wait_for(state="visible")
+            return self.requests[-1], self.page.evaluate("window.dataLayer.filter(e => e.event === 'generate_lead')")
+
+        for path, label in [("/kontakt/", "Website erstellen"), ("/en/contact/", "Website build")]:
+            with self.subTest(path=path):
+                payload, events = submit(accepted, path=path)
+                self.assertIs(True, payload.get("analytics_browser"))
+                self.assertNotIn("intern", payload)
+                self.assertEqual(1, len(events), "Browser reports the lead exactly once")
+                self.assertEqual(label, events[0]["lead_topic"])
+
+        cases = {
+            "Tag Manager blocked": dict(consent=accepted, loaded=None),
+            "Only the Google tag loaded": dict(consent=accepted, loaded="{'G-TEST': {}}"),
+            "Rejected": dict(consent=rejected),
+            "No choice yet": dict(consent=None),
+            "Own device": dict(consent=accepted, own_device=True),
+        }
+        for name, case in cases.items():
+            with self.subTest(case=name):
+                payload, events = submit(**case)
+                self.assertNotIn("analytics_browser", payload, "Worker decides, browser is silent")
+                self.assertEqual([], events)
+                self.assertEqual(name == "Own device", payload.get("intern", False))
 
     def test_without_javascript_and_reduced_motion(self):
         no_js = self.browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 740})
